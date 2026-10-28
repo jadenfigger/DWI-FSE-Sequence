@@ -41,12 +41,23 @@ def resolve_ppl(protocol):
     return paths[0], version[1]
 
 
+def ppl_version(protocol):
+    """Sequence version from the embedded :PPL name; needs no repository files."""
+    m = re.search(r"^:PPL\s+([^\r\n]+)", protocol, re.M)
+    if not m:
+        return None
+    name = m[1].strip().strip('"').replace("\\", "/").rsplit("/", 1)[-1]
+    version = re.search(r"-([\d.]+)(?:_newrf)?\.ppl$", name, re.I)
+    return version[1] if version else None
+
+
 def navigator_policy(protocol, nav_mode="auto", shot_mode="auto"):
-    """Resolve automatic navigator defaults without overriding explicit choices."""
-    try:
-        _, version = resolve_ppl(protocol)
-    except (ValueError, FileNotFoundError):
-        version = None
+    """Resolve automatic navigator defaults without overriding explicit choices.
+
+    Uses the PPL name only, so the defaults hold when scanner/recon is copied
+    out of the repository.
+    """
+    version = ppl_version(protocol)
     # v1.84: per-echo navigator phase only (the 20 October in-vivo off-centre
     # fix); amplitude deramp stays off. nav_on 2 shot phases are measured.
     defaults = ("phase", "constant+linear") if version == "1.84" else ("deramp", "constant+linear")

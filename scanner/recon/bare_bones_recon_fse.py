@@ -2,7 +2,7 @@ import os
 import re
 import json
 from pathlib import Path
-from effective_b import effective_b, navigator_policy, resolve_ppl, write_b_sidecars
+from effective_b import effective_b, navigator_policy, ppl_version, write_b_sidecars
 from shot_navigator import split_mode2, correct_shot_phase
 import phase_correction as pc
 from mpl_toolkits.axes_grid1 import make_axes_locatable
@@ -436,12 +436,7 @@ def image_shot_enabled(mode, protocol, shots):
         raise ValueError(f"unsupported image_shot_mode {mode!r}")
     if mode == "off" or shots < 2:
         return False
-    if mode == "on":
-        return True
-    try:
-        return resolve_ppl(protocol)[1] == "1.84"
-    except (ValueError, FileNotFoundError):
-        return False
+    return mode == "on" or ppl_version(protocol) == "1.84"
 
 
 def print_phase_qa(records):
