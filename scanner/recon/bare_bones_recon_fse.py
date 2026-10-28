@@ -2,8 +2,9 @@ import os
 import re
 import json
 from pathlib import Path
-from effective_b import effective_b, write_b_sidecars
+from effective_b import effective_b, navigator_policy, resolve_ppl, write_b_sidecars
 from shot_navigator import split_mode2, correct_shot_phase
+import phase_correction as pc
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 import matplotlib.pyplot as plt
 import numpy as np
@@ -30,13 +31,17 @@ stem_name = f"FSE-DWI_{month}-{date}-2026_{version}_test{test_num}"
 filename = rf"{base_dir}\{stem_name}\{stem_name}.MRD"
 
 # --- NAVIGATOR CORRECTION ---
-nav_mode        = "deramp"   # "deramp" = Zhou Eq.5 analogue (remove steps, keep trend)
+nav_mode        = "auto"     # "auto" = "phase" for v1.84, legacy "deramp" otherwise
+                             # "phase"   = per-echo phase of the b0 volume navigators (off-centre fix)
+                             # "deramp"  = Zhou Eq.5 analogue (remove steps, keep trend)
                              # "flatten" = Zhou Eq.6 analogue (remove envelope entirely)
                              # "off"     = measure and report only, no correction
 nav_apply_phase = True       # Zhou uses magnitude only; keep True but watch the printout
 nav_eps         = 0.01       # Wiener regularizer, fraction of echo-1 amplitude
 nav_report      = True       # print the envelope table + plot it
-shot_nav_mode = "constant+linear"  # "off", "constant", "constant+linear"
+shot_nav_mode = "auto"  # "auto", "off", "constant", "constant+linear"
+image_shot_mode = "auto"     # image-based per-shot phase (motion); "auto" = on for v1.84 multi-shot
+save_uncorrected = True      # also write <stem>_uncorrected.nii.gz when any phase correction is on
 b_calibration_path = Path(__file__).with_name("b_calibration.json")
 nav_report_slice = 0         # only print/plot the nav diagnostics for this slice
 
@@ -51,6 +56,10 @@ slice_order = None
 def write_nifti(vol, path, fov_mm, dz_mm, z0_mm, descrip=""):
     import nibabel as nib
 
+    if (not np.all(np.isfinite([fov_mm, dz_mm, z0_mm]))
+            or fov_mm <= 0 or dz_mm == 0):
+        raise ValueError("NIfTI geometry needs a positive finite FOV, nonzero finite "
+                         "slice spacing, and a finite slice position.")
     nx, ny, nz = vol.shape[:3]
     dx, dy = fov_mm / nx, fov_mm / ny
     affine = np.diag([dx, dy, dz_mm, 1.0])
@@ -196,6 +205,8 @@ def slice_axis(offsets, slice_mm, n):
     too large (test4b: 2.2 mm assumed vs 0.7 mm mean actual).  The true positions
     go in the JSON sidecar either way.
     """
+    if n == 1 and offsets.size == 1:
+        return slice_mm, float(offsets[0])
     if offsets.size == n and n > 1:
         d = np.diff(offsets)
         if np.allclose(d, d[0], atol=1e-3):
@@ -242,7 +253,30 @@ def read_diffusion(text):
     """
     n = int(ppr_var(text, "no_diff_acq", 1))
     delta = ppr_var(text, "sm_delta") / 1000.0        # us -> ms
-    big_delta = ppr_var(text, "big_delta") / 1000.0
+    # PPL stores the unsigned Delta in signed 16-bit protocol fields, then
+    # interprets negative values as their uint16 representation.
+    raw_big_delta = ppr_var(text, "big_delta")
+    big_delta = (raw_big_delta + 65536.0 if raw_big_delta < 0 else raw_big_delta) / 1000.0
+    # v1.84 permits timing per diffusion row. Zero entries inherit the
+    # scalar settings, as they do in the sequence. Older PPRs have no arrays.
+    big_delta_us = ppr_array(text, "acq_deltas")
+    if big_delta_us.size:
+        if big_delta_us.size < n:
+            raise ValueError(f"acq_deltas has {big_delta_us.size} entries; expected at least {n}")
+        raw_rows = np.where(big_delta_us[:n] == 0, big_delta * 1000.0,
+                            big_delta_us[:n])
+        raw_rows = np.where(raw_rows < 0, raw_rows + 65536.0, raw_rows)
+        big_deltas = raw_rows / 1000.0
+    else:
+        big_deltas = np.full(n, big_delta, dtype=float)
+    small_delta_us = ppr_array(text, "acq_small_deltas")
+    if small_delta_us.size:
+        if small_delta_us.size < n:
+            raise ValueError(f"acq_small_deltas has {small_delta_us.size} entries; expected at least {n}")
+        small_deltas = np.where(small_delta_us[:n] == 0, delta * 1000.0,
+                                small_delta_us[:n]) / 1000.0
+    else:
+        small_deltas = np.full(n, delta, dtype=float)
     scale = ppr_var(text, "diff_grad_scale", 100.0) / 100.0
     mode = int(ppr_var(text, "b_input_mode", 0))
 
@@ -263,7 +297,25 @@ def read_diffusion(text):
         unit[b <= 0] = 0.0
 
     return dict(n=n, mode=mode, delta=delta, big_delta=big_delta,
+                small_deltas=small_deltas, big_deltas=big_deltas,
+                small_deltas_us=small_deltas * 1000.0,
+                big_deltas_us=big_deltas * 1000.0,
                 b=b, dac=dac, unit=unit)
+
+
+def diffusion_timing_sidecar(diff, no_volumes):
+    """Per-step timing plus the row selected for every reconstructed volume."""
+    steps = max(int(diff["n"]), 1)
+    rows = np.arange(no_volumes) % steps
+    small = np.asarray(diff.get("small_deltas", np.full(steps, diff["delta"])), float)
+    big = np.asarray(diff.get("big_deltas", np.full(steps, diff["big_delta"])), float)
+    return {
+        "SmallDeltaByStep_ms": small.tolist(),
+        "BigDeltaByStep_ms": big.tolist(),
+        "DiffusionTimingStepByVolume": rows.tolist(),
+        "SmallDeltaByVolume_ms": small[rows].tolist(),
+        "BigDeltaByVolume_ms": big[rows].tolist(),
+    }
 
 
 def nav_envelope(k_acq, etl):
@@ -378,6 +430,41 @@ def nav_fit_t2_per_x(nav_lines, esp_ms, frac=0.15):
         return t2_map, np.nan, np.nan
 
 
+def image_shot_enabled(mode, protocol, shots):
+    """Image-based per-shot phase: 'auto' turns it on for multi-shot v1.84 scans."""
+    if mode not in ("auto", "off", "on"):
+        raise ValueError(f"unsupported image_shot_mode {mode!r}")
+    if mode == "off" or shots < 2:
+        return False
+    if mode == "on":
+        return True
+    try:
+        return resolve_ppl(protocol)[1] == "1.84"
+    except (ValueError, FileNotFoundError):
+        return False
+
+
+def print_phase_qa(records):
+    """Median ghost energy fraction after each correction step, b0 vs diffusion-weighted."""
+    steps = [k for k in ("GEF_uncorrected", "GEF_echo_phase", "GEF_shot_navigator", "GEF_final")
+             if any(k in r for r in records)]
+    if not steps:
+        return
+    print("\n=== phase correction: median ghost energy fraction (lower is better; b0 floor ~0.03-0.06) ===")
+    print(f"{'':>20}" + "".join(f"{k[4:]:>16}" for k in steps))
+    for label, b0 in (("b0", True), ("diffusion-weighted", False)):
+        rs = [r for r in records if r["B0"] == b0 and "GEF_final" in r]
+        if rs:
+            print(f"{label + f' (n={len(rs)})':>20}" +
+                  "".join(f"{np.nanmedian([r.get(k, np.nan) for r in rs]):16.3f}" for k in steps))
+    rs = [r for r in records if "nav_minus_image_sd_deg" in r and not r["B0"]]
+    if rs:
+        print(f"nav_on 2 check (diffusion-weighted): image-based shot-phase spread "
+              f"{np.median([r['image_shot_phase_sd_deg'] for r in rs]):.0f} deg; navigator minus image "
+              f"{np.median([r['nav_minus_image_sd_deg'] for r in rs]):.0f} deg "
+              "(much smaller than the spread = the navigator measures the motion phase)")
+
+
 def plot_t2_profile(t2_map, exp_idx, slice_idx, save_dir):
     """Plots and saves the T2(x) profile across the readout axis."""
     fig, ax = plt.subplots()
@@ -411,6 +498,8 @@ def run_recon(filename, output_dir=None):
     header_text = read_header_text(filename)
     check_sidecar_ppr(filename, header_text)
     diff = read_diffusion(header_text)
+    effective_nav_mode, effective_shot_nav_mode = navigator_policy(
+        header_text, nav_mode, shot_nav_mode)
 
     etl = int(params['views_per_seg'])
     pe_order = read_pe_order(header_text, pe_order_override)
@@ -478,25 +567,72 @@ def run_recon(filename, output_dir=None):
     rows = pe_rows(N, etl, pe_order)
     echo_idx = np.arange(N) % etl  # echo number (0-based) for each image acquisition
 
+    shot_of_row = np.empty(N, dtype=int)
+    shot_of_row[rows] = np.arange(N) // etl      # acquisition shot of each sorted k-space row
+    step = np.arange(no_expts) % max(diff['n'], 1)
+    b_steps = diff['b'] if diff['b'] is not None else diff['dac']
+    is_b0 = (b_steps[step] <= 50 if b_steps is not None and b_steps.size >= max(diff['n'], 1)
+             else np.ones(no_expts, bool))
+    b0_expts = np.flatnonzero(is_b0) if is_b0.any() else np.arange(no_expts)
+    use_echo_phase = effective_nav_mode == "phase" and nav_on in (1, 2) and etl > 1
+    use_image_shot = image_shot_enabled(image_shot_mode, header_text, N // etl)
+
+    def acquired(exp_idx, slice_idx):
+        """Volume navigator, imaging rows (acquisition order) and nav_on 2 shot echoes."""
+        k_acq = kspace[exp_idx, 0, slice_idx, 0, :, :]
+        if nav_on == 2:
+            return split_mode2(k_acq, etl, N)
+        return (k_acq[:etl] if nav_on == 1 else None), k_acq[acq_offset:, :], None
+
+    # The off-centre echo phase is deterministic, so pool each slice's b0
+    # volume navigators, where its SNR is highest, and apply it to every volume.
+    echo_phase = np.zeros((no_slices, etl))
+    if use_echo_phase:
+        for slice_idx in range(no_slices):
+            inner = sum(pc.echo_inner_products(acquired(e, slice_idx)[0]) for e in b0_expts)
+            echo_phase[slice_idx] = np.angle(inner)
+
+    def corrected_rows(exp_idx, slice_idx):
+        """Raw, echo-phase-corrected, and shot-navigator-corrected imaging rows."""
+        _, k_raw, shot_nav = acquired(exp_idx, slice_idx)
+        k_echo = pc.apply_echo_phase(k_raw, echo_phase[slice_idx], etl) if use_echo_phase else k_raw
+        if nav_on != 2:
+            return k_raw, k_echo, k_echo, None
+        k_img, qa = correct_shot_phase(k_echo, shot_nav, etl, effective_shot_nav_mode)
+        return k_raw, k_echo, k_img, qa
+
+    def sort_rows(k):
+        k_sorted = np.zeros((N, no_samples), dtype=np.complex64)
+        k_sorted[rows, :] = k
+        return k_sorted
+
+    # Head support (for the image-based shot phase and the ghost QA) from each
+    # slice's corrected b0 images.
+    supports = [None] * no_slices
+    if use_echo_phase or nav_on == 2 or use_image_shot:
+        for slice_idx in range(no_slices):
+            ref = np.mean([np.abs(pc.image_from_kspace(sort_rows(corrected_rows(e, slice_idx)[2])))
+                           for e in b0_expts], axis=0)
+            supports[slice_idx] = pc.support_mask(ref)
+
     k_acq_all = np.zeros((no_views, no_samples, no_slices, no_expts), dtype=np.complex64)  # raw, incl. nav
     k_sort_all = np.zeros((N, no_samples, no_slices, no_expts), dtype=np.complex64)
     img_all = np.zeros((N, no_samples, no_slices, no_expts), dtype=np.float64)
+    img_raw_all = np.zeros_like(img_all)         # no corrections at all, for comparison
 
     shot_nav_qa = []
+    phase_qa = []
     for exp_idx in range(no_expts):
         for slice_idx in range(no_slices):
             k_acq = kspace[exp_idx, 0, slice_idx, 0, :, :]
             k_acq_all[:, :, slice_idx, exp_idx] = k_acq
 
-            if nav_on == 2:
-                volume_nav, k_img, shot_nav = split_mode2(k_acq, etl, N)
-                k_img, qa = correct_shot_phase(k_img, shot_nav, etl, shot_nav_mode)
+            k_raw, k_echo, k_img, qa = corrected_rows(exp_idx, slice_idx)
+            if qa is not None:
                 qa.update(Experiment=exp_idx + 1, Slice=slice_idx + 1)
                 shot_nav_qa.append(qa)
-            else:
-                k_img = k_acq[acq_offset:, :]  # unchanged mode 0/1 path
-            k_sorted = np.zeros((N, no_samples), dtype=np.complex64)
-            k_sorted[rows, :] = k_img
+            k_sorted = sort_rows(k_img)
+            img_raw_all[:, :, slice_idx, exp_idx] = np.abs(pc.image_from_kspace(sort_rows(k_raw)))
 
             if nav_on in (1, 2):
                 nav_amp, nav_phase, nav_lines = nav_envelope(k_acq, etl)
@@ -507,7 +643,7 @@ def run_recon(filename, output_dir=None):
                 if nav_report and slice_idx == nav_report_slice:
                     spread = nav_profile_spread(nav_lines)
                     print(f"\n--- navigator envelope, exp {exp_idx + 1}, slice {slice_idx + 1} "
-                          f"(mode={nav_mode}, phase={'on' if nav_apply_phase else 'off'}) ---")
+                          f"(mode={effective_nav_mode}, phase={'on' if nav_apply_phase else 'off'}) ---")
                     print("echo    amp   phase(deg)   spread(%)")
                     for n in range(etl):
                         sp = f"{100 * spread[n]:8.1f}" if spread is not None else "     n/a"
@@ -527,10 +663,37 @@ def run_recon(filename, output_dir=None):
                         # Save diagnostic plot of T2(x)
                         plot_t2_profile(t2_map, exp_idx, slice_idx, output_dir)
 
-                if nav_mode != "off":
+                if effective_nav_mode in ("deramp", "flatten"):
                     corr = nav_correction(nav_amp, nav_phase, echo_idx, rows, N,
-                                          nav_mode, nav_apply_phase, nav_eps, pe_order)
+                                          effective_nav_mode, nav_apply_phase, nav_eps, pe_order)
                     k_sorted[rows, :] *= corr[:, None]
+
+            support = supports[slice_idx]
+            record = dict(Experiment=exp_idx + 1, Slice=slice_idx + 1, B0=bool(is_b0[exp_idx]))
+            if support is not None:
+                def gef(k):
+                    return pc.ghost_fraction(pc.image_from_kspace(k), support)
+                record.update(GEF_uncorrected=gef(sort_rows(k_raw)), GEF_echo_phase=gef(sort_rows(k_echo)))
+                if nav_on == 2:
+                    record["GEF_shot_navigator"] = gef(k_sorted)
+                if use_image_shot:
+                    before = gef(k_sorted)
+                    k_new, a, _ = pc.image_shot_phase(k_sorted, shot_of_row, support)
+                    after = gef(k_new)
+                    # Keep the estimate only where it actually removes ghost energy.
+                    applied = bool(after < before - 0.005)
+                    if applied:
+                        k_sorted = k_new
+                    record.update(ImageShotApplied=applied, ImageShotResidualSD_deg=pc.circular_sd_deg(a))
+                    if qa is not None:
+                        # How well did the navigator measure what the image says the shot phases were?
+                        _, a_raw, _ = pc.image_shot_phase(sort_rows(k_echo), shot_of_row, support)
+                        used = [e["applied"] for e in qa["Estimates"]]
+                        if sum(used) >= 2:
+                            nav = np.array([e["constant_rad"] for e in qa["Estimates"]])
+                            record.update(pc.navigator_agreement(nav[used], a_raw[used]))
+                record["GEF_final"] = gef(k_sorted)
+            phase_qa.append(record)
 
             k_sort_all[:, :, slice_idx, exp_idx] = k_sorted
 
@@ -560,6 +723,10 @@ def run_recon(filename, output_dir=None):
         noise_width=16,
         mask_method="max_fraction",
     )
+    print_phase_qa(phase_qa)
+    any_phase_correction = (use_echo_phase or use_image_shot
+                            or effective_nav_mode in ("deramp", "flatten")
+                            or (nav_on == 2 and effective_shot_nav_mode != "off"))
 
 
     # Helper function to plot and apply formatting rules depending on the mode
@@ -686,6 +853,10 @@ def run_recon(filename, output_dir=None):
     if save_nifti:
         fov_mm, slice_mm = read_geometry(header_text)
         offsets = read_slice_offsets(header_text)
+        # A single plane has no inter-slice pitch (the PPR may correctly store
+        # zero). Its NIfTI z scale must instead use the physical slice thickness.
+        if no_slices == 1:
+            slice_mm = read_thickness(header_text)
         dz_mm, z0_mm = slice_axis(offsets, slice_mm, no_slices)
 
         stem = os.path.join(output_dir, Path(filename).stem)
@@ -707,6 +878,9 @@ def run_recon(filename, output_dir=None):
             z0_mm,
             descrip,
         )
+        if save_uncorrected and any_phase_correction:
+            write_nifti(np.transpose(img_raw_all, (1, 0, 2, 3)), stem + "_uncorrected.nii.gz",
+                        fov_mm, dz_mm, z0_mm, "no phase correction; " + descrip)
 
         # The NIfTI descrip field holds 80 characters, so the full table goes in a sidecar.
         sidecar = {
@@ -715,6 +889,7 @@ def run_recon(filename, output_dir=None):
             "DiffusionOn": diff_on,
             "SmallDelta_ms": diff['delta'],
             "BigDelta_ms": diff['big_delta'],
+            **diffusion_timing_sidecar(diff, no_expts),
             "SliceOffsets_mm": offsets.tolist(),
             "SliceSpacing_mm": dz_mm,
         }
@@ -730,6 +905,23 @@ def run_recon(filename, output_dir=None):
             sidecar.update(b_metadata)
             write_b_sidecars(stem, b_metadata)
         sidecar["NavigatorMode"] = nav_on
+        sidecar["NavigatorCorrection"] = effective_nav_mode
+        sidecar["NavigatorPhaseCorrection"] = bool(nav_apply_phase)
+        sidecar["PerShotNavigatorCorrection"] = effective_shot_nav_mode if nav_on == 2 else "not-applicable"
+        sidecar["EchoPhaseCorrection"] = ("b0 volume-navigator per-echo phase" if use_echo_phase else "off")
+        if use_echo_phase:
+            sidecar["EchoPhaseBySlice_deg"] = np.round(np.degrees(echo_phase), 2).tolist()
+        sidecar["ImageShotPhaseCorrection"] = ("constant+readout-linear per shot, support-constrained, "
+                                               "kept only where it lowers GEF" if use_image_shot else "off")
+        sidecar["UncorrectedImage"] = (Path(stem).name + "_uncorrected.nii.gz"
+                                       if save_uncorrected and any_phase_correction else None)
+        steps = ("GEF_uncorrected", "GEF_echo_phase", "GEF_shot_navigator", "GEF_final")
+        sidecar["GhostEnergyFractionMedian"] = {
+            label: {k: float(np.nanmedian([r[k] for r in phase_qa if r["B0"] == b0 and k in r]))
+                    for k in steps if any(r["B0"] == b0 and k in r for r in phase_qa)}
+            for label, b0 in (("b0", True), ("diffusion_weighted", False))}
+        if phase_qa:
+            Path(stem + "_phase_qa.json").write_text(json.dumps(phase_qa, indent=1))
         if nav_on == 2:
             sidecar["PerShotNavigator"] = shot_nav_qa
             Path(stem + "_shot_nav_phases.json").write_text(json.dumps(shot_nav_qa, indent=2))
@@ -771,8 +963,8 @@ def run_recon(filename, output_dir=None):
     print("rx_gain: ", rx_gain)
     print("tx_gain: ", tx_gain)
 
-    return dict(image=img_all, kspace=k_sort_all, raw=k_acq_all, header=header_text,
-                diffusion=diff, shot_navigator=shot_nav_qa)
+    return dict(image=img_all, image_uncorrected=img_raw_all, kspace=k_sort_all, raw=k_acq_all,
+                header=header_text, diffusion=diff, shot_navigator=shot_nav_qa, phase_qa=phase_qa)
 
 if __name__ == "__main__":
     import argparse
@@ -780,11 +972,17 @@ if __name__ == "__main__":
     parser.add_argument("mrd", nargs="?", default=filename)
     parser.add_argument("--output-dir")
     parser.add_argument("--no-figures", action="store_true")
-    parser.add_argument("--shot-nav-mode", choices=("off", "constant", "constant+linear"), default=shot_nav_mode)
+    parser.add_argument("--nav-mode", choices=("auto", "off", "phase", "deramp", "flatten"), default=nav_mode)
+    parser.add_argument("--shot-nav-mode", choices=("auto", "off", "constant", "constant+linear"), default=shot_nav_mode)
+    parser.add_argument("--image-shot-mode", choices=("auto", "off", "on"), default=image_shot_mode)
+    parser.add_argument("--no-uncorrected", action="store_true", help="skip <stem>_uncorrected.nii.gz")
     parser.add_argument("--b-calibration", default=str(b_calibration_path))
     args = parser.parse_args()
     if args.no_figures:
         save_images_mode = None
+    nav_mode = args.nav_mode
     shot_nav_mode = args.shot_nav_mode
+    image_shot_mode = args.image_shot_mode
+    save_uncorrected = not args.no_uncorrected
     b_calibration_path = args.b_calibration
     run_recon(args.mrd, args.output_dir)

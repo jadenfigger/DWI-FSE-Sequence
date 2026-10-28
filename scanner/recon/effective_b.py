@@ -16,7 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 AXES = "logical x=read, y=phase, z=slice; s/mm^2; columns bxx byy bzz bxy bxz byz"
-MODEL_REVISION = "primary-pwc-rf3us-gradient-rfdelay-v3-acquired-nav2-hazard-gated"
+MODEL_REVISION = "v184-primary-pwc-rf3us-gradient-rfdelay-v4-acquired-nav2-perrow-rfprovenance"
 
 
 def components(matrix):
@@ -29,8 +29,8 @@ def resolve_ppl(protocol):
     if not m:
         raise ValueError("embedded :PPL is missing")
     name = m[1].strip().strip('"').replace("\\", "/").rsplit("/", 1)[-1]
-    version = re.search(r"-([\d.]+)\.ppl$", name, re.I)
-    if not version or version[1] not in ("1.8", "1.81", "1.82", "1.83", "1.91", "1.911", "1.912"):
+    version = re.search(r"-([\d.]+)(?:_newrf)?\.ppl$", name, re.I)
+    if not version or version[1] not in ("1.8", "1.81", "1.82", "1.83", "1.84", "1.91", "1.911", "1.912"):
         raise ValueError(f"unsupported sequence {name}")
     # Console v1.91 scans used the method-only v7 snapshot, whereas scanner/1.91
     # currently holds a different combined source. Resolve to the acquired lineage.
@@ -39,6 +39,20 @@ def resolve_ppl(protocol):
     if len(paths) != 1:
         raise FileNotFoundError(f"repo PPL not found for {name}")
     return paths[0], version[1]
+
+
+def navigator_policy(protocol, nav_mode="auto", shot_mode="auto"):
+    """Resolve automatic navigator defaults without overriding explicit choices."""
+    try:
+        _, version = resolve_ppl(protocol)
+    except (ValueError, FileNotFoundError):
+        version = None
+    # v1.84: per-echo navigator phase only (the 20 October in-vivo off-centre
+    # fix); amplitude deramp stays off. nav_on 2 shot phases are measured.
+    defaults = ("phase", "constant+linear") if version == "1.84" else ("deramp", "constant+linear")
+    nav = defaults[0] if nav_mode == "auto" else nav_mode
+    shot = defaults[1] if shot_mode == "auto" else shot_mode
+    return nav, shot
 
 
 def _integrate(led, t0, t1, flips, frozen, lag):
@@ -74,6 +88,26 @@ def _integrate(led, t0, t1, flips, frozen, lag):
     return q, B
 
 
+def diffusion_row_overrides(diff, row, count, *, big_delta=True, small_delta=True):
+    """Mapper overrides for one diffusion row, repeated over active rows."""
+    result = {}
+    if big_delta and "big_deltas_us" in diff:
+        result["acq_deltas"] = [int(round(diff["big_deltas_us"][row]))] * count
+    if small_delta and "small_deltas_us" in diff:
+        result["acq_small_deltas"] = [int(round(diff["small_deltas_us"][row]))] * count
+    return result
+
+
+def nominal_b_from_dac(protocol, diff):
+    """Stejskal-Tanner nominal b for DAC-mode steps, using row timing."""
+    d = np.asarray(diff.get("small_deltas", np.full(diff["n"], diff["delta"]))) * .001
+    D = np.asarray(diff.get("big_deltas", np.full(diff["n"], diff["big_delta"]))) * .001
+    h = re.search(r":GRADIENT_STRENGTH\s+\w+,\s*\d+,\s*(-?\d+)", protocol)
+    if not h:
+        return np.zeros(diff["n"])
+    return 39.69 * d*d*(D-d/3) * (diff["dac"] / 32767 * float(h[1]) * 1000)**2
+
+
 def _model(ppl, protocol, diff, imaging_views, echo):
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
@@ -82,12 +116,15 @@ def _model(ppl, protocol, diff, imaging_views, echo):
     from dwfse.ppl.ppr import read_ppr
     count = diff["n"]
     matrices, branches, shot_indices = [], [], []
+    representative_rf = None
     # The mapper accepts a PPR file. Only this temporary copy is created; the
     # adjacent PPR and raw scan are never used or modified.
     with tempfile.TemporaryDirectory(prefix="dwfse_beff_") as directory:
         ppr = Path(directory) / "embedded.ppr"
         ppr.write_text(protocol, encoding="latin-1")
         acquired, _ = read_ppr(ppr)
+        has_big_delta_array = re.search(r"^:VAR_ARRAY\s+acq_deltas,", protocol, re.M | re.I) is not None
+        has_small_delta_array = re.search(r"^:VAR_ARRAY\s+acq_small_deltas,", protocol, re.M | re.I) is not None
         mode2 = acquired.get("nav_on", 0) == 2
         # One leading volume train per slice/block precedes imaging. Preserve
         # actual mode-2 waveforms, including its mirrored phase rewinder. Averages
@@ -108,6 +145,14 @@ def _model(ppl, protocol, diff, imaging_views, echo):
             m = re.search(rf":VAR_ARRAY\s+{key},\s*\d+,(.*?)(?=\r?\n:|\Z)", protocol, re.S | re.I)
             vals = [float(v) for v in re.findall(r"-?[\d.]+", m[1])]
             overrides[key] = [int(vals[row])] * count
+            # Timing arrays are in microseconds in the PPR. Select the
+            # diffusion row being modelled, then repeat it across the mapper's
+            # active acquisition rows so each cached matrix uses its own Δ/δ.
+            overrides.update(diffusion_row_overrides(
+                diff, row, count,
+                big_delta=has_big_delta_array,
+                small_delta=has_small_delta_array,
+            ))
             it = map_events(ppl, ppr, overrides=overrides, max_shots=max_shots,
                             rf_latency_us=3., stmt_cost_us=0., expr_costs=True, expr_scale=.8)
             if it.vars.get("v19_error_code") and it.vars["v19_error_code"].value:
@@ -124,7 +169,15 @@ def _model(ppl, protocol, diff, imaging_views, echo):
                 starts = [e[1] for e in it.misc_events if e[0] == "shot"]
                 shot_index = int(np.searchsorted(starts, first_imaging["t_init"], side="right"))
             led = build_ledger(it, shot_index)
-            rf = led["rf"]
+            # The optional CHESS Gaussian is a saturation pulse, not the
+            # imaging excitation. Including it here shifts the excitation and
+            # refocusing indices and corrupts the primary-pathway model.
+            chess_gauss = ("chess_rfnum" in ppl.read_text(encoding="latin-1")
+                           and re.search(r"^:VAR\s+chess_on,\s*1\b", protocol, re.M | re.I)
+                           and re.search(r"^:VAR\s+chess_gauss,\s*[1-9]\d*\b", protocol, re.M | re.I))
+            rf = [p for p in led["rf"] if not (chess_gauss and p.get("frame", "").lower() == "gauss")]
+            if representative_rf is None:
+                representative_rf = rf
             adcs = adc_middle_times(it, led)
             if len(adcs) < echo or not rf:
                 raise ValueError("event model produced no requested imaging echo")
@@ -146,7 +199,84 @@ def _model(ppl, protocol, diff, imaging_views, echo):
             matrices.append(b[np.ix_([2, 1, 0], [2, 1, 0])])
             branches.append(branch)
             shot_indices.append(shot_index)
-    return dict(matrices=np.asarray(matrices).tolist(), branches=branches, shot_indices=shot_indices)
+    return dict(matrices=np.asarray(matrices).tolist(), branches=branches,
+                shot_indices=shot_indices,
+                RFEvents=_rf_event_metadata(representative_rf or []))
+
+
+def _rf_event_metadata(events):
+    """Describe played RF events without claiming a measured flip angle.
+
+    The v1.84 RF pair has distinct excitation and refocuser frames.  Its
+    nominal flip targets are metadata only; the source-model b tensor still
+    uses ideal instantaneous flips and the event multiplier is not a B1
+    calibration.
+    """
+    output = []
+    for event in events:
+        frame = str(event.get("frame", ""))
+        lower = frame.lower()
+        if lower == "v184_exc90":
+            role, target = "excitation", 90
+        elif lower == "v184_ref180":
+            role, target = "refocusing", 180
+        else:
+            role, target = "unspecified", None
+        amp = np.asarray(event.get("amp", []), dtype=float)
+        dwell = float(event.get("dt", 0.0))
+        samples = np.asarray(event.get("samples", []), dtype=float)
+        duration = float(len(samples) * dwell)
+        # The paired v1.84 frames have exactly two zero guard records around
+        # the 666-record active pulse. `gated_samples` measures RF-on state
+        # transitions, which can include a boundary record and is not the
+        # pulse-library active-sample count.
+        guards = 2 if lower in ("v184_exc90", "v184_ref180") and len(samples) >= 2 else 0
+        active_samples = len(samples) - guards if guards else int(event.get("gated_samples", 0))
+        output.append({
+            "Role": role,
+            "NominalFlipTargetDeg": target,
+            "Frame": frame,
+            "Library": event.get("library"),
+            "Multiplier": float(event.get("mul", 0.0)),
+            "StartTimeUs": float(event.get("t_go", 0.0)),
+            "CenterTimeUs": float(event.get("t_center", 0.0)),
+            "DurationUs": duration,
+            "ActiveSampleCount": int(active_samples),
+            "ZeroGuardSampleCount": int(guards),
+            "ActiveDurationUs": float(active_samples * dwell),
+            "TransmitGateDurationUs": float(event.get("gated_samples", 0) * dwell),
+            "DwellUs": dwell,
+            "PeakAbsNormalizedAmplitude": float(np.max(np.abs(amp))) if amp.size else 0.0,
+            "SignedNormalizedAreaUs": float(np.sum(amp) * dwell) if amp.size else 0.0,
+            "NormalizedEnergyUs": float(np.sum(amp * amp) * dwell) if amp.size else 0.0,
+            "FlipAngleCalibration": "nominal target only; scanner B1/rfcal not independently measured",
+        })
+    return output
+
+
+def _rf_library_provenance(ppl):
+    """Hash every declared RF1 library when its source file is local."""
+    declarations = re.findall(
+        r'^#use\s+RF1\s+"([^"\r\n]+)"\s+(\w+)\b',
+        ppl.read_text(encoding="latin-1"), re.M | re.I)
+    libraries = []
+    for declared, alias in declarations:
+        basename = declared.replace("\\", "/").rsplit("/", 1)[-1]
+        candidates = [ROOT / "scanner/rf" / basename,
+                      ROOT / "scanner/utilities" / basename]
+        library = next((p for p in candidates if p.is_file()), None)
+        libraries.append({
+            "Alias": alias,
+            "Declared": declared,
+            "Path": str(library) if library else None,
+            "SHA256": hashlib.sha256(library.read_bytes()).hexdigest() if library else None,
+        })
+    primary = next((item for item in libraries if item["Alias"].lower() == "pf1"), None)
+    result = {"Declared": primary["Declared"] if primary else None,
+              "Path": primary["Path"] if primary else None,
+              "SHA256": primary["SHA256"] if primary else None,
+              "Libraries": libraries}
+    return result
 
 
 def effective_b(protocol, diff, no_volumes, imaging_views, pe_order=1,
@@ -158,22 +288,22 @@ def effective_b(protocol, diff, no_volumes, imaging_views, pe_order=1,
     # ETL comes from embedded protocol for linear/reverse-centric centre echo.
     m = re.search(r":VIEWS_PER_SEGMENT\s+\w+,\s*(\d+)", protocol)
     etl = int(m[1]) if m else 8
-    if re.search(r"^:VAR\s+nav_on,\s*2", protocol, re.M):
+    if re.search(r"^:VAR\s+nav_on,\s*2\b", protocol, re.M):
         etl -= 1   # mode 2 stores VIEWS_PER_SEGMENT = ETL+1
     echo = 1 if pe_order == 1 else (etl if pe_order == 6 else etl // 2 + 1)
     nominal = diff["b"]
     if nominal is None:
-        d, D = diff["delta"] * .001, diff["big_delta"] * .001
         # Same nominal diffusion-lobe kernel as PPL (grad_var is Hz/mm).
-        h = re.search(r":GRADIENT_STRENGTH\s+\w+,\s*\d+,\s*(-?\d+)", protocol)
-        nominal = 39.69 * d*d*(D-d/3) * (diff["dac"] / 32767 * float(h[1]) * 1000)**2 if h else np.zeros(diff["n"])
+        nominal = nominal_b_from_dac(protocol, diff)
     nominal_matrices = nominal[:, None, None] * diff["unit"][:, :, None] * diff["unit"][:, None, :]
     matrices = nominal_matrices.copy()
     source, applied, details = "nominal-fallback", False, {}
     try:
         ppl, version = resolve_ppl(protocol)
+        rf_library = _rf_library_provenance(ppl)
         hashes = dict(PPL=hashlib.sha256(ppl.read_bytes()).hexdigest(),
-                      Protocol=hashlib.sha256(protocol.encode("latin-1")).hexdigest())
+                      Protocol=hashlib.sha256(protocol.encode("latin-1")).hexdigest(),
+                      RF1={item["Alias"]: item["SHA256"] for item in rf_library["Libraries"]})
         key = hashlib.sha256(json.dumps([MODEL_REVISION, hashes, echo], sort_keys=True).encode()).hexdigest()
         details["CacheKey"] = key
         cache = Path(cache_dir) / (key + ".json") if cache_dir else None
@@ -191,7 +321,9 @@ def effective_b(protocol, diff, no_volumes, imaging_views, pe_order=1,
             raise ValueError("invalid cached/modelled b-matrix table")
         matrices = candidate
         source = "event-model-primary-pathway"
-        details.update(Hashes=hashes, PPL=str(ppl), Branches=model["branches"], ModelRevision=MODEL_REVISION,
+        details.update(Hashes=hashes, PPL=str(ppl), RF1Library=rf_library,
+                       RFEvents=model.get("RFEvents", []),
+                       Branches=model["branches"], ModelRevision=MODEL_REVISION,
                        RepresentativeImagingShotIndex=model.get("shot_indices", []))
         if calibration_path and Path(calibration_path).exists():
             try:
