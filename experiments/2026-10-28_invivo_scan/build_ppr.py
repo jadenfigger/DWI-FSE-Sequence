@@ -36,6 +36,13 @@ SOURCE = ROOT / "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl"
 TEMPLATE = (ROOT / "experiments/2026-10-20_invivo_full_scan"
             "/FSE-DWI_10-20-2026_v184_full_D15-45_d5_N24_7sl_pitch2p0/FSE-DWI_10-20-2026_v184_test0.ppr")
 STEM = "FSE-DWI_10-28-2026_v184_D40_d4_4shell_N24_3sl_nav2"
+# Quick pilot, same protocol: b0, then b6000 along the worst (y, phase encode,
+# dorsoventral) and best (x, readout, left-right) axes for motion ghosting in
+# the 12/20 October in-vivo data.
+PILOT_STEM = "FSE-DWI_10-28-2026_v184_pilot_b0_b6000_y_x_3sl_nav2"
+PILOT_ROWS = np.array([[0, 1000, 0, 0, 40000],
+                       [6000, 0, 1000, 0, 40000],
+                       [6000, 1000, 0, 0, 40000]])
 
 DELTA_MS, SMALL_DELTA_MS = 40, 4
 SCHEME = {DELTA_MS: [(0, 4), (1000, 24), (2500, 24), (4000, 24), (6000, 24)]}
@@ -69,11 +76,9 @@ def geometry():
         gp_init_var=int(phase * 32767), smy=abs(phase))
 
 
-def build():
+def build(stem, rows):
     text = TEMPLATE.read_bytes().decode("latin1").replace("\r\n", "\n")
     geo = geometry()
-    rows = order_rows(build_rows(SCHEME, SMALL_DELTA_MS), "interleave",
-                      small_delta_ms=SMALL_DELTA_MS, seed=0)
     text = patch_ppr(text, rows, SMALL_DELTA_MS)
     scalars = {
         "tr": TR, "te": TE, "esp": ESP, "sm_delta": SMALL_DELTA_MS * 1000,
@@ -101,17 +106,17 @@ def build():
     text = replace_record(text, ":FOV_OFFSETS ", f":FOV_OFFSETS {n}\n" +
                           "\n".join(f", 0, 0, {z:g}" for z in geo["offsets_mm"]))
     data = ordered_bytes(text.replace("\n", "\r\n").encode("latin1"), SOURCE)
-    folder = HERE / STEM
+    folder = HERE / stem
     folder.mkdir(exist_ok=True)
-    path = folder / f"{STEM}.ppr"
+    path = folder / f"{stem}.ppr"
     path.write_bytes(data)
     with (folder / "acquisition_rows.csv").open("w", encoding="utf8") as fh:
         fh.write("row_1based,acq_b,acq_x,acq_y,acq_z,acq_deltas_us\n")
         fh.writelines(",".join(map(str, (i, *r))) + "\n" for i, r in enumerate(rows.tolist(), 1))
-    return path, rows, geo
+    return path, geo
 
 
-def validate(path, rows, geo):
+def validate(path, rows, geo, shells_expected, b0_slots):
     raw = path.read_bytes()
     p, _ = read_ppr(path)
     n = len(rows)
@@ -128,12 +133,11 @@ def validate(path, rows, geo):
         "table_matches_generator": np.array_equal(table, rows),
         "tails_zero": all(not any(p[k][n:]) for k in ("acq_b", "acq_x", "acq_y", "acq_z", "acq_deltas")),
         "small_deltas_inherit": not any(p["acq_small_deltas"]) and p["sm_delta"] == 4000,
-        "counts": p["no_experiments"] == p["no_diff_acq"] == n == 100,
-        "shells": shells == {0: 4, 1000: 24, 2500: 24, 4000: 24, 6000: 24},
-        "b0_slots": np.flatnonzero(table[:, 0] == 0).tolist() == [0, 25, 50, 75],
+        "counts": p["no_experiments"] == p["no_diff_acq"] == n,
+        "shells": shells == shells_expected,
+        "b0_slots": np.flatnonzero(table[:, 0] == 0).tolist() == b0_slots,
         "Delta40_every_row": set(table[:, 4].tolist()) == {40000},
         "unit_directions": bool(np.all(np.abs(norm2 - 1e6) <= 3e3)),
-        "tensor_rank6_per_shell": int(np.linalg.matrix_rank(design)) == 6,
         "timing": (p["tr"], p["te"], p["esp"], p["sample_period"]) == (TR, TE, ESP, SAMPLE_PERIOD),
         "nav2_layout": (p["nav_on"], p["no_views"], p["views_per_seg"]) == (2, RAW_VIEWS, ETL + 1),
         "geometry": (p["no_slices"] == 3 and p["fov_slice_off"] == geo["fov_slice_off"]
@@ -146,6 +150,8 @@ def validate(path, rows, geo):
                                and diff["small_deltas"].tolist() == [4.0] * n),
         "recon_PE_permutation": set(pe_rows(N_PE, ETL, 1)) == set(range(N_PE)),
     }
+    if len(v) >= 6:
+        checks["tensor_rank6_per_shell"] = int(np.linalg.matrix_rank(design)) == 6
     # Every row's PPL preflight on the exact file, no overrides.
     it = map_events(SOURCE, path, max_shots=0, rf_latency_us=3, **NOMINAL)
     snaps = [e[2] for e in it.misc_events if e[0] == "preflight"]
@@ -173,28 +179,39 @@ def validate(path, rows, geo):
     return checks, reported, it.out, vol.t / 1e6
 
 
-def main():
-    path, rows, geo = build()
-    checks, reported, preflight_msgs, volume_s = validate(path, rows, geo)
+def check(stem, rows, shells_expected, b0_slots):
+    path, geo = build(stem, rows)
+    checks, reported, preflight_msgs, volume_s = validate(path, rows, geo, shells_expected, b0_slots)
     seconds = (len(rows) * SHOTS + 4) * TR / 1000
     result = {
-        "ppr": path.relative_to(ROOT).as_posix(), "sha256": sha(path),
-        "template": TEMPLATE.relative_to(ROOT).as_posix(), "source_ppl_sha256": sha(SOURCE),
-        "generator": "scanner/recon/make_dirs.py", "generator_sha256": sha(ROOT / "scanner/recon/make_dirs.py"),
-        "geometry": geo, "duration_s": seconds,
-        "duration": f"{int(seconds // 60)}:{seconds % 60:04.1f}",
-        "ppl_reported": reported, "preflight_messages": preflight_msgs,
+        "ppr": path.relative_to(ROOT).as_posix(), "sha256": sha(path), "volumes": len(rows),
+        "duration_s": seconds, "duration": f"{int(seconds // 60)}:{seconds % 60:04.1f}",
+        "ppl_reported": sorted(set(reported)), "preflight_messages": preflight_msgs,
         "modelled_one_volume_s": volume_s, "checks": checks,
         "all_checks_pass": all(checks.values()),
-        "not_covered": ["vendor console acceptance", "slice_interleave ordering on hardware",
-                        "RF calibration (rfcal 594 is an inherited seed)", "CHESS on this subject",
-                        "full 100-volume playback"],
     }
-    (HERE / "validation.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
     for k, ok in checks.items():
         print(f"{'PASS' if ok else 'FAIL'}  {k}")
-    print("\n".join(reported))
-    print(f"{path.relative_to(ROOT)}  duration {result['duration']}  all pass: {result['all_checks_pass']}")
+    print(f"{result['ppr']}  duration {result['duration']}  all pass: {result['all_checks_pass']}\n")
+    return result
+
+
+def main():
+    rows = order_rows(build_rows(SCHEME, SMALL_DELTA_MS), "interleave",
+                      small_delta_ms=SMALL_DELTA_MS, seed=0)
+    protocols = [
+        check(STEM, rows, {0: 4, 1000: 24, 2500: 24, 4000: 24, 6000: 24}, [0, 25, 50, 75]),
+        check(PILOT_STEM, PILOT_ROWS, {0: 1, 6000: 2}, [0]),
+    ]
+    result = {
+        "template": TEMPLATE.relative_to(ROOT).as_posix(), "source_ppl_sha256": sha(SOURCE),
+        "generator": "scanner/recon/make_dirs.py", "generator_sha256": sha(ROOT / "scanner/recon/make_dirs.py"),
+        "geometry": geometry(), "protocols": protocols,
+        "not_covered": ["vendor console acceptance", "slice_interleave ordering on hardware",
+                        "RF calibration (rfcal 594 is an inherited seed)", "CHESS on this subject",
+                        "full multi-volume playback"],
+    }
+    (HERE / "validation.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
 
 
 if __name__ == "__main__":

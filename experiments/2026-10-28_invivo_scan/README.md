@@ -26,6 +26,16 @@ frequency (at 25 kHz each 195 Hz is a 1-px readout shift), keep RX gain at 180
 for the whole session, and check that the bandwidth field reads 25.0 kHz /
 40 µs.
 
+## Quick pilot
+
+`FSE-DWI_10-28-2026_v184_pilot_b0_b6000_y_x_3sl_nav2/…pilot_b0_b6000_y_x_3sl_nav2.ppr`:
+identical settings (nav_on 2, 3 slices, TR 2500, TE 54, 25 kHz/ESP 13,
+Δ40/δ4), three volumes: b0, b6000 along **+y** (phase encode, dorsoventral:
+the worst axis for motion ghosting on 12 and 20 October) and b6000 along
+**+x** (readout, left–right: the best). **1:17.5.** One volume per direction
+shows whether the nav_on 2 correction works; ranking the directions needs
+repeats, because identical repeats ghosted anywhere from 0.05 to 0.83 GEF on 20 October.
+
 ## Validation
 
 `python experiments/2026-10-28_invivo_scan/build_ppr.py` rebuilds the PPR and
