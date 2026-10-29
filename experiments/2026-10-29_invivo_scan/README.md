@@ -31,6 +31,21 @@ TE is fixed, so every Δ has the same SNR:
 Motion sensitivity at b6000 is 10.0, 12.6 and 15.8 rad per mm/s at Δ15, 25 and
 40 (δ4.6), so expect the most uncorrected ghosting at Δ40.
 
+## Pre-scan ETL comparison (ETL 8 vs ETL 16)
+
+`FSE-DWI_10-29-2026_v184_ETL8_D40_d4p6_TE54_b0-b6000_N32_3sl_nav2/…` and
+`…ETL16…`: the full-scan settings above at Δ40 only, 4 b0 (rows 1, 10, 19,
+28) + the full scan's 32 b6000 directions, same order in both. The files
+differ only in VIEWS_PER_SEGMENT (9 vs 17); both have NO_VIEWS 153, because
+nav_on 2 gives 17 shots × 9 echoes at ETL 8 and 9 shots × 17 echoes at ETL 16.
+
+| | ETL 8 | ETL 16 |
+|---|---|---|
+| Shots per volume (incl. volume navigator) | 17 | 9 |
+| Duration | **25:40** | **13:40** |
+| Per-shot navigator echo | echo 9 (≈104 ms after echo 1) | echo 17 (≈208 ms after echo 1) |
+| PE blur (modelled PSF FWHM) | ~1.7 px | ~2.7 px |
+
 ## Validation
 
 `python experiments/2026-10-29_invivo_scan/build_ppr.py` (reuses the 28

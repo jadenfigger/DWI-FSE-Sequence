@@ -57,16 +57,22 @@ SHOTS = N_PE // ETL + 1      # volume-navigator train + imaging shots
 RAW_VIEWS = SHOTS * (ETL + 1)  # nav_on 2 appends one PE=0 echo to every shot
 
 
+def layout(etl):
+    """(shots, raw views) for nav_on 2: volume-navigator train + imaging shots, ETL+1 echoes each."""
+    shots = N_PE // etl + 1
+    return shots, shots * (etl + 1)
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def geometry():
+def geometry(raw_views=RAW_VIEWS):
     """Console PARSETUP values, same inferred equations as build_pprs.py."""
     # The PPL's offset table is 400 units per nominal slice thickness.
     dac = [int(round(400 * z / THICKNESS_MM)) for z in OFFSETS_MM]
     read = -1 / (FOV_MM * SAMPLE_PERIOD * 1e-7 * G0)
-    phase = -(RAW_VIEWS / 2) / (FOV_MM * 2.5e-3 * G0)       # raw views incl. navigators
+    phase = -(raw_views / 2) / (FOV_MM * 2.5e-3 * G0)       # raw views incl. navigators
     return dict(
         fov_slice_off=dac,
         offsets_mm=[d * THICKNESS_MM / 400 for d in dac],
@@ -76,13 +82,14 @@ def geometry():
         gp_init_var=int(phase * 32767), smy=abs(phase))
 
 
-def build(stem, rows, small_delta_ms=SMALL_DELTA_MS, folder=HERE):
+def build(stem, rows, small_delta_ms=SMALL_DELTA_MS, folder=HERE, etl=ETL):
     text = TEMPLATE.read_bytes().decode("latin1").replace("\r\n", "\n")
-    geo = geometry()
+    _, raw_views = layout(etl)
+    geo = geometry(raw_views)
     text = patch_ppr(text, rows, small_delta_ms)
     scalars = {
         "tr": TR, "te": TE, "esp": ESP, "sm_delta": int(round(small_delta_ms * 1000)),
-        "nav_on": 2, "no_views": RAW_VIEWS, "views_per_seg": ETL + 1,
+        "nav_on": 2, "no_views": raw_views, "views_per_seg": etl + 1,
         "no_slices": len(OFFSETS_MM), "slice_interleave": 2,
         "v184_phase_on": 0, "v183_phmode": 0, "v183_phcal": 0, "phcor0": 0,
     }
@@ -116,8 +123,9 @@ def build(stem, rows, small_delta_ms=SMALL_DELTA_MS, folder=HERE):
     return path, geo
 
 
-def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DELTA_MS):
+def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DELTA_MS, etl=ETL):
     sd_us = int(round(small_delta_ms * 1000))
+    shots, raw_views = layout(etl)
     raw = path.read_bytes()
     p, _ = read_ppr(path)
     n = len(rows)
@@ -139,7 +147,7 @@ def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DE
         "b0_slots": np.flatnonzero(table[:, 0] == 0).tolist() == b0_slots,
         "unit_directions": bool(np.all(np.abs(norm2 - 1e6) <= 3e3)),
         "timing": (p["tr"], p["te"], p["esp"], p["sample_period"]) == (TR, TE, ESP, SAMPLE_PERIOD),
-        "nav2_layout": (p["nav_on"], p["no_views"], p["views_per_seg"]) == (2, RAW_VIEWS, ETL + 1),
+        "nav2_layout": (p["nav_on"], p["no_views"], p["views_per_seg"]) == (2, raw_views, etl + 1),
         "geometry": (p["no_slices"] == 3 and p["fov_slice_off"] == geo["fov_slice_off"]
                      and p["gs_var"] == -918),
         "orientation_arrays_3": all(len(p[k]) == 3 for k in
@@ -148,7 +156,7 @@ def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DE
         "read_phase_DAC": (p["gr_var"], p["gp_init_var"]) == (geo["gr_var"], geo["gp_init_var"]),
         "recon_reads_timing": (diff["big_deltas"].tolist() == (table[:, 4] / 1000).tolist()
                                and diff["small_deltas"].tolist() == [sd_us / 1000] * n),
-        "recon_PE_permutation": set(pe_rows(N_PE, ETL, 1)) == set(range(N_PE)),
+        "recon_PE_permutation": set(pe_rows(N_PE, etl, 1)) == set(range(N_PE)),
     }
     if len(v) >= 6:
         checks["tensor_rank6_per_shell"] = int(np.linalg.matrix_rank(design)) == 6
@@ -166,7 +174,7 @@ def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DE
     over = {"no_diff_acq": 1, "no_experiments": 1, "no_disacq": 0, "report_on": 1}
     for k, val in zip(("acq_b", "acq_x", "acq_y", "acq_z", "acq_deltas"), row):
         over[k] = [int(val)] + [0] * 511
-    vol = map_events(SOURCE, path, overrides=over, max_shots=3 * SHOTS, rf_latency_us=3, **NOMINAL)
+    vol = map_events(SOURCE, path, overrides=over, max_shots=3 * shots, rf_latency_us=3, **NOMINAL)
     printed = [m.strip() for _, m in vol.out if m.strip()]
     errors = [m for m in printed if "too short" in m or "E043" in m or "abort" in m.lower()]
     per_slice = defaultdict(list)
@@ -174,18 +182,18 @@ def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DE
         per_slice[a["vars"]["current_slice"]].append(a["vars"]["gp_mul"])
     checks["volume_completed"] = vol.vars["completed_ex"].value == 1 and not errors
     checks["volume_3_slices_153_ADC"] = (sorted(per_slice) == [1, 2, 3]
-                                         and all(len(v) == RAW_VIEWS for v in per_slice.values()))
+                                         and all(len(v) == raw_views for v in per_slice.values()))
     checks["volume_128_unique_PE"] = all(set(range(-64, 64)) <= set(v) for v in per_slice.values())
     checks["no_timer_overrun"] = not any(f["kind"] == "timer_overrun" for f in vol.flags)
     reported = [m for m in printed if m.startswith(("Minimum", "Max achievable", "b[0]"))]
     return checks, reported, it.out, vol.t / 1e6
 
 
-def check(stem, rows, shells_expected, b0_slots, small_delta_ms=SMALL_DELTA_MS, folder=HERE):
-    path, geo = build(stem, rows, small_delta_ms, folder)
+def check(stem, rows, shells_expected, b0_slots, small_delta_ms=SMALL_DELTA_MS, folder=HERE, etl=ETL):
+    path, geo = build(stem, rows, small_delta_ms, folder, etl)
     checks, reported, preflight_msgs, volume_s = validate(path, rows, geo, shells_expected, b0_slots,
-                                                          small_delta_ms)
-    seconds = (len(rows) * SHOTS + 4) * TR / 1000
+                                                          small_delta_ms, etl)
+    seconds = (len(rows) * layout(etl)[0] + 4) * TR / 1000
     result = {
         "ppr": path.relative_to(ROOT).as_posix(), "sha256": sha(path), "volumes": len(rows),
         "duration_s": seconds, "duration": f"{int(seconds // 60)}:{seconds % 60:04.1f}",

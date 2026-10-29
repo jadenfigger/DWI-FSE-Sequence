@@ -28,6 +28,11 @@ SMALL_DELTA_MS = 4.6
 SHELLS = [(0, 4), (1000, 12), (2500, 24), (4000, 24), (6000, 32)]
 SCHEME = {delta: SHELLS for delta in (15, 25, 40)}
 STEM = "FSE-DWI_10-29-2026_v184_D15-25-40_d4p6_TE54_4shell_3sl_nav2"
+# Pre-scan ETL comparison: full-scan settings, Delta 40 only, 4 b0 + the
+# same 32 b6000 directions as the full scan.
+ETL_SCHEME = {40: [(0, 4), (6000, 32)]}
+ETL_STEMS = {etl: f"FSE-DWI_10-29-2026_v184_ETL{etl}_D40_d4p6_TE54_b0-b6000_N32_3sl_nav2"
+             for etl in (8, 16)}
 
 
 def boundary(small_us):
@@ -50,11 +55,15 @@ def main():
     result["small_delta_boundary_at_Delta15_b6000"] = {
         "4542 us accepted": boundary(4542), "4543 us accepted": boundary(4543),
         "4000 us accepted": boundary(4000)}
-    result.update(template=base.TEMPLATE.relative_to(ROOT).as_posix(),
-                  source_ppl_sha256=base.sha(base.SOURCE),
-                  generator_sha256=base.sha(ROOT / "scanner/recon/make_dirs.py"),
-                  geometry=base.geometry())
-    (HERE / "validation.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
+    etl_rows = base.order_rows(base.build_rows(ETL_SCHEME, SMALL_DELTA_MS), "interleave",
+                               small_delta_ms=SMALL_DELTA_MS, seed=0)
+    etl_results = [base.check(stem, etl_rows, {0: 4, 6000: 32}, [0, 9, 18, 27],
+                              SMALL_DELTA_MS, HERE, etl) for etl, stem in ETL_STEMS.items()]
+    summary = dict(template=base.TEMPLATE.relative_to(ROOT).as_posix(),
+                   source_ppl_sha256=base.sha(base.SOURCE),
+                   generator_sha256=base.sha(ROOT / "scanner/recon/make_dirs.py"),
+                   geometry=base.geometry(), protocols=[result, *etl_results])
+    (HERE / "validation.json").write_text(json.dumps(summary, indent=2, default=str) + "\n")
     print(json.dumps(result["small_delta_boundary_at_Delta15_b6000"]))
 
 
