@@ -76,12 +76,12 @@ def geometry():
         gp_init_var=int(phase * 32767), smy=abs(phase))
 
 
-def build(stem, rows):
+def build(stem, rows, small_delta_ms=SMALL_DELTA_MS, folder=HERE):
     text = TEMPLATE.read_bytes().decode("latin1").replace("\r\n", "\n")
     geo = geometry()
-    text = patch_ppr(text, rows, SMALL_DELTA_MS)
+    text = patch_ppr(text, rows, small_delta_ms)
     scalars = {
-        "tr": TR, "te": TE, "esp": ESP, "sm_delta": SMALL_DELTA_MS * 1000,
+        "tr": TR, "te": TE, "esp": ESP, "sm_delta": int(round(small_delta_ms * 1000)),
         "nav_on": 2, "no_views": RAW_VIEWS, "views_per_seg": ETL + 1,
         "no_slices": len(OFFSETS_MM), "slice_interleave": 2,
         "v184_phase_on": 0, "v183_phmode": 0, "v183_phcal": 0, "phcor0": 0,
@@ -106,8 +106,8 @@ def build(stem, rows):
     text = replace_record(text, ":FOV_OFFSETS ", f":FOV_OFFSETS {n}\n" +
                           "\n".join(f", 0, 0, {z:g}" for z in geo["offsets_mm"]))
     data = ordered_bytes(text.replace("\n", "\r\n").encode("latin1"), SOURCE)
-    folder = HERE / stem
-    folder.mkdir(exist_ok=True)
+    folder = folder / stem
+    folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{stem}.ppr"
     path.write_bytes(data)
     with (folder / "acquisition_rows.csv").open("w", encoding="utf8") as fh:
@@ -116,7 +116,8 @@ def build(stem, rows):
     return path, geo
 
 
-def validate(path, rows, geo, shells_expected, b0_slots):
+def validate(path, rows, geo, shells_expected, b0_slots, small_delta_ms=SMALL_DELTA_MS):
+    sd_us = int(round(small_delta_ms * 1000))
     raw = path.read_bytes()
     p, _ = read_ppr(path)
     n = len(rows)
@@ -132,11 +133,10 @@ def validate(path, rows, geo, shells_expected, b0_slots):
         "console_record_order": ordered_bytes(raw, SOURCE) == raw,
         "table_matches_generator": np.array_equal(table, rows),
         "tails_zero": all(not any(p[k][n:]) for k in ("acq_b", "acq_x", "acq_y", "acq_z", "acq_deltas")),
-        "small_deltas_inherit": not any(p["acq_small_deltas"]) and p["sm_delta"] == 4000,
+        "small_deltas_inherit": not any(p["acq_small_deltas"]) and p["sm_delta"] == sd_us,
         "counts": p["no_experiments"] == p["no_diff_acq"] == n,
         "shells": shells == shells_expected,
         "b0_slots": np.flatnonzero(table[:, 0] == 0).tolist() == b0_slots,
-        "Delta40_every_row": set(table[:, 4].tolist()) == {40000},
         "unit_directions": bool(np.all(np.abs(norm2 - 1e6) <= 3e3)),
         "timing": (p["tr"], p["te"], p["esp"], p["sample_period"]) == (TR, TE, ESP, SAMPLE_PERIOD),
         "nav2_layout": (p["nav_on"], p["no_views"], p["views_per_seg"]) == (2, RAW_VIEWS, ETL + 1),
@@ -146,8 +146,8 @@ def validate(path, rows, geo, shells_expected, b0_slots):
                                     ("r_angle_var", "p_angle_var", "s_angle_var",
                                      "fov_read_off", "fov_phase_off")),
         "read_phase_DAC": (p["gr_var"], p["gp_init_var"]) == (geo["gr_var"], geo["gp_init_var"]),
-        "recon_reads_timing": (diff["big_deltas"].tolist() == [40.0] * n
-                               and diff["small_deltas"].tolist() == [4.0] * n),
+        "recon_reads_timing": (diff["big_deltas"].tolist() == (table[:, 4] / 1000).tolist()
+                               and diff["small_deltas"].tolist() == [sd_us / 1000] * n),
         "recon_PE_permutation": set(pe_rows(N_PE, ETL, 1)) == set(range(N_PE)),
     }
     if len(v) >= 6:
@@ -156,11 +156,13 @@ def validate(path, rows, geo, shells_expected, b0_slots):
     it = map_events(SOURCE, path, max_shots=0, rf_latency_us=3, **NOMINAL)
     snaps = [e[2] for e in it.misc_events if e[0] == "preflight"]
     checks["PPL_preflight_all_rows"] = [s["diff_acq_cnt"] for s in snaps] == list(range(n))
-    checks["PPL_preflight_Delta_delta"] = ([s["big_delta_us"] for s in snaps] == [40000] * n
-                                           and [s["sm_delta_us"] for s in snaps] == [4000] * n)
+    checks["PPL_preflight_Delta_delta"] = ([s["big_delta_us"] for s in snaps] == table[:, 4].tolist()
+                                           and [s["sm_delta_us"] for s in snaps] == [sd_us] * n)
     checks["PPL_no_abort_message"] = not it.out
-    # One complete b6000 volume through all three slices.
-    row = table[np.flatnonzero(table[:, 0] == 6000)[0]]
+    # One complete volume through all three slices, at the largest b and the
+    # shortest Delta among those (the highest diffusion gradient).
+    top = table[table[:, 0] == table[:, 0].max()]
+    row = top[np.argmin(top[:, 4])]
     over = {"no_diff_acq": 1, "no_experiments": 1, "no_disacq": 0, "report_on": 1}
     for k, val in zip(("acq_b", "acq_x", "acq_y", "acq_z", "acq_deltas"), row):
         over[k] = [int(val)] + [0] * 511
@@ -179,9 +181,10 @@ def validate(path, rows, geo, shells_expected, b0_slots):
     return checks, reported, it.out, vol.t / 1e6
 
 
-def check(stem, rows, shells_expected, b0_slots):
-    path, geo = build(stem, rows)
-    checks, reported, preflight_msgs, volume_s = validate(path, rows, geo, shells_expected, b0_slots)
+def check(stem, rows, shells_expected, b0_slots, small_delta_ms=SMALL_DELTA_MS, folder=HERE):
+    path, geo = build(stem, rows, small_delta_ms, folder)
+    checks, reported, preflight_msgs, volume_s = validate(path, rows, geo, shells_expected, b0_slots,
+                                                          small_delta_ms)
     seconds = (len(rows) * SHOTS + 4) * TR / 1000
     result = {
         "ppr": path.relative_to(ROOT).as_posix(), "sha256": sha(path), "volumes": len(rows),
