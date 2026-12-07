@@ -1,0 +1,12 @@
+:PPL C:/Diagnostics/dev/multiplexer_select/acqonly_multiplexer_select.ppl
+:SAMPLE_PERIOD sample_period, 100, 23, "100  KHz  10 µs"
+:OBSERVE_FREQUENCY "1H 1.5T", 64014000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:NO_SAMPLES no_points, 4
+:NO_AVERAGES no_averages, 1000
+:DATA_TYPE 0x15
+:DSP_ROUTINE dspe8ex
+:RECEIVER_MASK receiver_mask, 1
+:VAR tr, 460
+:VAR tx_gate_on, 1
+:VAR channel_number, 1

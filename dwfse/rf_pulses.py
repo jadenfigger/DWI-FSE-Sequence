@@ -2,8 +2,10 @@
 rf_pulses.py - RF shapes for the MR Solutions sinc frames used by the PPL, plus
 Bloch slice profiles.
 
-The vendor RF library (c:\\smis\\seqlib\\RFstd44.seq) is not available, so the
-frames are rebuilt from their names. Every sinc frame in the NEWSHAPE table
+These legacy analytical models rebuild frames from their names. The actual
+vendor RFstd44.seq is now available in scanner/utilities; the actual-PPL event
+mapper and v1.84 RF design/validation use its decoded samples instead. Every
+sinc frame in the NEWSHAPE table
 (PPL:598-616) satisfies  bandwidth x duration = lobes + 1:
     3lobe_sinc_3kHz   1332 us x 3000 Hz  = 4
     5lobe_sinc_3kHz   2000 us x 3000 Hz  = 6

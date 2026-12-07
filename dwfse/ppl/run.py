@@ -19,7 +19,9 @@ RECORD_VARS = ["echo_cnt", "total_echo_cnt", "current_view", "nav_cnt", "disacq_
                # Slice-frequency diagnostics are sampled at RF events. They do
                # not alter interpreter timing and support per-pulse offset audits.
                "pulse_bwdth", "scale_slice_off", "pos_index", "slice_freq_long",
-               "fov_slice_freq", "slice_freq_var", "v1912_pos", "v1912_rf_index"]
+               "fov_slice_freq", "slice_freq_var", "v1912_pos", "v1912_rf_index",
+               "v184_preflight", "v184_phcor", "v183_f", "big_delta_us", "sm_delta_us",
+               "gp_var", "gp_inc"]
 
 
 def sha256(path):

@@ -1,0 +1,215 @@
+{
+  "scope": "Isolated finite-duration RF rotations and paired transverse-transfer profile; not scanner performance or a full echo-train/cross-talk simulation.",
+  "inputs": {
+    "pair_npz": "docs\\v184\\rf_pair_design.npz",
+    "pair_npz_sha256": "2603034c31b9d80537052fb2d6752d176c68e005d1fd72acedbbadd78933d326",
+    "stock_seq": "scanner\\utilities\\rfstd44.seq",
+    "stock_seq_sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "active_samples": 666,
+    "dwell_us": 2,
+    "pulse_duration_us": 1332,
+    "gradient_bandwidth_hz_per_mm": 2130.0,
+    "nominal_1mm_bandwidth_hz": 2130.0,
+    "on_axis_calibration": "Each waveform is calibrated independently by signed RF area to exactly 90/180 degrees at B1=1, df=0. This is a model normalization, not measured scanner B1 calibration.",
+    "b1_values": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "frequency_offsets_hz": [
+      -3500.0,
+      3500.0
+    ],
+    "rotation_method": "Exact piecewise-constant SO(3) rotations with RF and slice-gradient/off-resonance fields simultaneous during each dwell.",
+    "refocusing_response": "Magnitude of transverse-to-conjugate transfer recovered from the full 3x3 rotation matrix using initial x and y basis states."
+  },
+  "waveform_metrics": {
+    "stock 3-lobe (90)": {
+      "role": "ex",
+      "area_calibration_target_flip_deg_at_b1_1": 90.0,
+      "waveform": {
+        "count": 666,
+        "signed_area_dac": 307705,
+        "peak_abs_dac": 2047,
+        "fits_signed_12bit": true,
+        "energy_dac2_samples": 662755255
+      },
+      "profile_by_b1": {
+        "0.8": {
+          "effective_fwhm_hz": 3020.4251637746715,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.4180399829928036,
+          "on_axis_response": 0.9510565162951519
+        },
+        "1.0": {
+          "effective_fwhm_hz": 3016.1068067160363,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.416012585312693,
+          "on_axis_response": 0.9999999999999947
+        },
+        "1.2": {
+          "effective_fwhm_hz": 3010.5127878724484,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.413386285386126,
+          "on_axis_response": 0.9510565162951516
+        }
+      }
+    },
+    "stock 3-lobe (180)": {
+      "role": "ref",
+      "area_calibration_target_flip_deg_at_b1_1": 180.0,
+      "waveform": {
+        "count": 666,
+        "signed_area_dac": 307705,
+        "peak_abs_dac": 2047,
+        "fits_signed_12bit": true,
+        "energy_dac2_samples": 662755255
+      },
+      "profile_by_b1": {
+        "0.8": {
+          "effective_fwhm_hz": 2146.844788772658,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.007908351536459,
+          "on_axis_response": 0.9045084971874744
+        },
+        "1.0": {
+          "effective_fwhm_hz": 1762.7368951078497,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 0.8275760070928871,
+          "on_axis_response": 0.9999999999999991
+        },
+        "1.2": {
+          "effective_fwhm_hz": 1333.7281101661274,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 0.6261634320028767,
+          "on_axis_response": 0.9045084971874716
+        }
+      }
+    },
+    "paired optimized excitation": {
+      "role": "ex",
+      "area_calibration_target_flip_deg_at_b1_1": 90.0,
+      "waveform": {
+        "count": 666,
+        "signed_area_dac": 307705,
+        "peak_abs_dac": 2039,
+        "fits_signed_12bit": true,
+        "energy_dac2_samples": 654426671
+      },
+      "profile_by_b1": {
+        "0.8": {
+          "effective_fwhm_hz": 3048.249295716193,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.4311029557353019,
+          "on_axis_response": 0.9510565162951511
+        },
+        "1.0": {
+          "effective_fwhm_hz": 3049.1660710610345,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.4315333666953214,
+          "on_axis_response": 0.999999999999996
+        },
+        "1.2": {
+          "effective_fwhm_hz": 3050.285971495931,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.4320591415473853,
+          "on_axis_response": 0.9510565162951509
+        }
+      }
+    },
+    "paired optimized refocusing": {
+      "role": "ref",
+      "area_calibration_target_flip_deg_at_b1_1": 180.0,
+      "waveform": {
+        "count": 666,
+        "signed_area_dac": 307705,
+        "peak_abs_dac": 2040,
+        "fits_signed_12bit": true,
+        "energy_dac2_samples": 663047015
+      },
+      "profile_by_b1": {
+        "0.8": {
+          "effective_fwhm_hz": 2146.981115507864,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 1.0079723546985278,
+          "on_axis_response": 0.9045084971874735
+        },
+        "1.0": {
+          "effective_fwhm_hz": 1763.113111469372,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 0.8277526344926629,
+          "on_axis_response": 0.9999999999999991
+        },
+        "1.2": {
+          "effective_fwhm_hz": 1334.7400854995876,
+          "effective_fwhm_mm_at_2130_hz_per_mm": 0.6266385377932336,
+          "on_axis_response": 0.9045084971874726
+        }
+      }
+    }
+  },
+  "paired_echo": {
+    "method": "At each position, combine excitation Mxy with the refocusing transverse conjugate-transfer coefficient, then apply exp(-i*2*pi*df*T_RF/2) for the half-RF slice-selection-gradient rephase before coherent averaging within -0.5..+0.5 mm. No inter-pulse timing, crushers, relaxation, phase-encode history, or motion are simulated.",
+    "by_b1": {
+      "0.8": {
+        "stock_pair": {
+          "nominal_1mm_coherent_complex": [
+            0.0,
+            -0.8459731328139524
+          ],
+          "nominal_1mm_coherent_magnitude": 0.8459731328139524,
+          "nominal_1mm_mean_local_magnitude": 0.8512919282833865,
+          "coherence_ratio": 0.9937520898616302
+        },
+        "separate_pair": {
+          "nominal_1mm_coherent_complex": [
+            -2.0800431374710193e-18,
+            -0.8479165566046988
+          ],
+          "nominal_1mm_coherent_magnitude": 0.8479165566046988,
+          "nominal_1mm_mean_local_magnitude": 0.8503250945204786,
+          "coherence_ratio": 0.9971675093075573
+        },
+        "separate_to_stock_coherent_magnitude_ratio": 1.002297264198311
+      },
+      "1.0": {
+        "stock_pair": {
+          "nominal_1mm_coherent_complex": [
+            -4.1600862749420386e-18,
+            -0.7604353596473677
+          ],
+          "nominal_1mm_coherent_magnitude": 0.7604353596473677,
+          "nominal_1mm_mean_local_magnitude": 0.7715291556597006,
+          "coherence_ratio": 0.9856210281478643
+        },
+        "separate_pair": {
+          "nominal_1mm_coherent_complex": [
+            4.1600862749420386e-18,
+            -0.7661399632894927
+          ],
+          "nominal_1mm_coherent_magnitude": 0.7661399632894927,
+          "nominal_1mm_mean_local_magnitude": 0.7738157777704078,
+          "coherence_ratio": 0.9900805660708659
+        },
+        "separate_to_stock_coherent_magnitude_ratio": 1.0075017601032787
+      },
+      "1.2": {
+        "stock_pair": {
+          "nominal_1mm_coherent_complex": [
+            -4.1600862749420386e-18,
+            -0.473777633967225
+          ],
+          "nominal_1mm_coherent_magnitude": 0.473777633967225,
+          "nominal_1mm_mean_local_magnitude": 0.48501041866801686,
+          "coherence_ratio": 0.9768401166893683
+        },
+        "separate_pair": {
+          "nominal_1mm_coherent_complex": [
+            0.0,
+            -0.47775930816880124
+          ],
+          "nominal_1mm_coherent_magnitude": 0.47775930816880124,
+          "nominal_1mm_mean_local_magnitude": 0.488731304200398,
+          "coherence_ratio": 0.9775500444982795
+        },
+        "separate_to_stock_coherent_magnitude_ratio": 1.008404099130293
+      }
+    }
+  },
+  "limits": [
+    "The response is an isolated pulse profile, not a full train and not adjacent-slice cross-talk validation.",
+    "B1 calibration is an area-based model normalization; hardware transmit calibration and vendor RF phase response are not measured here.",
+    "The combined echo is a two-pulse coherent-transfer proxy after ideal slice-gradient rephasing, not an actual PPL-mapped echo acquisition."
+  ],
+  "figure": "docs\\v184\\rf_pair_profiles.png",
+  "waveform_figure": "docs\\v184\\rf_pair_waveforms.png"
+}

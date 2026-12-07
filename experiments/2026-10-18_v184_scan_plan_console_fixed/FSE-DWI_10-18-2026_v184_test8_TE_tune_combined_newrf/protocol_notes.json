@@ -1,0 +1,115 @@
+{
+  "id": "T8_TE_tune_combined_newrf",
+  "test": "T8 TE tuning combined seven-row packet",
+  "pe": 64,
+  "etl": 16,
+  "nav": 1,
+  "te_ms": 49,
+  "tr_ms": 2000,
+  "slices": [
+    0
+  ],
+  "chess": [
+    0,
+    0,
+    256,
+    710,
+    7,
+    51
+  ],
+  "phase_center_mm": 0,
+  "phase_on": 1,
+  "nav_mode": 0,
+  "averages": 1,
+  "repeats": 1,
+  "views_per_segment": 16,
+  "optional": false,
+  "notes": "PE64, centered slice; TE49 source-model boundary, console acceptance pending.",
+  "thin_mm": null,
+  "source_variant": "newrf",
+  "ppr_path": "experiments/2026-10-18_v184_scan_plan/newrf/T8_TE_tune_combined_newrf.ppr",
+  "volumes": 7,
+  "acquisition_rows": 7,
+  "no_experiments": 7,
+  "no_diff_acq": 7,
+  "rows": [
+    {
+      "b": 10,
+      "x": 1000,
+      "y": 0,
+      "z": 0,
+      "big_delta_us": 0,
+      "small_delta_us": 0
+    },
+    {
+      "b": 10,
+      "x": 1000,
+      "y": 0,
+      "z": 0,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 100,
+      "x": 1000,
+      "y": 0,
+      "z": 0,
+      "big_delta_us": 0,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 100,
+      "x": 1000,
+      "y": 0,
+      "z": 0,
+      "big_delta_us": 30000,
+      "small_delta_us": 0
+    },
+    {
+      "b": 300,
+      "x": 0,
+      "y": 1000,
+      "z": 0,
+      "big_delta_us": 35000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 600,
+      "x": 0,
+      "y": 0,
+      "z": 1000,
+      "big_delta_us": 35000,
+      "small_delta_us": 5000
+    },
+    {
+      "b": 1000,
+      "x": 577,
+      "y": 577,
+      "z": 577,
+      "big_delta_us": 35000,
+      "small_delta_us": 5000
+    }
+  ],
+  "slice_count": 1,
+  "no_views": 80,
+  "no_disacq": 4,
+  "readout_bandwidth_khz": 40,
+  "fov_mm": 35,
+  "samples": 128,
+  "echo_spacing_ms": 11,
+  "alpha_deg": 90,
+  "phase_correction": 0,
+  "v184_phase_on": 1,
+  "b_input_mode": 1,
+  "stem": "FSE-DWI_10-18-2026_v184_test8_TE_tune_combined_newrf",
+  "ppr": "FSE-DWI_10-18-2026_v184_test8_TE_tune_combined_newrf/FSE-DWI_10-18-2026_v184_test8_TE_tune_combined_newrf.ppr",
+  "original_id": "T8_TE_tune_combined_newrf",
+  "ppr_sha256": "0b58402cf20f1dd99d937ea617206c581665aa75f68872d5ad550fbdba2b260d",
+  "source": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppl",
+  "source_sha256": "cb97fb4ff16aaf7e0263209ce41dde54852c77bd1badd423baff4a0c09abd5cb",
+  "editable_variable_order_pass": true,
+  "parameter_values_unchanged": true,
+  "full_mapping_status": "PENDING_RERUN_AFTER_RECORD_ORDER_FIX",
+  "vendor_console_acceptance": "NOT_VERIFIED",
+  "complete_scalar_and_array_order_pass": true
+}

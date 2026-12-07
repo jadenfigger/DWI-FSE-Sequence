@@ -1,0 +1,186 @@
+{
+  "V184 E001": {
+    "original": "No expts should be divisible by no of diffusion acqs (%d)\\n",
+    "printed": "no_experiments %d not a multiple of rows %d\\n"
+  },
+  "V184 E002": {
+    "original": "b-value mode needs delta <= 10 ms and Delta <= 80 ms\\n",
+    "printed": "Row %d: b mode needs larger delta, Delta<=80ms\\n"
+  },
+  "V184 E003": {
+    "original": "Views (including navigator) must be 1..%d; ETL must be 1..views\\n",
+    "printed": "Need 1<=views_per_seg<=no_views<=%d\\n"
+  },
+  "V184 E004": {
+    "original": "The base echo time must be a multiple of the eff echo time \\n",
+    "printed": "V184 E004\\n"
+  },
+  "V184 E005": {
+    "original": "Base TE (esp) be a multiple of eff. echo time (TE) when Diffusion is OFF \\n",
+    "printed": "esp must be >0 when diff_on is 0\\n"
+  },
+  "V184 E006": {
+    "original": "Set Driven Equilibrium OFF when Diffusion is ON\\n",
+    "printed": "V184 E006\\n"
+  },
+  "V184 E007": {
+    "original": "PE 6/7 requires DWI ON, ETL > 1, and no discarded echoes\\n",
+    "printed": "PE 6/7 needs diff_on 1 and ETL>1\\n"
+  },
+  "V184 E008": {
+    "original": "PE 6/7 requires full Fourier: PF echoes = 0 or ETL\\n",
+    "printed": "PE 6/7 needs PF_echoes 0 or ETL\\n"
+  },
+  "V184 E009": {
+    "original": "Number of views / (2*views per segment) must be an integer \\n",
+    "printed": "Imaging views %d not a multiple of 2*ETL %d\\n"
+  },
+  "V184 E010": {
+    "original": "Linear interleaved requires imaging views divisible by ETL\\n",
+    "printed": "PE 7: imaging views %d not multiple of ETL %d\\n"
+  },
+  "V184 E011": {
+    "original": "Minimum echo train length is 4 for selected PE order\\n",
+    "printed": "V184 E011\\n"
+  },
+  "V184 E012": {
+    "original": "Navigators are not supported with selected PE order\\n",
+    "printed": "V184 E012\\n"
+  },
+  "V184 E013": {
+    "original": "Views per segment (ETL) must be equal number of Views for this PE order\\n",
+    "printed": "V184 E013\\n"
+  },
+  "V184 E014": {
+    "original": "Navigators are not supported with selected PE order\\n",
+    "printed": "PE order 5 needs nav_on 0\\n"
+  },
+  "V184 E015": {
+    "original": "Independent crushers require ramp 100..1000 us, multiple of 10\\n",
+    "printed": "Indep. crushers: tramp %d not 100..1000, x10\\n"
+  },
+  "V184 E016": {
+    "original": "tcrush must be 1..5000 us and an exact multiple of tramp/50 us\\n",
+    "printed": "tcrush %d: need 1..5000 us, k*tramp/50\\n"
+  },
+  "V184 E017": {
+    "original": "diff_tcrush must be 1..10000 us and an exact multiple of tramp/50 us\\n",
+    "printed": "diff_tcrush %d: need 1..10000 us, k*tramp/50\\n"
+  },
+  "V184 E018": {
+    "original": "Independent crushers require Driven Equilibrium OFF\\n",
+    "printed": "V184 E018\\n"
+  },
+  "V184 E019": {
+    "original": "Scheduled crushers require independent mode, DE OFF, no skipped echoes\\n",
+    "printed": "Crusher schedule needs indep. crushers\\n"
+  },
+  "V184 E020": {
+    "original": "ADC window too short for scheduled crusher update\\n",
+    "printed": "Crusher schedule: ADC too short, add samples\\n"
+  },
+  "V184 E021": {
+    "original": "Independent crusher amplitudes (signed slice DAC): train=%d, first-DWI=%d\\n",
+    "printed": "Crusher DAC train %d, first DWI %d\\n"
+  },
+  "V184 E022": {
+    "original": "Extra refocus block time=%d us; RF gradient flat=%d us\\n",
+    "printed": "Crusher extra %d us; RF flat %d us\\n"
+  },
+  "V184 E023": {
+    "original": "No of slices should be an integer number of batch size\\n",
+    "printed": "no_slices %d not a multiple of batch %d\\n"
+  },
+  "V184 E024": {
+    "original": "Can't do phase oversampling with rect FOV - adjust FOVf!",
+    "printed": "V184 E024\\n"
+  },
+  "V184 E025": {
+    "original": "Exper array size (%d) must be divisable by the TR array size (%d)!\\n",
+    "printed": "V184 E025 %d %d\\n"
+  },
+  "V184 E026": {
+    "original": "Crusher update exceeds reserved ADC instruction budget\\n",
+    "printed": "V184 E026\\n"
+  },
+  "V184 E027": {
+    "original": "Crusher update max=%ld ticks; reserved extra=10000 ticks\\n",
+    "printed": "V184 E027 %ld\\n"
+  },
+  "V184 E028": {
+    "original": "No mains gate detected for 5 seconds, disabling gating\\n",
+    "printed": "V184 E028\\n"
+  },
+  "V184 E029": {
+    "original": "Plateau duration assuming %dpc interval fraction = %d ms\\n",
+    "printed": "V184 E029 %d %d\\n"
+  },
+  "V184 E030": {
+    "original": "No gate detected for 5 seconds, disabling gating\\n",
+    "printed": "V184 E030\\n"
+  },
+  "V184 E031": {
+    "original": "Plateau duration assuming %dpc interval fraction = %d ms\\n",
+    "printed": "V184 E031 %d %d\\n"
+  },
+  "V184 E032": {
+    "original": "tcrush (diff) (%dus) can not be longer than tcrush (%dus)",
+    "printed": "V184 E032 %d %d\\n"
+  },
+  "V184 E033": {
+    "original": "Warning: diff_tcrush (%d us) is SMALLER than tcrush (%d us)\\n",
+    "printed": "V184 E033 %d %d\\n"
+  },
+  "V184 E034": {
+    "original": "diff_tramp (%d us) must equal tramp (%d us) for consistent DW timing\\n",
+    "printed": "diff_tramp %d must equal tramp %d\\n"
+  },
+  "V184 E035": {
+    "original": "diff_read = %d, diff_phase = %d, diff_slice = %d\\n",
+    "printed": "V184 E035 %d %d %d\\n"
+  },
+  "V184 E036": {
+    "original": "diff_tramp = %d, tsel180 = %d, tramp = %d, tcrush1 = %d\\n",
+    "printed": "V184 E036 %d %d %d %d\\n"
+  },
+  "V184 E037": {
+    "original": "Big delta (%ld) is too big for given TE, max Big delta = %d ms (%ld us)\\n",
+    "printed": "Row %d: Delta %ld > max %ld us for this TE\\n"
+  },
+  "V184 E038": {
+    "original": "Either reduce Big delta or increase TE to more than min. TE\\n",
+    "printed": "Lower Delta or raise TE\\n"
+  },
+  "V184 E039": {
+    "original": "Big delta is too small, min Big delta = %d ms (%ld us)\\n",
+    "printed": "Row %d: Delta %ld < min %ld us; raise Delta\\n"
+  },
+  "V184 E040": {
+    "original": "TE is too short to realise given diffusion timing\\n",
+    "printed": "Diffusion timing:\\n"
+  },
+  "V184 E041": {
+    "original": "\\nb report off (needs delta<=10ms, Delta<=80ms, unit dirs)\\n",
+    "printed": "V184 E041\\n"
+  },
+  "V184 E042": {
+    "original": "DW grad array for this b-value:\\n X=%ld, Y=%ld, Z=%ld,\\n",
+    "printed": "V184 E042 %ld %ld %ld\\n"
+  },
+  "V184 E043": {
+    "original": "\\n Echo time should be greater than Minimum TE (= %ld us)\\n",
+    "printed": "TE %d ms < min %ld us; raise TE\\n"
+  },
+  "V184 E044": {
+    "original": "Gate interval (%dms) is shorter than min TR (%dms)\\n",
+    "printed": "V184 E044 %d %d\\n"
+  },
+  "V184 E045": {
+    "original": "Gate interval (%dms) is shorter than min TR (%dms)\\n",
+    "printed": "V184 E045 %d %d\\n"
+  },
+  "V184 E046": {
+    "original": "Timing error (=%ld): first-echo post-180 balance negative. Increase TE.\\n",
+    "printed": "V184 E046 %ld\\n"
+  }
+}

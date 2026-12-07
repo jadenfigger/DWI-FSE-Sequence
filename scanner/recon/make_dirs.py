@@ -8,6 +8,8 @@ or write the table straight into a copy of an existing PPR:
   python scanner/recon/make_dirs.py --delta "40:0=4,1000=24,6000=24"
       --into old.ppr --out new.ppr
 
+  python scanner/recon/make_dirs.py --delta "15:0=1,250=6,500=6,1000=6" --delta "25:0=1,250=6,500=6,1000=6" --delta "45:0=1,250=6,500=6,1000=6" --into C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\DWI-FSE-Sequence\experiments\2026-10-29_invivo_scan\FSE-DWI_10-29-2026_v184_vA\FSE-DWI_10-29-2026_v184_vA.ppr --out C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\DWI-FSE-Sequence\experiments\2026-10-29_invivo_scan\FSE-DWI_10-29-2026_v184_vA\FSE-DWI_10-29-2026_v184_vA2.ppr
+
 Delta is entered in ms; acq_deltas is written in integer us. Counts for b=0
 mean repeated baseline acquisitions. Other counts mean diffusion directions.
 stdout (or --out) contains PPR records only; diagnostics go to stderr.

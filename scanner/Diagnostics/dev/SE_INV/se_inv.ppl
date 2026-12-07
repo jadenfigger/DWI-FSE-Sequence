@@ -1,0 +1,788 @@
+/*************************************************************************
+
+
+		SE.PPL
+
+Author:     MR Solutions Ltd
+Date:       11 November 2011
+Version:    2.01 For EVO / MR6000 systems
+
+This sequence is compatible with the clinical software (ver 2.2 or above) and will also run
+within the normal research environment (ver 6.0 or above). The following features
+are included:
+
+	a) Multi-angle oblique facility
+	b) RF calibration for Autocal routine within Clinical software
+	c) Patient orientation
+	d) 1st Order Flow compensation
+	e) Cardiac gating
+	f) Frequency/phase under/oversampling
+	g) RF spoiling
+	h) Echo asymmetry
+	i) Slice refocussing can be pre or post the 180 degree pulse
+	j) 'Effective bandwidth' calculation of rf pulses due to 90-180 interaction
+
+Spin echo sequence with full pilot capability. The phase encode lobe is set to 1500 usecs.
+The slice refocussing can be before or after the 180 deg pulse. The phase encode
+and read preparation pulses are placed symmetrically between the two RF pulses.
+The echo position can be controlled with the spin echo asymmetry parameter. If the echo is centred
+correctly then the asymmetry is 0% and 100 % if the echo is at the start of the acquisition.
+The minimum echo time is rounded up or down to the nearest millisecond.
+An additional crusher gradient is applied around the 180 deg refocussing pulse of variable
+length (10 -10000 usecs). This sequence has variable ramp times from a minimum of 100 us to a max of
+1000 usec. The ramp time selected is  used for all gradients and gradient amplitudes.
+Please ensure the value selected matches the gradient hardware of the system. The slice
+compensation time is included before the 180 deg pulse to balance out the same time
+executed after the 180 deg pulse for slice refocussing.
+The program includes first order flow compensation gradients along the slice and frequency encode directions.
+This program makes use of the WAITTIMER() function for accurate timing of code. 3ms is allowed for the
+overhead time between each excition. This allows for matrix calculations, loop structures etc.
+Also the time taken for hostrequest to execute is taken into account for the calculation of the 'tr_extend'
+time. If the TE selected is less than  the minimum TE allowed the user is warned and the program halted.
+If the user selects a TR less than the minimum allowable TR the user is warned and the program
+halted. If the read or slice compensation exceeds the maximum ppl level then the program is stopped.
+The full range of spectral width is allowed.
+
+
+HARDWARE:    To run on systems with 3040 gradient control and 3031 RF control.
+
+*************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd.seq" pf1
+#use RF1 "C:\Diagnostics\dev\SE_INV\RFstd_inv.seq" pf7
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+/* PARAMLIST
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT  "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+SPECTRAL_WIDTH 1000, 400000, 25000, sample_period ;
+NO_SAMPLES 64, 512, 256, no_samples ;
+NO_VIEWS 1, 512, 256, no_views ;
+SCROLLBAR "Freq (under/over)sampling ","under/none/over","%d",-1,1,0,1,oversample;
+SCROLLBAR "Phase (under/over)sampling ","under/none/over","%d",-1,1,0,1,oversample2;
+
+DISCARD 0, 10, 4, no_discard ;
+NO_AVERAGES 1, 10000, 1, no_averages ;
+VIEW_BLOCK  1, 256, 1, view_block;
+SLICE_BLOCK 1, 8, 1, slice_block;
+PHASE_CYCLE 1, 2, 1, phase_cycle ;
+
+EDITTEXT "Patient X angle", "degrees", "%.1f", -1800, 1800, 0, 10, subj_angle_x;
+EDITTEXT "Patient Y angle", "degrees", "%.1f",   -900, 900, 0, 10, subj_angle_y;
+EDITTEXT "Patient Z angle", "degrees", "%.1f", -1800, 1800, 0, 10, subj_angle_z;
+
+GRADIENT_STRENGTH grad_var;
+SLICE_THICKNESS 32767, 1070, gs_var ;
+SLICE_SEPARATION -6000, 6000, 1070, slice_offset ;
+NO_SLICES 1, 128, 1, no_slices ;
+SLICE_INTERLEAVE 1, 5, 2, slice_interleave ;
+FOV 32767,32767,2.5e-3,gr_var,gp_init_var ;
+MULTI_ORIENTATION 0, 3, 0, phase_var, r_angle_var, p_angle_var, s_angle_var;
+FOV_SLICE_OFF -32000, 32000, 0, 400, fov_slice_off;
+FOV_PHASE_OFF -32000, 32000, 0, 4000, fov_phase_off;
+FOV_READ_OFF -32000, 32000, 0, 4000, fov_read_off;
+EDITTEXT "Ramp time (multiple of 5 only)","us","%d",100,1000,1000,1,tramp;
+EDITTEXT "Rephase lobe duration","us","%d",200,2000,1500,1,tref;
+
+EDITTEXT  "RF Pulse Shape = ","(1-12)","%d",1,12,5,1,rfnum;
+SCROLLBAR "Obs. Mod. Level ","(0 = off)","%u",0,1,1,0.25,obs_mod_level;
+SCROLLBAR "RF Calibration value ","%","%.2f",0,2047,256,20.48,rfcal ;
+SCROLLBAR "90 Scale Factor ","rfcal","%.2f",1,180,90,90,alpha;
+SCROLLBAR "180 Scale Factor ","rfcal","%.2f",0,300,200,100,p180_scale ;
+SCROLLBAR "RF Spoil         ","off/on","%u",0,1,0,1,rfsp_on ;
+
+SCROLLBAR "Gating ","on/off","%u",0,1,0,1,gating;
+EDITTEXT  "Post Cardiac trigger Delay","ms","%d",0,2000,0,1,cardiac_del;
+
+EDITTEXT  "Repetition time","ms","%d",1,20000,600,1,tr;
+EDITTEXT  "Echo time","ms","%d",1,500,40,1,te;
+SCROLLBAR "Spin echo asymmetry ","% ","%d",0,100,0,1,asymm;
+
+EDITTEXT "180  FID crusher gradient","us","%d",10,10000,1000,1,tcrush;
+SCROLLBAR "Report Min TE and TR times ? ","(Yes = 1)","%d",0,1,0,1,report_on;
+
+SCROLLBAR "1st Order Flow compensation ","off/on","%u",0,1,0,1,flow_comp_on ;
+SCROLLBAR "Slice rephase pre/post 180 pulse","pre/post","%u",0,1,1,1,slice_rephase ;
+SCROLLBAR "Slice gradient compensation ","%","%.1f",-800,800,0,10,gs_comp_scale ;
+SCROLLBAR "Read gradient compensation  ","DAC UNITS","%d",-4000,4000,0,1,gr_comp_scale ;
+SCROLLBAR "Slice gradient              ","off/on","%u",0,1,1,1,gs_on ;
+SCROLLBAR "Read  gradient              ","off/on","%u",0,1,1,1,gr_on ;
+SCROLLBAR "Phase gradient              ","off/on","%u",0,1,1,1,gp_on ;
+DSP_ROUTINE "c:\smis\dsp" ;
+DATA_TYPE 0x13;
+EDITTEXT  "Spoil gradient duration","us","%d",5,32767,10,1,tspoil;
+EDITTEXT  "Spoil gradient amplitude","DAC units","%d",-32678,32767,0,1,spoil_amp;
+END
+*/
+
+#define MAO
+#define MAX_SLICE 128
+
+#include "c:\smis\include\stdfn_15.pph"
+#include "c:\smis\include\var_15.pph"
+#include "c:\smis\include\offst_15.pph"
+#include "c:\smis\include\m3040_15.pph"
+#include "c:\smis\include\m3031_15.pph"
+
+void systemout(int eightbit);
+
+main(){
+
+common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask;
+int spoil_list;
+common int spoil_amp, tspoil;
+
+#define spoil_mat 254
+
+#include "c:\smis\include\tstex_15.pph"
+
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+
+/* The newshape macro is used now used to assign each pulse to an index number. For example
+'5' refers to the 5lobe_sinc_1500Hz, the default. The user only has to select an index number
+to select any one of the six following pulses. The arguments after each  frame  name are the
+pulse length (in usecs) and the pulse width (in Hz) which are written to the arrays 'rf_length'
+and 'rf_bwdth' respectively. The macro MR3031_RFSTART is now equivalent to the old MR3031_setup
+command but uses an index index number instead of a frame label and is also more efficient in
+terms of 3020 memory */
+
+	NEWSHAPE_MAC(1, pf1,"3lobe_sinc_3kHz" , 1332, 3000)
+	NEWSHAPE_MAC(2, pf1,"3lobe_sinc_1500Hz" , 2664, 1500)
+	NEWSHAPE_MAC(3, pf1,"3lobe_sinc_750Hz" , 5328, 750)
+	NEWSHAPE_MAC(4, pf1,"5lobe_sinc_3kHz" , 2000, 3000)
+	NEWSHAPE_MAC(5, pf1,"5lobe_sinc_1500Hz" , 4000, 1500)
+	NEWSHAPE_MAC(6, pf1,"5lobe_sinc_750Hz" , 8000, 750)
+	NEWSHAPE_MAC(7, pf7,"3lobe_sinc_3kHz_neg" , 1332, 3000)
+	NEWSHAPE_MAC(8, pf7,"3lobe_sinc_1500Hz_neg" , 2664, 1500)
+	NEWSHAPE_MAC(9, pf7,"3lobe_sinc_750Hz_neg" , 5328, 750)
+	NEWSHAPE_MAC(10, pf7,"5lobe_sinc_3kHz_neg" , 2000, 3000)
+	NEWSHAPE_MAC(11, pf7,"5lobe_sinc_1500Hz_neg" , 4000, 1500)
+	NEWSHAPE_MAC(12, pf7,"5lobe_sinc_750Hz_neg" , 8000, 750)
+
+/* Define a extra primary and secondary matrix */
+
+	flow_mat = 19;
+	pe_flow = 20;
+	pe_flow_sec = 276;
+
+/* The phase resolution is defined in var_14.pph as 'phase_res'
+ The phase increment is set=1 to be used for the offset calculation in the
+ phase encode direction.*/
+
+	discard(no_discard);
+	phase_increment(1);
+
+/* The gradient strengths returned from PARSETUP from the FOV and
+SLICE THICKNESS keywords are negative: gs_var, gr_var and gp_init_var */
+
+	tacq = sample_period;
+	tacq = (tacq*(no_samples+no_discard))/10;
+	tass = ((tacq+((sample_period*no_discard)/10L))*(100-asymm))/100L;
+	tfilter = acqpad(sample_period)/10;
+	tsel90 = rf_length[rfnum];
+	tsel180 = tsel90;
+	templ1 = (71L*rf_bwdth[rfnum])/100L; pulse_bwdth = templ1;
+	gr_oversample =  3 + oversample;
+	gr_undersample = 3 - oversample;
+	gp_oversample =  3 + oversample2;
+	gp_undersample = 3 - oversample2;
+	gs_comp_s = 0;
+	t_refocus = 0;
+
+/* These are the scale factors defined in the PARAMLIST header
+which must be a factor of ten for the following macros to
+work correctly */
+
+	scale_read_off = scale(4000, gr_oversample, gr_undersample);
+	scale_slice_off = 400;
+	scale_phase_off = scale(4000, gp_oversample, gp_undersample);
+
+/* The following are used for RF spoiling deg_90 and deg_117 are set to the  number of phase
+increments required for a 90 deg and a 117 deg phase shift respectively */
+
+	rf_inc = 0L;
+	rf_sp_angle = 0;
+	deg_90 = scale(90,1000, phase_res);
+	deg_117 = scale(117,1000, phase_res);
+
+/* Calculate the phase encode increment(gp_inc). gp_init_var is  the initial
+value passed over from PARSETUP based on an effective phase encode
+time of 2 ms. Rescale for tramp selected.
+Also rescale gs_var for the  RF pulse selected. PARSETUP calculated
+gs_var based on a 15OO Hz bandwidth   The new rescaled values are then
+reassigned  to gp_init_var_rescale and gs_var_rescale. This avoids the
+values gp_init_var and gs_var being reset by PARSETUP to their initial values
+once the total data has been collected when SCAN is in setup mode and the
+experiment is running repeatedly. */
+
+	templ1 = gp_init_var;
+	templ2 = gp_undersample;
+	templ3 = gp_oversample;
+	templ1 = (templ1*templ2*2500L)/templ3;
+	templ1 = templ1/(tref + tramp);
+	ret = dacmaxlong + templ1;
+	if (ret < 0 ){
+		printf("FOV too small in phase encode direction");
+		goto end;
+		}
+	gp_init_var_rescale = templ1;
+	gp_inc = scale(templ1, 2,no_views); /* gp_inc is now -ve*/
+
+	templ1 = gs_var;
+	templ1 = templ1*pulse_bwdth;
+	templ1 = templ1/1070L;
+	ret = dacmaxlong + templ1;
+	if (ret < 0 ){
+		printf(" Slice thickness too small for pulse selected ");
+		goto end;
+		}
+
+	gs_var_rescale = templ1;
+
+	templ1 = (tsel90 +tramp)/2;
+	templ2 = tref + tramp;
+	templ1 = (gs_var_rescale * templ1)/ templ2;
+	ret = dacmaxlong + templ1;
+	if (ret < 0 ){
+		printf(" Slice refocussing lobe too large !\n");
+		printf(" Select a longer RF pulse \n");
+		goto end;
+		}
+	gs_comp = templ1;
+
+/*  GR_COMP is the amplitude of the read preparation pulse*/
+
+	if (flow_comp_on) {
+		templ1 = tref + tass/2 + (3*tramp/2);
+		templ2 = tsel90/2+tramp;
+		templ3 = gr_var;
+		templ4 = gr_undersample;
+		templ5 = gr_oversample;
+		templ3 = (templ3*templ4)/templ5;
+		gr_flow = templ3;
+		}
+	else {
+		templ1 = tass/2 + tramp/2;
+		templ2 = tref+tramp;
+		templ3 = gr_var;
+		templ4 = gr_undersample;
+		templ5 = gr_oversample;
+		templ3 = (templ3*templ4)/templ5;
+		gr_flow = 0 ;
+		}
+	ret = dacmaxlong + templ3;
+
+	if (ret < 0 ) {
+		printf(" FOV too small for main read pulse ");
+		goto end;
+		}
+	gr_var_s = templ3;
+
+/* If short bandwidths are used tass > 32k and the scale function will not work
+if one argument is greater than 32k */
+
+	if (templ1 > dacmaxlong ) {
+		templ3 = (templ3 * templ1)/ templ2;
+		}
+	else templ3 = scale( templ3, templ1 ,templ2);
+	ret = dacmaxlong + templ3;
+
+	if (ret < 0 ) {
+		printf(" FOV too small for read preparation pulse ");
+		goto end;
+		}
+	gr_comp = templ3;
+
+/* Calcluate Base matrix */
+
+	BASEMATRIX( subj_angle_z, subj_angle_y, subj_angle_x )
+	delay(caldelay,us);
+
+/* macro call to avoid initial glitch from 3031 and 3040 boards */
+
+	MR3031_DEGLITCH
+	MR3040_DEGLITCH
+
+/* Set clock according to ramp time*/
+
+	clock = tramp/5 ;
+	MR3040_Clock(clock);
+
+/* Set up matrix lists*/
+
+	MR3040_SetListAddress(0);
+
+	slice_list_1 = MR3040_InitList();
+	POSPULSE_HOLD()
+	if (slice_rephase == 0 & flow_comp_on == 0) {
+		NEGPULSE(tref, clock)
+		}
+	if (slice_rephase == 0 & flow_comp_on == 1) {
+		NEGPULSE((2*tref + tramp), clock)
+		POSPULSE_SEC((tsel90/2-tramp/2), clock)
+		}
+
+	slice_list_2 = MR3040_InitList();
+	POSPULSE_HOLD()
+	if ( flow_comp_on) {
+		NEGPULSE_HOLD()
+		}
+
+	ref_list = MR3040_InitList();
+	if ( flow_comp_on == 0) {
+		POSPULSE(tref, clock)
+		}
+	else {
+		NEGPULSE_SEC_HOLD()
+		POSPULSE_SEC(tsel90/2, clock)
+		}
+
+	read_list = MR3040_InitList();
+	POSPULSE_HOLD()
+
+	phase_list = MR3040_InitList();
+	POSPULSE(tref, clock)
+
+/***********************************************
+TEST OF SYSTEM PORT - CHECK OF SYSTEM INTERLOCK ( This next piece of code is
+commented out. This is to check the interlocks connection between the RF monitor
+and the console. This should be inserted if systems have a RF monitor otherwise it
+can be ignored or deleted.
+************************************************
+
+	output(27);
+	if(input(32)!=0){
+	printf("System hardware failure\n");
+	printf("Check hardware status\n");
+	delay(30000,ms);
+	goto end;
+	}
+
+**************************************************
+END OF SYSTEM PORT TEST
+**************************************************/
+
+
+	phase_rec = 0;                  /* reset receiver phase to zero */
+	sync();                         /* Synchronise to 100kHz.*/
+	starttimer();                   /* Mark the time for very first acq
+					For subsequent acqs. the starttimer
+					is initiated after each profile*/
+
+/********************************* MAIN ACQUISITION LOOP *******************************************/
+
+   image_av = 0;                        /*counter for averages loop*/
+
+averages_loop:
+
+    gp_var=gp_init_var_rescale;          /* Reset phase encode value for next image.*/
+    current_view = 0;                    /* Counter for P.E. (views) loop.*/
+
+phase_encode_loop:
+
+    current_view = current_view + 1;
+    view_av = 0;                    	/* Counter for view block loop.*/
+
+view_block_loop:
+
+    current_slice=0;               	 /* Counter for multislice loop.*/
+multislice_loop:
+
+    current_slice = current_slice + 1;
+
+    slice_av=0;                     	/* Counter for slice block loop.*/
+    no_acq = view_av + image_av;    	/* no. of acquisition of a given segment of data.*/
+				    					/* (used to control phase cycling)*/
+
+/* Now use the offset macros to calculate
+the offsets in terms of frequency and phase increments.
+They work as follows:-
+1.READOFF returns the value of the read offset in Hz to
+read_freq_long and a 16 bit conversion to fov_read_freq plus kHz_new2 and Hz_new2
+2.PHASEOFF returns the number of phase increments to be added to the
+receiver phase each time a new line of k space is acquired. This is
+passed back to the variable fov_phase_deg.
+3. SLICEOFF returns the value of the slice offset in Hz to the variable
+slice_freq_long and a 16 bit conversion to fov_slice_freq plus kHz_new and Hz_new */
+
+	SELECTSLICE( current_slice )
+	READOFF(fov_read_off,sample_period,scale_read_off,read_freq_long,fov_read_freq,kHz_new2,Hz_new2)
+	PHASEOFF(fov_phase_off,phase_res,scale_phase_off,fov_phase_deg)
+	SLICEOFF(fov_slice_off,pulse_bwdth,scale_slice_off,slice_freq_long,fov_slice_freq,kHz_new,Hz_new)
+
+
+/************ RF RECEIVE PHASE INCREMENT*******************
+************ TO ACHIEVE OFFSET IN PHASE ENCODE DIRECTION ****
+
+The phase of the receiver is incremented by fov_phase_deg
+on each phase encode view.This increment only takes place in the
+phase encode loop. This has the effect of a psuedo frequency shift
+in the phase encode direction. The image is then offset by the
+corresponding amount in the phase encode direction.
+fov_phase_deg =  the number of phase_increments required.
+The phase_res is used to evaluate the number of increments for a 360
+deg phase shift. If the receiver phase exceeds 360 deg then it is
+set to the remainder after division of 360 deg via the % function
+
+***********************************************************/
+
+	templ1 = IntToLong(current_view) * IntToLong(fov_phase_deg);
+	phase_rec_cal2 = scale(360,1000,phase_res);
+	phase_rec = templ1%phase_rec_cal2;
+	if (gp_on == 0 ) phase_rec =0;
+
+slice_block_loop:
+
+/* RF calibration value converted to 90 and 180 degree multipiers. For the present
+it is assumed that the RF calibration was performed on a 5 lobe sinc ie frame 5 above */
+
+	p90_mul = scale(rfcal,alpha,90);
+	p180_mul = scale(rfcal,p180_scale,100);
+	if (p90_mul > 2047) p90_mul = 2047;
+	if (p180_mul > 2047) p180_mul = 2047;
+
+/* Calculate either the pre or post 180 slice rephase gradient*/
+
+	templ4 = gs_comp;
+	templ4 = templ4 + scale(gs_comp, gs_comp_scale, 1000);
+	gs_comp_s = templ4;
+	if (templ4 + dacmaxlong < 0) {
+		printf("Reduce Slice compensation\n");
+		goto end;
+		}
+
+/* Calculate correct delays for flow compensation extra gradients*/
+
+	t_refocus = ((tsel90+tramp)/2) + scale((tsel90+tramp), gs_comp_scale, 2000);
+	t_flow_temp = tsel90 + tramp + tcrush;
+	t_flow_1 = 2*t_flow_temp - (tsel180/2 + tcrush + tsel90/2 + tramp);
+	t_flow_2 = t_flow_temp - tramp;
+
+	if(slice_rephase == 0){
+		t_flow_1 = (tsel180/2) + tcrush + (tramp/2);
+		t_flow_2 = (tsel180/2) + tcrush - (tramp/2);
+		}
+
+/* Calculate miminum te based on time 'pre' 180 pulse */
+
+	templ1 = (tsel90/2) + (4*tramp) + tref + tcrush + (tsel180/2) + flow_comp_on * (3*tramp + tref + (tsel90/2) - tramp/2);
+
+/* Calculate miminum te based on time 'post' 180 pulse */
+
+	if (slice_rephase == 0){
+		templ2 = (tsel180/2) + (2*tramp) + (tass/2) + tcrush + flow_comp_on * (2*tramp + t_flow_1 + t_flow_2);
+		}
+	else{
+		templ1 = (tsel180/2) + (2*tramp) + (tass/2) + tcrush + t_refocus + flow_comp_on * (2*tramp + t_flow_1 + t_flow_2);
+		}
+
+/* Find out which is the largest and use this as the min TE/2*/
+
+	if ( templ2 > templ1 ) templ1 = templ2;
+
+/* Now report the minimum value of TE and halt the program if the TE selected is less than the
+minimum TE allowed. This minimun value is rounded up or down to the nearest millisecond  with the
+micro second to millisecond conversion macro */
+
+	if (report_on == 1) {
+		US_TO_MS(templ1*2, ret)
+		printf(" Min TE = %d ms \n ", ret);
+		}
+	templ3 = te;
+	templ3 = (templ3*500l) - templ1;
+	if (templ3 < 0 && templ3 > -500 ) templ3 = 0;
+	if (templ3 < 0 ) {
+		US_TO_MS(templ3*2, ret)
+		printf(" TE is too short by %d ms\n", - ret);
+		goto end;
+		}
+
+/* Calulate make up pre-180 time to te and put result in te_ms, te_us*/
+
+	templ1 = (tsel90/2) + (4*tramp) + tref + tcrush + (tsel180/2) + flow_comp_on * (3*tramp + tref + (tsel90/2) - tramp/2);
+	templ3 = te;
+	templ3 = (templ3*500l) - templ1;
+	templ3=templ3/2;
+	te_ms=templ3/1000;
+	templ1  = 1000*te_ms;
+	te_us=templ3 - templ1;
+
+/* now calculate make up time to te after 180 pulse*/
+
+	if (slice_rephase == 0){
+		templ1 = (tsel180/2) + (2*tramp) + (tass/2) + tcrush + flow_comp_on * (2*tramp + t_flow_1 + t_flow_2);
+		}
+	else{
+		templ1 = (tsel180/2) + (2*tramp) + (tass/2) + tcrush + t_refocus + flow_comp_on * (2*tramp + t_flow_1 + t_flow_2);
+		}
+	templ3 = te;
+	templ3 = (templ3*500l) - templ1;
+	te_ms_2 = templ3/1000;
+	templ1 = 1000*te_ms_2;
+	te_us_2 = templ3 - templ1;
+
+	tr_min =  te*1000L +  tacq - tass/2 + tfilter + (2*tramp) + (tsel90/2) + 2*tramp + tspoil + 5000L; /* This is trmin*/
+	tr_extend = ((tr*1000L/no_slices) - tr_min)/1000L ; /* 5 ms to allow for matrix calcs and other overheads */
+	if ( tr_extend < 0 ) {
+		printf(" TR too short extend by %d ms\n ",(((tr_min - (tr*1000L/no_slices))*no_slices/1000L) + 1));
+		if(no_slices > 1) printf("or decrease number of slices \n");
+		goto end ;
+		}
+	if (report_on == 1) printf(" Min TR = %d ms \n", (tr_min*no_slices/1000L) +1);
+
+
+/* Calculations supporting real-time adjustments. Check for overflow */
+MR3040_SelectMatrix( calc_mat ); /* Select unused matrix during calcs */
+
+	templ3 = gr_comp + gr_comp_scale;
+	gr_comp_s = templ3;
+	if (templ3 + dacmaxlong < 0) {
+		printf("Reduce Read compensation\n");
+		goto end;
+    		}
+
+/* First waittimer for matrix calculations*/
+
+	waittimer(24000);
+
+	starttimer();
+
+/* Calculate the matrices for this phase-encode step.
+ Only the phase-encoding and refocus matrices needs to
+be rescaled, but recalculate all matrices for real time updates
+of angulations */
+
+	CREATE_MATRIX( ss_mat, gs_on*gs_var_rescale, 0 ,0)
+	delay( caldelay, us );
+	CREATE_MATRIX(aq_mat, 0, 0, gr_on*gr_var_s)
+	delay( caldelay, us );
+	CREATE_MATRIX(pe_mat, gs_on*gs_comp_s, gp_on*gp_var, gr_on*gr_comp_s)
+	delay( caldelay, us);
+	CREATE_MATRIX(pe_mat_sec, gs_on*gs_var_rescale, 0, gr_on*gr_flow)
+	delay( caldelay, us);
+	CREATE_MATRIX(pe_flow, gs_on*gs_comp_s, gp_on*gp_var, 0)
+	delay( caldelay, us );
+	CREATE_MATRIX(pe_flow_sec, gs_on*gs_var_rescale, 0, gr_on*gr_comp_s)
+	delay( caldelay, us);
+	CREATE_MATRIX(spoil_mat, gs_on*spoil_amp, 0, 0)
+	delay( caldelay, us);
+
+/* Set up receive frequency buffer and select the frequency for the current slice*/
+
+	templ3 = fov_read_freq + rec_freq;
+	if (templ3 + dacmaxlong < 0 | templ3 - dacmaxlong > 0) {
+		printf("Reduce receive frequency\n");
+		goto end;
+    		}
+	frequency_buffer(1);
+	frequency(MHz, kHz+kHz_new2, Hz+Hz_new2, rx1MHz);
+	offset_frequency(fov_read_freq+rec_freq);
+
+	frequency_buffer(0);
+	frequency(MHz, kHz+khz_new, Hz+hz_new, rx1MHz);
+	offset_frequency(fov_slice_freq);
+	reset_frequency();
+
+/* Set phase according to PHASE_CYCLE keyword*/
+
+	phase_90 = aqphase(no_acq,phase_cycle)*deg_90 + deg_90 ;
+	phase_180 = 0;
+	ret = phase_rec ;
+
+/* If rf spoiling selected then use rf spoiling macro */
+
+	if (rfsp_on > 0 ) {
+		rf_inc = rf_inc + 1L;
+		RFSPOIL_SE(rf_inc, deg_90, deg_117, phase_90, phase_180, ret)
+		}
+
+/* For narrow band systems the observe modulator level can be 0 or 4 ie on or off
+full controll is provided in the instrument panel 0db to - 40db . So if the RF is on
+set the observe modulator level to 4 */
+
+	rf_on = 0 ;
+	if ( obs_mod_level > 0 ) rf_on = 4 ;
+
+	rphase(ret);     	/*increment rec phase for offset in pe dirn.*/
+	phase(phase_90);    	 /* set transmitter phase for 90 deg pulse.*/
+
+/* Second waittimer for matrix calculations*/
+
+	waittimer(24000) ;
+
+	time = hostrequest();
+
+	systemout(pts_mask);
+	
+	resync();
+
+/************************************* SEQUENCE STARTS HERE **********************************/
+
+/***********************************************
+TEST OF USER PORT - USED FOR GATING PURPOSES
+************************************************/
+
+	if (gating){
+		output(19);  /* Select Userport*/
+		do{
+			noop;
+			} until input(32)!=0;  /* Pin 9(True) Pin 28(False) RS422 Differential TTL*/
+		if (cardiac_del > 2 ) delay(cardiac_del, ms);
+		}
+/************************************************
+END OF GATING
+*************************************************/
+
+	starttimer();
+	MR3040_SetList( ref_list,  CHANNEL_R );
+	MR3040_SetList( phase_list, CHANNEL_P );
+	MR3040_SetList( slice_list_1, CHANNEL_S );
+	MR3040_SelectMatrix( ss_mat );
+	if (use_pdd>0)
+		userout(pdd_tx_mask);
+	waittimer(1000);
+
+	MR3040_Clock(clock);               /* Extra 3040 clock call for 3040 syncronisation.*/
+	MR3040_Start(CHANNEL_S);
+	MR3031_RFSTART(rfnum,tsel90,p90_mul,tramp,rf_on)
+	starttimer();
+	MR3040_CONTINUE(CHANNEL_S);
+	ret = tramp * 10;
+	waittimer(ret);
+	MR3040_SelectMatrix( pe_mat );
+
+	if( te_ms > 0) delay( te_ms,ms);      /*  1st Half Extra delay(ms) to make up to TE*/
+	if( te_us > 4) delay( te_us,us);      /*  st Half Extra delay(us) to make up to TE*/
+
+/* Start phase-encoding and read dephase*/
+
+	starttimer();
+	if ( flow_comp_on == 1 ) {
+		MR3040_Start( CHANNEL_R);
+		ret = tramp * 10;
+		del1 = tsel90/2 + tramp/2;
+		waittimer(ret);
+		delay(tref,us);
+		MR3040_Continue(CHANNEL_R);
+		delay(tramp,us);
+		MR3040_SelectMatrix( pe_flow );
+		delay(del1,us);
+		MR3040_Start(CHANNEL_P);
+		delay(tramp,us);
+		delay(tref,us);
+		starttimer();
+		}
+	else {
+		MR3040_Start( CHANNEL_P|CHANNEL_R );
+		ret = tramp * 10;
+		waittimer(ret);
+		delay(tref,us);
+		starttimer();
+		}
+
+	ret = tramp * 10;
+	phase(phase_180);                       /* set transmitter phase for 180 deg pulse*/
+	waittimer(ret);
+
+	if( te_ms > 0) delay( te_ms,ms);      /* 2nd Half Extra delay(ms) to make up to TE*/
+	if( te_us > 4) delay( te_us,us);      /* 2nd Half Extra delay(us) to make up to TE*/
+
+/* Reassign slice list to channel s and select ss matrix then output 180 deg
+pulse with selection gradient and refocussing lobe (after 180 deg pulse Also
+reassign read list to channel R */
+
+	MR3040_SelectMatrix( ss_mat );
+	MR3040_SetList( slice_list_2, CHANNEL_S );
+	MR3040_SetList( read_list, CHANNEL_R );
+	MR3040_Start(CHANNEL_S);
+	MR3031_RFSTART(rfnum,tsel180,p180_mul,tramp+tcrush,rf_on)
+	if(slice_rephase) delay(t_refocus,us);
+	delay(tcrush,us);
+
+	if(flow_comp_on){
+		delay(t_flow_1,us);
+		MR3040_CONTINUE(CHANNEL_S);
+		delay(tramp,us);
+		delay(tramp,us);
+		delay(t_flow_2,us);
+		}
+
+	MR3040_CONTINUE(CHANNEL_S);
+	delay(tramp,us);
+
+	if( te_ms_2 > 0) delay( te_ms_2,ms);
+	if( te_us_2 > 4) delay( te_us_2,us);
+
+	starttimer();
+	ret = tramp * 10 ;
+	MR3040_SelectMatrix( aq_mat );
+	MR3040_Start(CHANNEL_R);
+	frequency_buffer(1);
+	reset_frequency();
+
+	waittimer(ret);
+	delay(60,us);                  /* Extra delay to centre the echo*/
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+	acquire( sample_period, no_samples );
+	if (use_pdd>0)
+		userout(pdd_tx_mask);
+	MR3040_Continue(CHANNEL_R);
+	delay(tramp,us);
+	
+	MR3040_SelectMatrix( spoil_mat );
+	MR3040_SetList( spoil_list, CHANNEL_S );
+	MR3040_Start(CHANNEL_S);
+	delay(tramp,us);
+	delay(tspoil,us);
+	MR3040_Continue(CHANNEL_S);
+	delay(tramp,us);
+	MR3040_SetList( slice_list_1, CHANNEL_S );
+	MR3040_SelectMatrix( ss_mat );
+
+/* if the time of execution of hostrequest is > 10 then pause in SCAN has probably been selected
+so reset 'time ' to zero.*/
+
+	if (gating == 0 ) {
+		if (time > 10 ) time = 0;
+		tr_extend = (tr/no_slices) - tr_min/1000L - time;
+		if ( tr_extend > 0 ) delay(tr_extend,ms);
+		}
+
+	starttimer();
+
+	no_acq = no_acq + 1;                            /* acquisition number (for phase cycling)*/
+	slice_av = slice_av + 1;
+	if( slice_av < slice_block )                    /* Slice block*/
+	goto slice_block_loop;
+
+	if (current_slice < no_slices)                  /* Multislicing*/
+	goto multislice_loop;
+
+	view_av = view_av + slice_block;
+	if (view_av < view_block)                       /* View block*/
+	goto view_block_loop;
+
+	gp_var=gp_var-gp_inc;
+
+
+	if (current_view < no_views)                    /* Phase encode*/
+	goto phase_encode_loop;
+
+	noop;
+	image_av = image_av + view_block;
+	if (image_av < no_averages)                     /* Averages*/
+	goto averages_loop;
+
+end:
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+
+	26 Aug  98  SR - PPH and SEQ file updates
+	21 April 99 SR - Tref added to paramlist
+
+***************************************************************************/

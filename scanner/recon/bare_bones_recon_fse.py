@@ -1,3 +1,4 @@
+import csv
 import os
 import re
 import json
@@ -15,7 +16,6 @@ import snr_utils as su
 # --- MODE TOGGLE ---
 save_images_mode = True  # Set to True for saving mode, False for display mode,  None for don't make figures or display; only write NIfTI (if save_nifti=True)
 save_nifti = True  # also write the reconstructed images to a NIfTI volume
-plot_t2_toggle = False  # Save a diagnostic plot of T2(x) per slice if navigator is on
 
 # --- PHASE-ENCODE ORDER ---
 # None = read PE_order from the MRD's embedded PPR. Set 1, 6, or 7 to override.
@@ -38,12 +38,21 @@ nav_mode        = "auto"     # "auto" = "phase" for v1.84, legacy "deramp" other
                              # "off"     = measure and report only, no correction
 nav_apply_phase = True       # Zhou uses magnitude only; keep True but watch the printout
 nav_eps         = 0.01       # Wiener regularizer, fraction of echo-1 amplitude
-nav_report      = True       # print the envelope table + plot it
 shot_nav_mode = "auto"  # "auto", "off", "constant", "constant+linear"
 image_shot_mode = "auto"     # image-based per-shot phase (motion); "auto" = on for v1.84 multi-shot
+echo_phase_mode = "b0"       # "b0" = only the pooled b0 volume-navigator per-echo phase (default)
+                             # "per-volume" = also remove each volume's residual per-echo phase,
+                             #   self-calibrated from its imaging echoes against the b0 mean
+                             #   (diffusion-gradient CPMG phase, pc.volume_echo_phase)
+echo_phase_snr_min = 5.0     # per-volume: echoes below this SNR hold the last reliable phase
+output_suffix = ""           # appended to the MRD stem of every output file
 save_uncorrected = True      # also write <stem>_uncorrected.nii.gz when any phase correction is on
 b_calibration_path = Path(__file__).with_name("b_calibration.json")
-nav_report_slice = 0         # only print/plot the nav diagnostics for this slice
+
+# --- NAVIGATOR ECHO PRINTOUT ---
+nav_print        = "one"     # print every navigator echo per volume: "off", "one" (nav_report_slice), "all" slices
+nav_report_slice = 0         # 0-based slice for nav_print "one" and the envelope plot
+nav_csv          = True      # write <stem>_navigator_echoes.csv (every navigator echo, volume and slice)
 
 # --- SLICE ORDER ---
 # Leave this at None.  The console writes each acquisition into the slice slot
@@ -381,53 +390,49 @@ def nav_correction(amp, phase, echo_idx, rows, N, mode, apply_phase, eps, pe_ord
         corr = corr * np.exp(-1j * phase[echo_idx])
     return corr.astype(np.complex64)
 
-def nav_fit_t2_per_x(nav_lines, esp_ms, frac=0.15):
-    """Fits T2(x) for each readout position (x) using the navigator echo train.
+def noise_l2(k_sorted, edge=16, rows=4):
+    """Approximate L2 norm of a noise-only readout line.
 
-    1. Transforms navigator k-space lines to 1D spatial projections P(x, TE).
-    2. Filters out low-signal background regions.
-    3. Fits a single exponential decay curve P(x, TE) = P0(x) * exp(-TE / T2(x))
-       per pixel along the readout direction (x).
-
-    Returns:
-        t2_map: 1D array of T2 values in ms per readout pixel (NaN for background).
-        mean_t2: Mean T2 in ms over the high-signal object region.
-        std_t2: Standard deviation of T2 across the object region.
+    Uses the readout-edge samples of the outermost phase-encode rows of the
+    sorted imaging k-space, which carry almost no signal.
     """
-    # 1D Inverse FT along readout (axis 1) to get spatial projections P(x, TE)
-    proj = np.abs(np.fft.fftshift(
-        np.fft.ifft(np.fft.ifftshift(nav_lines, axes=1), axis=1), axes=1))
+    n = k_sorted.shape[0]
+    block = k_sorted[np.r_[0:rows, n - rows:n]]
+    noise = np.concatenate([block[:, :edge].ravel(), block[:, -edge:].ravel()])
+    return float(np.sqrt(k_sorted.shape[1] * np.mean(np.abs(noise) ** 2)))
 
-    etl, n_samples = proj.shape
-    if etl == 1:
-        return np.full(n_samples, np.nan), np.nan, np.nan  # T2 needs at least two echoes
-    te_array = np.arange(1, etl + 1) * esp_ms  # Array of echo times in ms
 
-    # Mask out noise/background based on peak threshold of the first echo
-    mask = proj[0] > (frac * proj[0].max())
+def navigator_echoes(vol_nav, shot_nav):
+    """Rows for every navigator echo: L2 amplitude, amplitude relative to the first
+    echo of its train, and DC-sample phase relative to that first echo."""
+    out = []
+    for kind, lines in (("volume", vol_nav), ("shot", shot_nav)):
+        if lines is None or len(lines) == 0:
+            continue
+        l2 = np.linalg.norm(lines, axis=1)
+        dc = lines.sum(axis=1)
+        phase = np.degrees(np.angle(dc * np.conj(dc[0])))
+        for i in range(len(lines)):
+            out.append(dict(kind=kind, index=i + 1, l2=float(l2[i]), rel=float(l2[i] / l2[0]),
+                            phase_deg=float(phase[i])))
+    return out
 
-    t2_map = np.full(n_samples, np.nan)
 
-    # Linearized exponential fit: ln(P) = ln(P0) - TE / T2
-    # Fits for all valid readout positions simultaneously
-    if mask.sum() > 0:
-        log_proj = np.log(np.maximum(proj[:, mask], 1e-10))
-        # Fit slope using linear regression: TE vs log(Signal)
-        A = np.vstack([-te_array, np.ones(etl)]).T
-        slopes, _ = np.linalg.lstsq(A, log_proj, rcond=None)[0]
-
-        # T2 = 1 / slope (ignore negative slopes from noise/instability)
-        valid_slopes = slopes > 0
-        t2_values = np.full(mask.sum(), np.nan)
-        t2_values[valid_slopes] = 1.0 / slopes[valid_slopes]
-
-        t2_map[mask] = t2_values
-
-    valid_t2s = t2_map[~np.isnan(t2_map)]
-    if len(valid_t2s) > 0:
-        return t2_map, np.nanmean(valid_t2s), np.nanstd(valid_t2s)
-    else:
-        return t2_map, np.nan, np.nan
+def print_navigator_echoes(rows, label, spread, noise):
+    vol = [r for r in rows if r["kind"] == "volume"]
+    print(f"\n--- navigator echoes, {label} ---")
+    print("echo          L2     rel  phase(deg)  spread(%)")
+    for r in vol:
+        sp = f"{100 * spread[r['index'] - 1]:9.1f}" if spread is not None else "      n/a"
+        print(f"{r['index']:4d}  {r['l2']:10.1f}  {r['rel']:6.3f}  {r['phase_deg']:9.1f}  {sp}")
+    if vol:
+        print(f"noise-only L2 ~ {noise:.1f} ({noise / vol[0]['l2']:.3f} of echo 1); "
+              "echoes below ~2x this are noise-dominated")
+    shots = [r for r in rows if r["kind"] == "shot"]
+    if shots:
+        print("per-shot navigator echoes (nav_on 2): shot, L2, rel to shot 1, phase(deg)")
+        for r in shots:
+            print(f"{r['index']:4d}  {r['l2']:10.1f}  {r['rel']:6.3f}  {r['phase_deg']:9.1f}")
 
 
 def image_shot_enabled(mode, protocol, shots):
@@ -441,7 +446,8 @@ def image_shot_enabled(mode, protocol, shots):
 
 def print_phase_qa(records):
     """Median ghost energy fraction after each correction step, b0 vs diffusion-weighted."""
-    steps = [k for k in ("GEF_uncorrected", "GEF_echo_phase", "GEF_shot_navigator", "GEF_final")
+    steps = [k for k in ("GEF_uncorrected", "GEF_echo_phase", "GEF_volume_echo_phase", "GEF_shot_navigator",
+                         "GEF_final")
              if any(k in r for r in records)]
     if not steps:
         return
@@ -458,24 +464,6 @@ def print_phase_qa(records):
               f"{np.median([r['image_shot_phase_sd_deg'] for r in rs]):.0f} deg; navigator minus image "
               f"{np.median([r['nav_minus_image_sd_deg'] for r in rs]):.0f} deg "
               "(much smaller than the spread = the navigator measures the motion phase)")
-
-
-def plot_t2_profile(t2_map, exp_idx, slice_idx, save_dir):
-    """Plots and saves the T2(x) profile across the readout axis."""
-    fig, ax = plt.subplots()
-    ax.plot(t2_map, color='tab:blue', lw=1.5, label='Fitted $T_2(x)$')
-    ax.set_xlabel("Readout Position ($x$ voxel)")
-    ax.set_ylabel("$T_2$ decay time (ms)")
-    ax.set_title(f"Projected $T_2(x)$ Map - Exp {exp_idx + 1}, Slice {slice_idx + 1}")
-    ax.grid(True, linestyle='--', alpha=0.5)
-    ax.legend()
-
-    fig.savefig(
-        os.path.join(save_dir, f"t2_profile_exp_{exp_idx + 1}_slice_{slice_idx + 1}.png"),
-        dpi=300,
-        bbox_inches='tight'
-    )
-    plt.close(fig)
 
 
 def run_recon(filename, output_dir=None):
@@ -571,6 +559,9 @@ def run_recon(filename, output_dir=None):
     b0_expts = np.flatnonzero(is_b0) if is_b0.any() else np.arange(no_expts)
     use_echo_phase = effective_nav_mode == "phase" and nav_on in (1, 2) and etl > 1
     use_image_shot = image_shot_enabled(image_shot_mode, header_text, N // etl)
+    if echo_phase_mode not in ("b0", "per-volume"):
+        raise ValueError(f"unsupported echo_phase_mode {echo_phase_mode!r}")
+    use_volume_echo = echo_phase_mode == "per-volume" and etl > 1 and N // etl >= 2
 
     def acquired(exp_idx, slice_idx):
         """Volume navigator, imaging rows (acquisition order) and nav_on 2 shot echoes."""
@@ -587,13 +578,28 @@ def run_recon(filename, output_dir=None):
             inner = sum(pc.echo_inner_products(acquired(e, slice_idx)[0]) for e in b0_expts)
             echo_phase[slice_idx] = np.angle(inner)
 
+    def b0_echo_rows(exp_idx, slice_idx):
+        _, k_raw, _ = acquired(exp_idx, slice_idx)
+        return pc.apply_echo_phase(k_raw, echo_phase[slice_idx], etl) if use_echo_phase else k_raw
+
+    # Per-volume echo phase: reference = mean of each slice's b0 volumes after the b0 echo phase.
+    echo_ref = ([np.mean([b0_echo_rows(e, s) for e in b0_expts], axis=0) for s in range(no_slices)]
+                if use_volume_echo else None)
+    volume_echo = {}
+
     def corrected_rows(exp_idx, slice_idx):
         """Raw, echo-phase-corrected, and shot-navigator-corrected imaging rows."""
         _, k_raw, shot_nav = acquired(exp_idx, slice_idx)
-        k_echo = pc.apply_echo_phase(k_raw, echo_phase[slice_idx], etl) if use_echo_phase else k_raw
+        k_echo = b0_echo_rows(exp_idx, slice_idx)
+        k_img = k_echo
+        if use_volume_echo:
+            sigma = noise_l2(sort_rows(k_raw)) / np.sqrt(no_samples)
+            phase, snr = pc.volume_echo_phase(k_echo, echo_ref[slice_idx], etl, sigma, echo_phase_snr_min)
+            volume_echo[exp_idx, slice_idx] = (phase, snr)
+            k_img = pc.apply_echo_phase(k_echo, phase, etl)
         if nav_on != 2:
-            return k_raw, k_echo, k_echo, None
-        k_img, qa = correct_shot_phase(k_echo, shot_nav, etl, effective_shot_nav_mode)
+            return k_raw, k_echo, k_img, None
+        k_img, qa = correct_shot_phase(k_img, shot_nav, etl, effective_shot_nav_mode)
         return k_raw, k_echo, k_img, qa
 
     def sort_rows(k):
@@ -617,6 +623,9 @@ def run_recon(filename, output_dir=None):
 
     shot_nav_qa = []
     phase_qa = []
+    nav_rows = []
+    if nav_print not in ("off", "one", "all"):
+        raise ValueError(f"unsupported nav_print {nav_print!r}")
     for exp_idx in range(no_expts):
         for slice_idx in range(no_slices):
             k_acq = kspace[exp_idx, 0, slice_idx, 0, :, :]
@@ -631,32 +640,23 @@ def run_recon(filename, output_dir=None):
 
             if nav_on in (1, 2):
                 nav_amp, nav_phase, nav_lines = nav_envelope(k_acq, etl)
-
-                # Calculate T2(x) per readout position (Zhou et al. style)
-                t2_map, mean_t2, std_t2 = nav_fit_t2_per_x(nav_lines, esp_ms=esp)
-
-                if nav_report and slice_idx == nav_report_slice:
-                    spread = nav_profile_spread(nav_lines)
-                    print(f"\n--- navigator envelope, exp {exp_idx + 1}, slice {slice_idx + 1} "
-                          f"(mode={effective_nav_mode}, phase={'on' if nav_apply_phase else 'off'}) ---")
-                    print("echo    amp   phase(deg)   spread(%)")
-                    for n in range(etl):
-                        sp = f"{100 * spread[n]:8.1f}" if spread is not None else "     n/a"
-                        print(f"{n + 1:4d}  {nav_amp[n]:6.3f}  {np.degrees(nav_phase[n]):9.1f}  {sp}")
-
-                    # Diagnostic for spatial variation of T2
-                    print(f"\n[Zhou Diagnostic] Fitted Spatial T2(x): Mean = {mean_t2:.2f} ms | Std = {std_t2:.2f} ms")
-                    if np.isnan(mean_t2):
-                        print("  INFO: T2(x) cannot be estimated from this navigator train.")
-                    elif (std_t2 / mean_t2) > 0.10:
-                        print("  WARNING: T2 varies >10% across the object readout. A 1D scalar correction "
-                              "may leave residual phase-encode artifacts.")
-                    else:
-                        print("  INFO: T2(x) is relatively uniform across the object readout. Scalar correction is sufficient.")
-
-                    if plot_t2_toggle is True:
-                        # Save diagnostic plot of T2(x)
-                        plot_t2_profile(t2_map, exp_idx, slice_idx, output_dir)
+                st = step[exp_idx]
+                b_label = (f"b {diff['b'][st]:g} s/mm2" if diff['b'] is not None
+                           else f"DAC {diff['dac'][st]:g}" if diff['dac'] is not None else "b n/a")
+                echoes = navigator_echoes(nav_lines, acquired(exp_idx, slice_idx)[2])
+                noise = noise_l2(sort_rows(k_raw))
+                for r in echoes:
+                    nav_rows.append(dict(
+                        Experiment=exp_idx + 1, Slice=slice_idx + 1,
+                        b_s_mm2=float(diff['b'][st]) if diff['b'] is not None else "",
+                        DAC=float(diff['dac'][st]) if diff['dac'] is not None else "",
+                        Delta_ms=float(diff['big_deltas'][st]), NoiseL2=noise, **r))
+                if nav_print == "all" or (nav_print == "one" and slice_idx == nav_report_slice):
+                    u = diff['unit'][st]
+                    print_navigator_echoes(
+                        echoes, f"exp {exp_idx + 1}, slice {slice_idx + 1} | {b_label}, Delta "
+                        f"{diff['big_deltas'][st]:g} ms, dir ({u[0]:.2f}, {u[1]:.2f}, {u[2]:.2f})",
+                        nav_profile_spread(nav_lines), noise)
 
                 if effective_nav_mode in ("deramp", "flatten"):
                     corr = nav_correction(nav_amp, nav_phase, echo_idx, rows, N,
@@ -669,6 +669,11 @@ def run_recon(filename, output_dir=None):
                 def gef(k):
                     return pc.ghost_fraction(pc.image_from_kspace(k), support)
                 record.update(GEF_uncorrected=gef(sort_rows(k_raw)), GEF_echo_phase=gef(sort_rows(k_echo)))
+                if use_volume_echo:
+                    phase, snr = volume_echo[exp_idx, slice_idx]
+                    record.update(GEF_volume_echo_phase=gef(sort_rows(pc.apply_echo_phase(k_echo, phase, etl))),
+                                  VolumeEchoPhase_deg=np.round(np.degrees(phase), 2).tolist(),
+                                  VolumeEchoPhaseSNR=np.round(snr, 1).tolist())
                 if nav_on == 2:
                     record["GEF_shot_navigator"] = gef(k_sorted)
                 if use_image_shot:
@@ -712,6 +717,14 @@ def run_recon(filename, output_dir=None):
         )
 
 
+    if nav_csv and nav_rows:
+        csv_path = os.path.join(output_dir, Path(filename).stem + output_suffix + "_navigator_echoes.csv")
+        with open(csv_path, "w", newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=list(nav_rows[0]))
+            writer.writeheader()
+            writer.writerows(nav_rows)
+        print(f"navigator echoes written to {csv_path}")
+
     su.print_snr(
         img_all.reshape(N, no_samples, -1),
         labels=[f"exp {e + 1} slice {z + 1}" for z in range(no_slices) for e in range(no_expts)],
@@ -719,7 +732,7 @@ def run_recon(filename, output_dir=None):
         mask_method="max_fraction",
     )
     print_phase_qa(phase_qa)
-    any_phase_correction = (use_echo_phase or use_image_shot
+    any_phase_correction = (use_echo_phase or use_image_shot or use_volume_echo
                             or effective_nav_mode in ("deramp", "flatten")
                             or (nav_on == 2 and effective_shot_nav_mode != "off"))
 
@@ -854,7 +867,7 @@ def run_recon(filename, output_dir=None):
             slice_mm = read_thickness(header_text)
         dz_mm, z0_mm = slice_axis(offsets, slice_mm, no_slices)
 
-        stem = os.path.join(output_dir, Path(filename).stem)
+        stem = os.path.join(output_dir, Path(filename).stem + output_suffix)
         step = np.arange(no_expts) % max(diff['n'], 1)     # diffusion step for each volume
         bval = diff['b'][step] if diff['b'] is not None else None
         dac = diff['dac'][step] if diff['dac'] is not None else None
@@ -906,11 +919,22 @@ def run_recon(filename, output_dir=None):
         sidecar["EchoPhaseCorrection"] = ("b0 volume-navigator per-echo phase" if use_echo_phase else "off")
         if use_echo_phase:
             sidecar["EchoPhaseBySlice_deg"] = np.round(np.degrees(echo_phase), 2).tolist()
+        sidecar["VolumeEchoPhaseCorrection"] = (
+            {"Method": "per-volume residual per-echo constant phase, self-calibrated from the volume's imaging "
+                       "echoes: per row sum_x k conj(k_ref), each shot's echo-1 phase removed, summed over "
+                       "shots per echo (the -ky/+ky halves cancel real-attenuation phase), relative to echo 1; "
+                       "applied after the b0 echo phase and before the shot corrections",
+             "Reference": "mean of each slice's b0 volumes after the b0 echo phase",
+             "SNRMin": echo_phase_snr_min,
+             "LowSNREchoes": "hold the last reliable echo's phase",
+             "PhaseByExperimentSlice_deg": [[np.round(np.degrees(volume_echo[e, s][0]), 2).tolist()
+                                             for s in range(no_slices)] for e in range(no_expts)]}
+            if use_volume_echo else "off")
         sidecar["ImageShotPhaseCorrection"] = ("constant+readout-linear per shot, support-constrained, "
                                                "kept only where it lowers GEF" if use_image_shot else "off")
         sidecar["UncorrectedImage"] = (Path(stem).name + "_uncorrected.nii.gz"
                                        if save_uncorrected and any_phase_correction else None)
-        steps = ("GEF_uncorrected", "GEF_echo_phase", "GEF_shot_navigator", "GEF_final")
+        steps = ("GEF_uncorrected", "GEF_echo_phase", "GEF_volume_echo_phase", "GEF_shot_navigator", "GEF_final")
         sidecar["GhostEnergyFractionMedian"] = {
             label: {k: float(np.nanmedian([r[k] for r in phase_qa if r["B0"] == b0 and k in r]))
                     for k in steps if any(r["B0"] == b0 and k in r for r in phase_qa)}
@@ -939,7 +963,7 @@ def run_recon(filename, output_dir=None):
 
 
     # Plot the navigator echo-train envelope if applicable
-    if nav_on and nav_report and save_images_mode is False:
+    if nav_on and nav_print != "off" and save_images_mode is False:
         fig, ax = plt.subplots(num="Navigator echo-train envelope")
         for exp_idx in range(no_expts):
             a, _, _ = nav_envelope(k_acq_all[:, :, nav_report_slice, exp_idx], etl)
@@ -949,14 +973,6 @@ def run_recon(filename, output_dir=None):
         ax.axhline(1.0, color="0.7", lw=0.8)
         ax.legend()
         ax.set_title(f"Navigator envelope (slice {nav_report_slice + 1})")
-
-
-    # output the RX and TX gain values from the MRD header
-    rx_gain = re.findall(r":_ObserveReceiverGain\s+(-?\d+)", header_text)
-    tx_gain = re.findall(r":_ObserveTransmitGain\s+(-?\d+)", header_text)
-
-    print("rx_gain: ", rx_gain)
-    print("tx_gain: ", tx_gain)
 
     return dict(image=img_all, image_uncorrected=img_raw_all, kspace=k_sort_all, raw=k_acq_all,
                 header=header_text, diffusion=diff, shot_navigator=shot_nav_qa, phase_qa=phase_qa)
@@ -970,14 +986,30 @@ if __name__ == "__main__":
     parser.add_argument("--nav-mode", choices=("auto", "off", "phase", "deramp", "flatten"), default=nav_mode)
     parser.add_argument("--shot-nav-mode", choices=("auto", "off", "constant", "constant+linear"), default=shot_nav_mode)
     parser.add_argument("--image-shot-mode", choices=("auto", "off", "on"), default=image_shot_mode)
+    parser.add_argument("--echo-phase-mode", choices=("b0", "per-volume"), default=echo_phase_mode,
+                        help="per-volume: also remove each volume's residual per-echo phase (opt-in)")
+    parser.add_argument("--echo-phase-snr-min", type=float, default=echo_phase_snr_min)
+    parser.add_argument("--output-suffix", default=output_suffix,
+                        help="appended to the MRD stem of every output, e.g. _pvecho")
     parser.add_argument("--no-uncorrected", action="store_true", help="skip <stem>_uncorrected.nii.gz")
     parser.add_argument("--b-calibration", default=str(b_calibration_path))
+    parser.add_argument("--nav-print", choices=("off", "one", "all"), default=nav_print,
+                        help="print every navigator echo per volume: one slice (--nav-slice) or all slices")
+    parser.add_argument("--nav-slice", type=int, default=nav_report_slice + 1,
+                        help="1-based slice for --nav-print one and the envelope plot")
+    parser.add_argument("--no-nav-csv", action="store_true", help="skip <stem>_navigator_echoes.csv")
     args = parser.parse_args()
     if args.no_figures:
         save_images_mode = None
     nav_mode = args.nav_mode
     shot_nav_mode = args.shot_nav_mode
     image_shot_mode = args.image_shot_mode
+    echo_phase_mode = args.echo_phase_mode
+    echo_phase_snr_min = args.echo_phase_snr_min
+    output_suffix = args.output_suffix
     save_uncorrected = not args.no_uncorrected
     b_calibration_path = args.b_calibration
+    nav_print = args.nav_print
+    nav_report_slice = args.nav_slice - 1
+    nav_csv = not args.no_nav_csv
     run_recon(args.mrd, args.output_dir)

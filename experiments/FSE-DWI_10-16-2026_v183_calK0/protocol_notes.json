@@ -1,0 +1,31 @@
+{
+  "tag": "K0",
+  "tier": "2A",
+  "purpose": "Phase mode 0, 3 slices +/-1.2 mm (as 10-12 D); also the phcor0 = 0 point of 2B",
+  "offsets": [
+    -480,
+    0,
+    480
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calK0",
+  "ppr": "FSE-DWI_10-16-2026_v183_calK0/FSE-DWI_10-16-2026_v183_calK0.ppr",
+  "ppr_sha256": "8fc0dcda399423d7d3af7c73df6d2f5fd627f76221d2782e052782f394d65c38",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -1.2,
+    0.0,
+    1.2
+  ]
+}

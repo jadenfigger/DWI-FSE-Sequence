@@ -1,0 +1,117 @@
+
+/* PARAMLIST
+SPECTRAL_WIDTH 1000, 400000, 100000, sample_period ;
+OBSERVE_FREQUENCY "1H 3T", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+NO_SAMPLES 1, 2147483647, 4096, no_points ;
+NO_AVERAGES 1, 32767, 1, no_averages ;
+EXPERIMENT_ARRAY 1, 519, 519, no_experiments ;
+EDITTEXT  "Rx gain start value", "dB", "%.1f", -149, 369, -149, 10, rxgain_start;
+EDITTEXT  "Rx gain end value", "dB", "%.1f", -149, 369, 369, 10, rxgain_end;
+SCROLLBAR  "Show gain settings", "0/1", "%d", 0, 1, 0, 1, show_gain_values;
+DATA_TYPE 0x15;
+DSP_ROUTINE "c:\smis\dsp" ;
+RECEIVER_MASK 1, 65535, 1, receiver_mask;
+EDITTEXT  "Repetition Time    ","ms ","%d",3,32767,50,1,tr;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+
+void systemout (int eightbit);
+
+main(){
+	int completed_av, trextend;
+	int completed_ex, no_experiments;
+	long no_points, receiver_mask;
+	void acquire32(int sample_period, long no_points);
+	
+	int total_gain, rxgain_start, rxgain_end;
+	int obsrecvattn, obsrecvgain;
+	common int show_gain_values;
+	
+	common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask;
+	
+	if (use_pdd > 0)
+		userout(pdd_rx_mask);
+	
+	tacq = (sample_period * no_samples) / 10;  /* Acquisition time in us*/
+	tfilter = acqpad(sample_period) / 10;
+	tr_min = (tacq + tfilter) / 1000;
+	trextend = tr - tr_min;
+	
+	if(trextend < 0){
+        printf("\nRelaxation time %d ms too short",-trextend);
+        goto end;
+	}
+	
+	if(	no_experiments != rxgain_end - rxgain_start + 1){
+		printf("\nno_experiments must equal rxgain_end - rxgain_start + 1");
+		goto end;
+	}
+	
+	total_gain = rxgain_start;
+	
+	completed_ex = 0;
+	experiments_loop:
+	
+		/* Update instrument parameters.*/
+
+        hostrequest();
+		
+		if(total_gain < 0){
+			obsrecvattn = total_gain;
+			obsrecvgain = 0;
+		}
+		if(total_gain == 0){
+			obsrecvattn = -1;
+			obsrecvgain = 1;
+		}
+		if(total_gain > 0){
+			obsrecvattn = -1;
+			obsrecvgain = total_gain + 1;
+		}
+		
+		if(show_gain_values == 1){
+			printf("\nTotal gain setting: %ddB", total_gain);
+			printf("  Gain setting: %ddB", obsrecvgain);
+			printf("  Attenuator setting: %ddB", obsrecvattn);
+		}
+		
+		SetObsRecvGain(obsrecvgain);
+		delay(1250,us);
+		SetObsRecvAttn(obsrecvattn);
+		delay(1250,us);
+
+		completed_av = 0;
+		averages_loop:
+		
+			hostrequest();
+			
+			systemout(pts_mask);
+			
+			frequency_buffer(0);
+			frequency(MHz, kHz, Hz, rx1MHz);
+			
+			frequency_buffer(1);
+			frequency(MHz, kHz, Hz, rx1MHz);
+			offset_frequency(rec_freq);
+
+			
+			acquire32(sample_period, no_points);
+			
+			
+			delay (trextend,ms);
+			
+			completed_av = completed_av + 1;
+			if(completed_av < no_averages)
+		goto averages_loop;
+
+		total_gain = total_gain + 1;
+		completed_ex = completed_ex + 1;
+        if(completed_ex < no_experiments)
+    goto experiments_loop;
+
+end:
+}

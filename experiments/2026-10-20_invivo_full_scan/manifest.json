@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-20",
+  "small_delta_ms": 5,
+  "original_request_adjustment": "small delta 4 -> 5 ms following user's delta5 question; retain all b/Delta combinations",
+  "generator": "scanner/recon/make_dirs.py",
+  "generator_sha256": "c181ac7243ab0c6ada001744d8d8a8252ddf36145581204a2820c186be6c90db",
+  "source": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+  "source_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+  "template": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_etl16.ppr",
+  "template_sha256": "30f5656bec8bff6f45f17e4259477f03b82bd3c9c590aa0e075011e4e8884173",
+  "assumptions": {
+    "directions_per_nonzero_shell": 24,
+    "b0_per_Delta": 4,
+    "slice_thickness_mm": 1,
+    "slice_pitch_mm": 2,
+    "nominal_gap_mm": 1,
+    "orientation": "template orientation; all angles zero; adjust at console",
+    "rfcal_inherited_seed": 594,
+    "rfcal_status": "REPLACE_WITH_ACTUAL_COIL_LOAD_CALIBRATION",
+    "CHESS": "rectangle 710 us/mul256/-1400 Hz; verify on subject",
+    "phase": "mode0/phcal0/phcor0=0; full scan first-180 law OFF pending offset check",
+    "reconstruction": "volume/shot navigator corrections OFF baseline",
+    "FOV_DAC": "inferred PARSETUP formulas; verify console geometry",
+    "timing": "delta5; TE59/ESP11/TR2000 ms; nav1; 128 imaging PE +16 volume-navigator views"
+  },
+  "protocols": [
+    {
+      "ppr": "FSE-DWI_10-20-2026_v184_full_D15-45_d5_N24_7sl_pitch2p0/FSE-DWI_10-20-2026_v184_full_D15-45_d5_N24_7sl_pitch2p0.ppr",
+      "sha256": "779e96e9e653d15770299456674637cf1ed97956aae558df48969dc1a4338d91",
+      "volumes": 400,
+      "slices": [
+        -6,
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6
+      ],
+      "rows_per_b_and_delta": {
+        "Delta15_b0": 4,
+        "Delta15_b1000": 24,
+        "Delta15_b2500": 24,
+        "Delta15_b4000": 24,
+        "Delta15_b6000": 24,
+        "Delta25_b0": 4,
+        "Delta25_b1000": 24,
+        "Delta25_b2500": 24,
+        "Delta25_b4000": 24,
+        "Delta25_b6000": 24,
+        "Delta35_b0": 4,
+        "Delta35_b1000": 24,
+        "Delta35_b2500": 24,
+        "Delta35_b4000": 24,
+        "Delta35_b6000": 24,
+        "Delta45_b0": 4,
+        "Delta45_b1000": 24,
+        "Delta45_b2500": 24,
+        "Delta45_b4000": 24,
+        "Delta45_b6000": 24
+      },
+      "phase_on": 0,
+      "duration_seconds": 7208,
+      "physical_image_quality": "NOT_ESTABLISHED_AT_REQUESTED_OFFSETS",
+      "console_acceptance": "NOT_PERFORMED"
+    },
+    {
+      "ppr": "FSE-DWI_10-20-2026_v184_offset_check_ph0/FSE-DWI_10-20-2026_v184_offset_check_ph0.ppr",
+      "sha256": "1789c2986e57f9847bf0f0d5558bf3727feb3d10a4a5330e2195739852ca3476",
+      "volumes": 8,
+      "slices": [
+        -6,
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6
+      ],
+      "rows_per_b_and_delta": {
+        "Delta15_b0": 1,
+        "Delta15_b1000": 1,
+        "Delta25_b0": 1,
+        "Delta25_b1000": 1,
+        "Delta35_b0": 1,
+        "Delta35_b1000": 1,
+        "Delta45_b0": 1,
+        "Delta45_b1000": 1
+      },
+      "phase_on": 0,
+      "duration_seconds": 152,
+      "physical_image_quality": "NOT_ESTABLISHED_AT_REQUESTED_OFFSETS",
+      "console_acceptance": "NOT_PERFORMED"
+    },
+    {
+      "ppr": "FSE-DWI_10-20-2026_v184_offset_check_ph1/FSE-DWI_10-20-2026_v184_offset_check_ph1.ppr",
+      "sha256": "84e99c6babafe097c3369574036670c8f8b9f1ca84915f618b8456408379ed6e",
+      "volumes": 8,
+      "slices": [
+        -6,
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6
+      ],
+      "rows_per_b_and_delta": {
+        "Delta15_b0": 1,
+        "Delta15_b1000": 1,
+        "Delta25_b0": 1,
+        "Delta25_b1000": 1,
+        "Delta35_b0": 1,
+        "Delta35_b1000": 1,
+        "Delta45_b0": 1,
+        "Delta45_b1000": 1
+      },
+      "phase_on": 1,
+      "duration_seconds": 152,
+      "physical_image_quality": "NOT_ESTABLISHED_AT_REQUESTED_OFFSETS",
+      "console_acceptance": "NOT_PERFORMED"
+    }
+  ]
+}

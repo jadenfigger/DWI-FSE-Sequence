@@ -1,0 +1,27 @@
+{
+  "tag": "B2",
+  "tier": "1B",
+  "purpose": "Refocusing sweep, train 90 deg off CPMG (phcor0 200 = 45 deg): p180_scale 190",
+  "offsets": [
+    0
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 190,
+    "phcor0": 200,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calB2",
+  "ppr": "FSE-DWI_10-16-2026_v183_calB2/FSE-DWI_10-16-2026_v183_calB2.ppr",
+  "ppr_sha256": "71859815c5815101ba848673912c190e74134bf1d3562ca8f5d4dbf46192da70",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    0.0
+  ]
+}

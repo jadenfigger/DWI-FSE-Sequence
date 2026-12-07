@@ -1,0 +1,42 @@
+{
+ "n_dw": 48,
+ "corr_psi2_img_vs_G_gy": -0.43902461997045983,
+ "psi2_neg_vs_pos_circular_diff_median_deg": 9.850055932998657,
+ "psi2_neg_vs_neg_of_pos_circular_diff_median_deg": 42.93728172779083,
+ "psi2_nav_vs_img_corr_cos": 0.7589550645096845,
+ "psi2_nav_vs_img_corr_sin": 0.7489107131657566,
+ "abs_beta_odd_median_deg_per_line": 1.1283011429623873,
+ "abs_beta_even_median_deg_per_line": 1.008256863844551,
+ "corr_abs_beta_odd_vs_abs_G_gy": 0.5542105895924258,
+ "corr_abs_beta_even_vs_abs_G_gy": 0.4159825815080851,
+ "corr_centroid_shift_vs_G_gy": -0.3056704972784079,
+ "centroid_shift_range_lines": [
+  -0.12258625511047683,
+  0.23458432873750468
+ ],
+ "corr_echo1_asym_vs_G_gy": 0.2928599010656253,
+ "b1000_2500_log_split_rms_before": 0.5251777460506596,
+ "b1000_2500_split_range_before": [
+  0.3745336609788202,
+  1.1251569447836338
+ ],
+ "b1000_2500_corr_split_vs_gy_before": -0.9423111083638254,
+ "b1000_2500_log_split_rms_after": 0.09679741011662878,
+ "b1000_2500_split_range_after": [
+  0.8371493289422266,
+  1.2114566678172194
+ ],
+ "b1000_2500_corr_split_vs_gy_after": 0.08668704245050596,
+ "b0_max_rel_change_in_brain": 0.004685131747872586,
+ "b0_rms_rel_change_in_brain": 0.004311805396407027,
+ "gef_final_median_D15_before": 0.05651158643814211,
+ "ghost_floor_median_D15_before": 1.2783495154216773,
+ "gef_final_median_D40_before": 0.03336679336931772,
+ "ghost_floor_median_D40_before": 1.2069657835335277,
+ "ghost_floor_median_b0_before": 1.8742250628003294,
+ "gef_final_median_D15_after": 0.028921926936463525,
+ "ghost_floor_median_D15_after": 1.1673134595290897,
+ "gef_final_median_D40_after": 0.03194423896012849,
+ "ghost_floor_median_D40_after": 1.1841115829961293,
+ "ghost_floor_median_b0_after": 1.8452712557901383
+}

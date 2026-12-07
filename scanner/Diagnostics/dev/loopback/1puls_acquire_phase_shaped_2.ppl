@@ -1,0 +1,295 @@
+/************************************************************************
+       1puls_shaped.ppl     		                                        
+
+Author:     MR Solutions Ltd
+Date:       02 October 2010
+Version:    2.0 For MR6000 systems
+
+    Single shaped pulse and acquire, with phase cycling.              
+	Receive frequency control available.				
+	Possibility to select the value of tramp to set the clock       
+	in order to avoid MR3040 D.C. offset error (minimum set 	
+	for the clock is 2usec per point). 				
+                                                                       
+       Hardware Compatibility : Runs on systems with MR 3020 pp,       
+                                the r.f. channel on a MR 3031          
+				 and the gradient channels on an  MR 3040.                               
+                                                                       
+************************************************************************/
+
+#use RF1 "C:\Diagnostics\dev\loopback\RFstd4.seq" pf1
+#use RF1 "c:\smis\seqlib\hsc_7500.seq" pf7
+#use RF1 "c:\smis\seqlib\gs_240Hz.seq" pf8
+/*#use RF1 "c:\smis\seqlib\presat.seq" pf8
+#use RF1 "c:\smis\seqlib\opt90_a.seq" pf10
+#use RF1 "c:\smis\seqlib\opt90_as.seq" pf11
+#use RF1 "c:\smis\seqlib\asym.seq" pf12
+#use RF1 "c:\smis\seqlib\hypsec.seq" pf14*/
+
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+/* PARAMLIST
+SPECTRAL_WIDTH 1000, 400000, 50000, sample_period ;
+DSP_ROUTINE "c:\smis\dsp" ;
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+DISCARD 0,10,0,no_discard;
+NO_SAMPLES 64, 30000, 256, no_samples ;
+NO_AVERAGES 1, 10000, 1, no_averages ;
+EXPERIMENT_ARRAY 1, 1024, 1, no_experiments;
+PHASE_CYCLE 1, 4, 1, phase_cycle ;
+EDITTEXT  "Ring down delay    ","us ","%d",11,3000,70,1,trdd;
+EDITTEXT  "Ramp time (multiple of 5 only)","us","%d",100,1000,1000,1,tramp;
+EDITTEXT  "RF pulse shape ","1-24","%d",1,24,2,1,rfnum;
+SCROLLBAR "RF pulse amplitude ","%  ","%.2f",0,2047,1024,20.47,p90_amp;
+SCROLLBAR "Obs. Mod. Level ","(0 = off)","%u",0,1,1,0.25,obs_mod_level;
+SCROLLBAR "Slice selection","off/on","%u",0,1,0,1,gs_on;
+SLICE_THICKNESS 32767, 1070, gs_var_c;
+EDITTEXT  "Repetition time    ","ms ","%d",10,32767,1000,1,tr ;
+EDITTEXT  "TX phase","points","%d",-32767,32767,0,1,tx_phase ;
+EDITTEXT  "RX phase","points","%d",-32767,32767,0,1,rx_phase ;
+EDITTEXT  "Psuedo-TR    ","ms ","%d",3,32767,1000,1,psuedotr ;
+DATA_TYPE 0x13;
+RECEIVER_MASK 0,65535,1,rec_sel ;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+#include "m3040_15.pph"
+#include "m3031_15.pph"
+
+void systemout (int eightbit);
+
+main(){
+	
+	const texec1 26;        /* execution time of statements between end of rf pulse and acquisition in us.*/
+
+	/* Declare ints and common ints not in var_15.pph.*/
+
+	int trdd, tradd, trddextend, completed_av, trextend;
+	int no_experiments, completed_ex;
+	common int p90_amp, gs_var_c;
+	common int tx_phase, rx_phase;
+	long rec_sel;
+	
+common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask, psuedotr;
+	
+	/* The newshape macro is used now used to assign each pulse to an index number. For example
+	'5' refers to the 5lobe_sinc_1500Hz, the default. The user only has to select an index number
+	to select any one of the six following pulses. The arguments after each  frame  name are the
+	pulse length (in usecs) and the pulse width (in Hz) which are written to the arrays 'rf_length'
+	and 'rf_bwdth' respectively. The macro MR3031_RFSTART is now equivalent to the old MR3031_setup
+	command but uses an index index number instead of a frame label and is also more efficient in
+	terms of 3020 memory */
+	
+	NEWSHAPE_MAC(1, pf1,"3lobe_sinc_3kHz" , 1332, 3000)
+	NEWSHAPE_MAC(2, pf1,"3lobe_sinc_1500Hz" , 2664, 1500)
+	NEWSHAPE_MAC(3, pf1,"3lobe_sinc_750Hz" , 5328, 750)
+	NEWSHAPE_MAC(4, pf1,"5lobe_sinc_3kHz" , 2000, 3000)
+	NEWSHAPE_MAC(5, pf1,"5lobe_sinc_1500Hz" , 4000, 1500)
+	NEWSHAPE_MAC(6, pf1,"5lobe_sinc_750Hz" , 8000, 750)
+	NEWSHAPE_MAC(7, pf7,"hypsec_7500Hz", 2000, 7500)
+	NEWSHAPE_MAC(8, pf8,"gauss_240Hz" , 7500, 240)
+	
+	/*NEWSHAPE_MAC(8, pf8,"5sinc_7_5cos_6ms" , 6000, 1500)
+	NEWSHAPE_MAC(9, pf8,"13sinc_18cos_6ms_gw" , 6000, 3770)
+	NEWSHAPE_MAC(10, pf10,"ord90_1500Hz" , 3500, 1500)
+	NEWSHAPE_MAC(11, pf11,"ord90_1500Hz_short" , 2632, 1500)
+	NEWSHAPE_MAC(12, pf12,"assym_sinc_1500Hz" , 2000, 1500)
+	NEWSHAPE_MAC(13, pf12,"assym_sinc_3kHz" , 1000, 3000)
+	NEWSHAPE_MAC(14, pf14,"hypsec_1500Hz" , 10000, 1500)
+	NEWSHAPE_MAC(15, pf14,"hypsec_1875Hz" , 8000, 1875)
+	NEWSHAPE_MAC(16, pf14,"hypsec_3000Hz" , 5000, 3000)
+	NEWSHAPE_MAC(17, pf14,"hypsec_3750Hz" , 4000, 3750)
+	NEWSHAPE_MAC(18, pf14,"hypsec_7500Hz" , 2000, 7500)
+	NEWSHAPE_MAC(19, pf1,"5lobe_sinc_5kHz" , 640, 5000)	
+	NEWSHAPE_MAC(20, pf1,"hypsec_2344Hz" , 6800, 2344)
+	NEWSHAPE_MAC(21, pf1,"3lobe_comp_xyy" , 3000, 10000)
+	NEWSHAPE_MAC(22, pf1,"gauss_500us" , 500, 3600)	
+	NEWSHAPE_MAC(23, pf1,"gauss_640us" , 640, 2800)	
+	NEWSHAPE_MAC(24, pf1,"gauss_800us" , 800, 2250)*/
+	
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+
+	/* Test that experimental parameters are allowed.*/
+
+	if (phase_cycle == 2){
+		if ((no_averages & 1) != 0){
+		printf("\nNo. Averages is not a multiple of 2");
+		goto end; }
+	}
+	if (phase_cycle == 4){
+		if ((no_averages & 3) != 0){
+		printf("\nNo. Averages is not a multiple of 4");
+		goto end; }
+	}
+
+	tsel90 = rf_length[rfnum];
+
+	/* Calculate delay for accurate relaxation time (in ms).*/
+	
+	tacq=scale(no_samples+no_discard,sample_period,10000); // in ms
+	tradd = tacq + 2; 					// add 2 ms for acquire and looping to execute
+	trddextend = trdd - texec1 - 33; 	// Ring down delay in us. texec1 is the empirically determined duration of the commands following the 
+										// end of the RF pulse but preceding the acquisition command. The 33us is the empirically determined delay
+										// between the acquisition command and the start of the acquisition. PJD 26/9/2008
+	
+	if(trddextend<4){
+		printf("\nRing down delay time %d us too short",-(trddextend-4));
+		goto end; 
+	}
+
+	systemout(pts_mask);
+	
+	/* Initialisation*/
+
+	\\phase_increment(400);   /* 90 degree steps.*/
+	phase_increment(1);   /* 0.225 degree steps.*/
+
+	discard(no_discard);    /* If necessary discard points using digital filters.*/
+
+/*MR3031_DEGLITCH*/ /* macro call to remove initial glitch from MR3031*/
+
+	/* The base matrix calculates nominal gradient strengths*/
+
+	/*BASEMATRIX( 0,0,0 )*/  /* Calculate Base matrix */
+	/*delay(caldelay,us);*/  /* Matrix calculation delay of 100 us */
+
+	/*MR3040_DEGLITCH*/
+
+	/* Create gradient lists we will be using for the slice excitation */
+
+	/*MR3040_SetListAddress(0);
+
+	slice_list = MR3040_InitList();
+	POSPULSE_HOLD()*/
+
+
+	/*  Synchronise to 100 kHz.*/
+    sync();
+
+	/* ********** MAIN ACQUISITION LOOP ***********/
+	
+	completed_ex = 0;
+	experiments_loop:
+
+	completed_av = 0;
+	averages_loop:
+
+	/* Update instrument parameters.*/
+
+	hostrequest();
+	
+	rf_on = 0 ;
+	if ( obs_mod_level > 0 ) rf_on = 4 ;
+
+	/*  gs_var must also be rescaled for the RF pulse selected */
+	/*  gs_var was calculated by PARSETUP assuming a 1070Hz bandwidth */
+	templ1 = gs_var_c;
+	templ1 = templ1 * pulse_bwdth;
+	templ1 = templ1/1070L;
+	ret = dacmaxlong + templ1;
+	if (ret < 0){
+		printf("Slice thickness is too small for selected pulse");
+		goto end;
+	}
+	gs_var_rescale = templ1;	
+	
+	
+	/* Set up frequency buffers.*/
+
+	// Rx buffer
+	frequency_buffer(1); 
+	frequency(MHz, kHz, Hz, rx1MHz);
+	offset_frequency(rec_freq);
+	
+	// Tx buffer
+	frequency_buffer(0);
+	frequency(MHz, kHz, Hz, rx1MHz);
+	reset_frequency();
+	
+	/* Set tr interactively.*/
+	
+	trextend = tr-tradd;
+	if(trextend<0){
+		printf("\nRelaxation time %d ms too short",-trextend);
+		goto end; 
+	}
+	
+	
+	CREATE_MATRIX( ss_mat, gs_on*gs_var_rescale, 0 ,0)
+	delay( caldelay, us );
+
+	/* Set phase according to phase cycle.*/
+
+    \\phase(aqphase(completed_av,phase_cycle));
+	rphase(rx_phase);
+	phase(tx_phase);
+
+	/* Relaxation delay.*/
+
+    delay (100,us);
+
+	/* Synchronise sequence to adc.*/
+	clock = tramp/5;
+	MR3040_Clock(clock);
+
+	if (use_pdd>0)
+		userout(pdd_tx_mask);
+
+	resync();
+	/*MR3040_SetList( slice_list, CHANNEL_S );
+	MR3040_SelectMatrix( ss_mat );
+	MR3040_Start(CHANNEL_S);*/
+
+	/* MR3031_RFSTART(rfnum,tsel90,p90_amp,tramp,rf_on) */
+
+	temp_mac = tramp - (22+warmup);
+	delay(temp_mac,us);
+	NEWSHAPE_SETUP(rfnum, p90_amp)
+	rfampon(0);
+	delay(warmup,us);
+	rfon(rf_on);
+	MR3031_go();
+	acquire(sample_period, no_samples);	//appears to take the whole acq duration to run
+	temp_mac = tsel90 - 3; // can comment out
+	delay(temp_mac, us); // can comment out
+	rfon(0);
+	
+	\\frequency_buffer(1);
+	\\reset_frequency();
+
+	\\delay (trddextend,us);
+	\\acquire(sample_period, no_samples);
+	
+	
+	delay(psuedotr,ms);
+	
+	
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+ 
+	completed_av=completed_av+1;
+	if(completed_av < no_averages)
+	goto averages_loop;
+	
+	completed_ex=completed_ex+1;
+	if(completed_ex < no_experiments)	
+	goto experiments_loop;
+                   
+end:
+
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+						
+	26 Aug  98  SR - PPH and SEQ file updates
+	Sept 2008 PJD - // comments and obs. mod. eliminated, TE and TR timings checked,
+			frequency offset range increased, RF bandwidths checked, clock
+			variable range checked.
+
+***************************************************************************/

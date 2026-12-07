@@ -1,0 +1,19 @@
+:PPL C:\Diagnostics\dev\p90\1puls_exp_p90_tx_attn_array.ppl
+:SAMPLE_PERIOD sample_period, 100, 23, "100  KHz  10 µs"
+:DSP_ROUTINE dspe8ex
+:OBSERVE_FREQUENCY "1H 3T", 127728000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 10
+:NO_SAMPLES no_samples, 4096
+:NO_AVERAGES no_averages, 1
+:EXPERIMENT_ARRAY no_experiments, 360
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 70
+:VAR p90, 600
+:VAR tramp, 1000
+:VAR obs_mod_level, 1
+:VAR p90_amp, 594
+:VAR tr, 2000
+:VAR exp_delay, 10
+:VAR tx_attn_Fst, -459
+:VAR tx_attn_Lst, -100

@@ -1,0 +1,39 @@
+:PPL C:\Diagnostics\dev\SE_INV\sepr_s.ppl
+:OBSERVE_FREQUENCY "1H 1.5T", 64014000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:SAMPLE_PERIOD sample_period, 400, 14, "25.0 KHz  40 µs"
+:GRADIENT_STRENGTH grad_var, 4, 37500, 37500, 37500, 37500
+:NO_SAMPLES no_samples, 256
+:DISCARD no_discard, 4
+:OBLIQUE_ORIENTATION 0
+:X_ANGLE r_angle_var, 0
+:Y_ANGLE p_angle_var, 0
+:Z_ANGLE s_angle_var, 0
+:PHASE_ORIENTATION phase_var, 0
+:SWZ 1
+:SLICE_THICKNESS gs_var, -311, 3
+:SLICE_SEPARATION slice_offset, 0, 0
+:VAR fovread, 120
+:VAR no_slices, 1
+:VAR slice_interleave, 1
+:VAR slice_number, 1
+:VAR slice_off_freq, 0
+:VAR rfnum, 1
+:VAR obs_mod_level, 1
+:VAR rfcal, 594
+:VAR alpha, 90
+:VAR p180_scale, 200
+:VAR tr, 1000
+:VAR te, 16
+:VAR report_on, 0
+:VAR tramp, 100
+:VAR tref, 500
+:VAR tcrush, 200
+:NO_AVERAGES no_averages, 1
+:PHASE_CYCLE phase_cycle, 1
+:VAR gr_comp_scale, 0
+:VAR t_gs_comp, 0
+:VAR gs_on, 1
+:VAR gr_on, 1
+:DSP_ROUTINE dspe8ex
+:DATA_TYPE 0x15

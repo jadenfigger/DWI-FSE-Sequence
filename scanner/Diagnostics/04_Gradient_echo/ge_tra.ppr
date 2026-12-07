@@ -1,0 +1,67 @@
+:PPL C:\Diagnostics\Sequences\ge.ppl
+:OBSERVE_FREQUENCY "1H 7T", 27944000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:SAMPLE_PERIOD sample_period, 100, 23, "100  KHz  10 µs"
+:NO_SAMPLES no_samples, 256
+:NO_VIEWS no_views, 256
+:VAR oversample, 0
+:VAR oversample2, 0
+:DISCARD no_discard, 4
+:NO_AVERAGES no_averages, 1
+:VIEW_BLOCK view_block, 1
+:SLICE_BLOCK slice_block, 1
+:PHASE_CYCLE phase_cycle, 1
+:VAR subj_angle_x, 0
+:VAR subj_angle_y, 0
+:VAR subj_angle_z, 0
+:GRADIENT_STRENGTH grad_var, 4, 25447, 25447, 25910, 25925
+:SWZ 1
+:SLICE_THICKNESS gs_var, -1931, 1
+:SLICE_SEPARATION slice_offset, 0, 0
+:NO_SLICES no_slices, 1
+:SLICE_INTERLEAVE slice_interleave, 1
+:SMX 0.0392986
+:SWX 1
+:SMY 0.0201209
+:SWY 1
+:READ_VAR gr_var, -1287
+:PHASE_VAR gp_init_var, -659
+:FOV 100
+:MULTI_ORIENTATION 1
+, 3
+:X_ANGLE r_angle_var, 1
+, 0
+:Y_ANGLE p_angle_var, 1
+, 900
+:Z_ANGLE s_angle_var, 1
+, -900
+:PHASE_ORIENTATION phase_var, 0
+:FOV_READ_OFF fov_read_off, 1, 0
+:FOV_PHASE_OFF fov_phase_off, 1, 0
+:FOV_SLICE_OFF fov_slice_off, 1, 0
+:FOV_OFFSETS 1
+, 0, 0, 0
+:VAR tramp, 300
+:VAR tref, 500
+:VAR rfnum, 1
+:VAR obs_mod_level, 1
+:VAR rfcal, 594
+:VAR alpha, 45
+:VAR rfsp_on, 0
+:VAR gating, 0
+:VAR cardiac_del, 0
+:VAR tr, 100
+:VAR te, 4
+:VAR asymm, 0
+:VAR report_on, 0
+:VAR flow_comp_on, 0
+:VAR gr_comp_scale, 0
+:VAR gs_comp_scale, 0
+:VAR gs_on, 1
+:VAR gr_on, 1
+:VAR gp_on, 1
+:VAR pe_rephase_on, 0
+:VAR grad_spoil_on, 0
+:VAR grad_spoil_amp, 0
+:DSP_ROUTINE dsp
+:DATA_TYPE 0x15

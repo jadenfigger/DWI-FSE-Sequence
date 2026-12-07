@@ -1,0 +1,59 @@
+{
+  "status": "Research RF pair; scanner qualification pending",
+  "method": "Real-AM finite-rotation source-train least squares; independent implementation with separately benchmarked SLR and stock seeds",
+  "duration_us": 1332,
+  "dwell_us": 2,
+  "samples": 666,
+  "etls": [
+    8,
+    16,
+    32
+  ],
+  "objective_initial": 1.2176112154986232,
+  "objective_final": 1.1296657220239525,
+  "nfev": 22,
+  "residual_calls": 385,
+  "training_b1": [
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2
+  ],
+  "training_b0_hz": [
+    0
+  ],
+  "phase_settings": [
+    0,
+    200
+  ],
+  "design_grid_points": 128,
+  "validation_required_at_export_grid": 666,
+  "limits": [
+    "Affine RF matrices include exact per-dwell rotation followed by relaxation, matching EventBloch",
+    "Single first imaging train from equilibrium; no navigator-history or adjacent-slice propagation",
+    "Training B1 and all three ETLs inform selection; not held-out validation",
+    "B0, B1 interpolation and source-grid agreement checked by separate validator"
+  ],
+  "seed_path": "docs\\v184\\pair_research\\stock_pair_seed.npz",
+  "seed_sha256": "c34ce50d336a24c8c2a6ff519ad0c020b4d84b4a51197bb2ef452fcba6f36235",
+  "excitation": {
+    "signed_area": 307705,
+    "peak_dac": 2007,
+    "energy": 663500287.0,
+    "relative_stock_energy": 1.0011241434818952
+  },
+  "refocusing": {
+    "signed_area": 307705,
+    "peak_dac": 2041,
+    "energy": 686379445.0,
+    "relative_stock_energy": 1.0356454208725965
+  },
+  "selected_initialization": "stock waveform in both roles",
+  "snr_penalty_target_relative_to_stock": 0.98,
+  "snr_penalty_is_not_a_guaranteed_constraint": true,
+  "t1_s": 3.0,
+  "t2_s": 0.2,
+  "selection": "Stock-initialized constrained pair chosen over sharper SLR-initialized candidates that developed large late non-CPMG signal holes. Modest and mixed response remains; stock stays default.",
+  "designer_sha256": "4702d9fdf17938beb33134c2586db25cef8bfeb95dda373c252bc58a1c841a21"
+}

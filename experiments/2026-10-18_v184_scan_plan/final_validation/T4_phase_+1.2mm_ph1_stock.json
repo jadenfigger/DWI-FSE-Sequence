@@ -1,0 +1,341 @@
+{
+  "id": "T4_phase_+1.2mm_ph1_stock",
+  "ppr": "experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+1.2mm_ph1_stock.ppr",
+  "ppr_sha256": "40bcdb43ae9cc48b4958aa7de244053967e1b1e7d942053f6157891a4c6afc0e",
+  "source": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+  "source_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+  "inputs": {
+    "ppl": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+    "ppl_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+    "ppr": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\experiments\\2026-10-18_v184_scan_plan\\stock\\T4_phase_+1.2mm_ph1_stock.ppr",
+    "ppr_sha256": "40bcdb43ae9cc48b4958aa7de244053967e1b1e7d942053f6157891a4c6afc0e",
+    "includes": {
+      "scanner/utilities/stdfn_15.pph": "6f3eb7bb49eeb04f5538388b38a352be09fb327cd2d1277d67dbf82900d9faa3",
+      "scanner/utilities/var_20.pph": "d133e9caeb36851383f3498050bebe8c4ac6910654d3e5fd5e7d531e7cc53ceb",
+      "scanner/utilities/offst_20.pph": "22229bf45bc167ff330cc33cd2c77cf640ff74463870693c0bd530ac19580516",
+      "scanner/utilities/m3040_15.pph": "ab47aeb80141f71841a2d8ac600a19b4c3dd9f4a2af56ee8cb807c85d250fc9d",
+      "scanner/utilities/m3031_15.pph": "af9949a7e29f106f8c6c4008cc5e2185b1ff07b12bf3556ffdad9210cefa107c",
+      "scanner/utilities/tstex_15.pph": "3d64239f42684fcce6d3a3e77134a9cc1aaf6a4139e514470a4777c9be1300af"
+    },
+    "libraries": {
+      "pf1": {
+        "file": "scanner/utilities/rfstd44.seq",
+        "sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29"
+      },
+      "pf7": {
+        "file": "scanner/utilities/gs_240hz.seq",
+        "sha256": "bc38fcd811b584765eb614042116d3d7fa3579bc79d20cf422b6feb1c1d916ef"
+      },
+      "pf8": {
+        "file": "scanner/utilities/presat.seq",
+        "sha256": "5c50bb224910527572dca3ac2f160cf4d29d000922a9b0958f82d99224335134"
+      },
+      "pf10": {
+        "file": "scanner/utilities/opt90_a.seq",
+        "sha256": "4766149124c15b9e65b740b0b9dd1fe4793a2e5954e82747ebfce9bb96e08444"
+      },
+      "pf11": {
+        "file": "scanner/utilities/opt90_as.seq",
+        "sha256": "6119f50a71f181de22a9b55d2d9a1f511c5602413aa173e1e4b6e45dd817fdff"
+      },
+      "pf12": {
+        "file": "scanner/utilities/asym.seq",
+        "sha256": "f64933e944bb3455c999d85dc2c8b6c559fe24d4ab519314ae777d1b1ba941b5"
+      },
+      "pf14": {
+        "file": "scanner/utilities/hypsec.seq",
+        "sha256": "47685cc6357fc2f00a0e50b2d1da2f8ef370c63d7537db4f1a1aef72809f3aa8"
+      },
+      "pf15": {
+        "file": "scanner/utilities/rfchess.seq",
+        "sha256": "2e436f1eb025c447994f3a8996c7004dad7ca911dcbee9d343c612bf027ba28b"
+      },
+      "pf16": {
+        "file": "scanner/utilities/9lobsinb.seq",
+        "sha256": "ece93936d5ea4cde463ed900a1657d33e9d7baebb431fa1e4e7541536a0f1403"
+      },
+      "pf17": {
+        "file": "scanner/utilities/19lobsinb.seq",
+        "sha256": "3ba81bab1eecc3854ea9fb4eddfbbc6b6494fc635877b1e800081c856fc45b45"
+      },
+      "grad": {
+        "file": "scanner/utilities/g3040_15.seq",
+        "sha256": "9cd5cec17bbd3131d1c90a647b3b84ed9934be9884dfc47c8d9b7607f3006c6b"
+      }
+    },
+    "overrides": {},
+    "unused_ppr_params": [],
+    "assumptions": [
+      "MR3040_Output(loop, addr, points, waits): outputs `points` samples, each held `waits` master-clock periods (vendor macro argument order; the manual's +1 register description is not applied).",
+      "grad.size.<frame> = sample count; grad.waits.<frame> = WavEd frame dwell field (1 for all ramp frames).",
+      "Gradient channel output = primary_sample/32767*M[id] + secondary_sample/32767*M[id+256], logical axes, identity rotation (non-zero angles rejected for physics use).",
+      "A matrix created by CREATE_MATRIX becomes valid caldelay (100 us) after the call returns; nonzero use before then is flagged.",
+      "RF frame playback starts at MR3031_go; each sample lasts frame_waits*0.1 us; output is gated by rfon level>0.",
+      "RF amplitude = sample/2047 * board_multiplier (signed real frames only).",
+      "Transmit phase = multiple*phase_increment*0.225 deg at the time of MR3031_go; receiver phase = rphase at initiate().",
+      "waittimer(T) exits T ticks after starttimer entry; if code has already used longer, the exit is extended by whole 5000-us periods (manual pp.90-91).",
+      "delay32(x) delays x * 0.1 us (usage in vendor/v18 code; not documented in the supplied manual).",
+      "scale(a,b,c) = trunc(a*b/c) evaluated in 32 bits.",
+      "aqphase(n, pc) returns 0 for phase_cycle 1, 2*(n%2) for phase_cycle 2.",
+      "hostrequest() returns 1 (no host update).",
+      "OrderTimeToPos/BatchTimeToPos return the sequential time index (single-slice use only).",
+      "acqpad(sample_period) (vendor digital-filter padding, undocumented) returns acqpad_ticks (default 3730 = 10 x var_20 tfilter initializer 373 us).",
+      "input#n reads 0 (no gating/mains trigger hardware).",
+      "complete() returns after the digital-filter flush, acqpad/10 us (+5.2 us documented). Inferred from v18 self-consistency: without it every v18 train SetList(slice_180_refocus) would hit a still-active channel and be ignored, removing refocusing slice selection that the October acquisitions demonstrably had."
+    ],
+    "stmt_cost_us": 0.0,
+    "manual_expression_costs": true,
+    "manual_expression_cost_scale": 0.8
+  },
+  "header": {
+    "raw_views": 144,
+    "vps": 16,
+    "etl": 16,
+    "imaging_pe": 128,
+    "rows": 1,
+    "volumes": 2,
+    "slices": 1
+  },
+  "shots": 22,
+  "expected_slice_shots": 22,
+  "executed_model_seconds": 44.03464167999368,
+  "discard_once_estimate_seconds": 44.0,
+  "printed_formula_seconds": 52.0,
+  "preflight_rows_0based": [
+    0
+  ],
+  "coverage": [
+    {
+      "volume": 1,
+      "row": 1,
+      "slice": 1,
+      "imaging_adc": 128,
+      "distinct_pe": 128,
+      "pe_min": -64,
+      "pe_max": 63,
+      "stored_adc": 144,
+      "first_last_gp_var": [
+        -160,
+        2520
+      ],
+      "max_abs_gp_var": 2560,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "volume": 2,
+      "row": 1,
+      "slice": 1,
+      "imaging_adc": 128,
+      "distinct_pe": 128,
+      "pe_min": -64,
+      "pe_max": 63,
+      "stored_adc": 144,
+      "first_last_gp_var": [
+        -160,
+        2520
+      ],
+      "max_abs_gp_var": 2560,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    }
+  ],
+  "row_dac": [
+    {
+      "row": 1,
+      "requested_b": 10,
+      "direction_int": [
+        1000,
+        0,
+        0
+      ],
+      "inverted_diffusion_dac": 977,
+      "big_delta_entry_us": 30000,
+      "small_delta_entry_us": 4000
+    }
+  ],
+  "flag_counts": {
+    "matrix_active": 704
+  },
+  "first_flags": [
+    {
+      "t_us": 82641.08,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(3) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    },
+    {
+      "t_us": 84009.8,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(259) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    },
+    {
+      "t_us": 93654.6,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(3) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    },
+    {
+      "t_us": 95023.32,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(259) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    },
+    {
+      "t_us": 104668.12,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(3) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    }
+  ],
+  "last_flags": [
+    {
+      "t_us": 42243265.96,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(259) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    },
+    {
+      "t_us": 42252910.76,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(3) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    },
+    {
+      "t_us": 42254279.48,
+      "kind": "matrix_active",
+      "msg": "CREATE_MATRIX(259) while matrix 3 active",
+      "where": [
+        "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+        274
+      ]
+    }
+  ],
+  "combined_logical_gradient_peaks_dac": {
+    "S": 8223.0,
+    "P": 6000.0,
+    "R": 6000.0
+  },
+  "matrix_readiness": {
+    "S": {
+      "count": 0,
+      "first_examples": []
+    },
+    "P": {
+      "count": 0,
+      "first_examples": []
+    },
+    "R": {
+      "count": 0,
+      "first_examples": []
+    }
+  },
+  "console_output": [],
+  "checks": {
+    "latin1_crlf": true,
+    "rows_divide_volumes": true,
+    "header_raw_divisible": true,
+    "declared_imaging_pe": true,
+    "slice_offset_count": true,
+    "all_table_lengths": true,
+    "exact_te": true,
+    "exact_esp": true,
+    "exact_tr": true,
+    "exact_no_experiments": true,
+    "exact_no_diff_acq": true,
+    "exact_nav_on": true,
+    "exact_v183_phmode": true,
+    "exact_phcor0": true,
+    "exact_alpha": true,
+    "exact_v184_phase_on": true,
+    "exact_no_disacq": true,
+    "exact_no_discard": true,
+    "exact_no_samples": true,
+    "exact_sample_period": true,
+    "exact_no_averages": true,
+    "exact_slice_mm_10": true,
+    "exact_big_delta": true,
+    "exact_sm_delta": true,
+    "exact_slice_offsets": true,
+    "exact_slice_gradient": true,
+    "matched_phase_calibration": true,
+    "exact_acq_b": true,
+    "exact_acq_x": true,
+    "exact_acq_y": true,
+    "exact_acq_z": true,
+    "exact_acq_deltas": true,
+    "exact_acq_small_deltas": true,
+    "exact_chess_on": true,
+    "exact_chess_gauss": true,
+    "exact_chess_mul": true,
+    "exact_t_chess": true,
+    "exact_t_chess_gauss": true,
+    "exact_chess_gauss_mul": true,
+    "recon_timing_by_volume": true,
+    "recon_auto_navigator_off": true,
+    "recon_pe_permutation": true,
+    "normal_completion": true,
+    "all_rows_preflight": true,
+    "coverage_v1_s1": true,
+    "stored_v1_s1": true,
+    "coverage_v2_s1": true,
+    "stored_v2_s1": true,
+    "combined_logical_gradient_dac": true,
+    "no_timer_overrun": true,
+    "no_rf_adc_or_dac_range_flags": true
+  },
+  "errors": [],
+  "reconstruction": {
+    "timing": {
+      "SmallDeltaByStep_ms": [
+        4.0
+      ],
+      "BigDeltaByStep_ms": [
+        30.0
+      ],
+      "DiffusionTimingStepByVolume": [
+        0,
+        0
+      ],
+      "SmallDeltaByVolume_ms": [
+        4.0,
+        4.0
+      ],
+      "BigDeltaByVolume_ms": [
+        30.0,
+        30.0
+      ]
+    },
+    "auto_nav_correction": "off",
+    "auto_shot_correction": "off",
+    "synthetic_geometry_checked": true,
+    "physical_raw_data_checked": false
+  },
+  "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS",
+  "vendor_compile": "NOT_PERFORMED",
+  "console_acceptance": "NOT_PERFORMED",
+  "physical_measurement": "NOT_PERFORMED",
+  "wall_seconds": 3.3440000000118744
+}

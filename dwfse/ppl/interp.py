@@ -740,6 +740,12 @@ class Interp:
         return None
 
     def on_shot(self):
+        # v1.84 reuses the real timing guards in a dry run over all table rows.
+        # It branches before matrix playback/RF/ADC; do not count it as a shot.
+        preflight = self.vars.get("v184_preflight")
+        if preflight is not None and preflight.value == 1:
+            self.misc_events.append(("preflight", self.t, self.snapshot()))
+            return
         self.shots += 1
         self.misc_events.append(("shot", self.t, self.shots))
         if self.max_shots is not None and self.shots > self.max_shots:

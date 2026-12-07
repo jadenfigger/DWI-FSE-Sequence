@@ -1,0 +1,24 @@
+:PPL C:\Diagnostics\dev\loopback\1puls_acquire_phase_shaped_2.ppl
+:SAMPLE_PERIOD sample_period, 100, 23, "100  KHz  10 µs"
+:DSP_ROUTINE dspe8ex
+:OBSERVE_FREQUENCY "1H 9.4T", 30224000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 10
+:NO_SAMPLES no_samples, 256
+:NO_AVERAGES no_averages, 1
+:EXPERIMENT_ARRAY no_experiments, 1000
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 70
+:VAR tramp, 500
+:VAR rfnum, 1
+:VAR p90_amp, 90
+:VAR obs_mod_level, 1
+:VAR gs_on, 0
+:SWZ 1
+:SLICE_THICKNESS gs_var_c, -137, 10
+:VAR tr, 1800
+:VAR tx_phase, 0
+:VAR rx_phase, 0
+:VAR psuedotr, 500
+:DATA_TYPE 0x15
+:RECEIVER_MASK rec_sel, 1

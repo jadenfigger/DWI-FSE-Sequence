@@ -1,0 +1,651 @@
+{
+  "scope": "24 source-mapped stock/pair timing checks; not vendor compiler or scanner timing.",
+  "input_sha256": {
+    "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+    "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppl": "cb97fb4ff16aaf7e0263209ce41dde54852c77bd1badd423baff4a0c09abd5cb",
+    "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppr": "3febd85fbbd1f489fa19ccb595ba0d3a4d7ed4201a2a0d5932e8fc3ef8c7bb46",
+    "scanner/utilities/rfstd44.seq": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "scanner/rf/v184_exc90.seq": "0ca5fe27142f82c00c7357e1527912486aec2d082909259ae39e6599297d9a29",
+    "scanner/rf/v184_ref180.seq": "7353073a6b886e9df238ef2f0dc9591dd3f1b7b93857e4ca311143939fc6f8bb"
+  },
+  "configuration": {
+    "etl_values": [
+      8,
+      16,
+      32
+    ],
+    "no_views": "128 + ETL",
+    "views_per_seg": "ETL",
+    "nav_on": 1,
+    "no_disacq": 0,
+    "rf_latency_us": 3.0,
+    "phase_encode": "PPR phase encoding retained",
+    "phase_reference": "non-CPMG phcor0=200",
+    "v184_phase_on": 0,
+    "cost_models": [
+      "flat_0us",
+      "flat_0.5us",
+      "flat_1us",
+      "flat_2us",
+      "manual_x0.8",
+      "manual_x0.9",
+      "manual_x1.0",
+      "manual_x0.8_plus_0.5us_stmt"
+    ],
+    "comparison": "all RF, ADC, and S/P/R gradient timing is compared after each imaging shot start is subtracted; waveform amplitudes and event count remain exact; source raw matrix_active notices are informational unless matrix use precedes ready."
+  },
+  "cases": {
+    "8": {
+      "flat_0us": {
+        "stock": {
+          "shot_duration_us": 1999744.8000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 1999744.8000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_0.5us": {
+        "stock": {
+          "shot_duration_us": 1999896.3000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 1999896.3000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_1us": {
+        "stock": {
+          "shot_duration_us": 2000047.8000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000047.8000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_2us": {
+        "stock": {
+          "shot_duration_us": 2000350.8000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000350.8000000007,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.8": {
+        "stock": {
+          "shot_duration_us": 2000132.6399999901,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000132.6399999901,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.9": {
+        "stock": {
+          "shot_duration_us": 2000181.1199999838,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000181.1199999838,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x1.0": {
+        "stock": {
+          "shot_duration_us": 2000229.600000044,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000229.600000044,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.8_plus_0.5us_stmt": {
+        "stock": {
+          "shot_duration_us": 2000284.1399999901,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000284.1399999901,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 32,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      }
+    },
+    "16": {
+      "flat_0us": {
+        "stock": {
+          "shot_duration_us": 1999556.0000000037,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 1999556.0000000037,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_0.5us": {
+        "stock": {
+          "shot_duration_us": 1999827.5000000037,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 1999827.5000000037,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_1us": {
+        "stock": {
+          "shot_duration_us": 2000099.0000000037,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000099.0000000037,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_2us": {
+        "stock": {
+          "shot_duration_us": 2000642.000000004,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000642.000000004,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.8": {
+        "stock": {
+          "shot_duration_us": 2000240.7999999907,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000240.7999999907,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.9": {
+        "stock": {
+          "shot_duration_us": 2000326.3999999803,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000326.3999999803,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x1.0": {
+        "stock": {
+          "shot_duration_us": 2000412.0000000906,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000412.0000000906,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.8_plus_0.5us_stmt": {
+        "stock": {
+          "shot_duration_us": 2000512.2999999907,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000512.2999999907,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 64,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      }
+    },
+    "32": {
+      "flat_0us": {
+        "stock": {
+          "shot_duration_us": 1999178.4000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 1999178.4000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_0.5us": {
+        "stock": {
+          "shot_duration_us": 1999689.9000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 1999689.9000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_1us": {
+        "stock": {
+          "shot_duration_us": 2000201.4000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000201.4000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "flat_2us": {
+        "stock": {
+          "shot_duration_us": 2001224.4000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2001224.4000000097,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.8": {
+        "stock": {
+          "shot_duration_us": 2000457.1199999903,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000457.1199999903,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.9": {
+        "stock": {
+          "shot_duration_us": 2000616.9599999737,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000616.9599999737,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x1.0": {
+        "stock": {
+          "shot_duration_us": 2000776.8000001817,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000776.8000001817,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      },
+      "manual_x0.8_plus_0.5us_stmt": {
+        "stock": {
+          "shot_duration_us": 2000968.619999991,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "pair": {
+          "shot_duration_us": 2000968.619999991,
+          "hazards": {
+            "timer_overruns": [],
+            "ignored_lists": [],
+            "premature_matrix_use": {},
+            "raw_matrix_active_notices": 128,
+            "raw_matrix_active_note": "CREATE_MATRIX while the same id is selected; counted only as a hazard when a nonzero sample uses it before DSP-ready (premature_matrix_use).",
+            "other_flag_kinds": []
+          }
+        },
+        "relative_event_drift": null
+      }
+    }
+  },
+  "summary": {
+    "case_count": 24,
+    "failed_hazard_or_relative_drift_cases": [],
+    "passed": true,
+    "absolute_clock_offset_note": "Pair PPL has an 8us global setup-time offset versus stock; shot-relative RF/ADC/gradient events match."
+  }
+}

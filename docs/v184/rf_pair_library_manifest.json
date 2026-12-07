@@ -1,0 +1,156 @@
+{
+  "status": "Locally packaged and exact-round-tripped; WavEd/compiler/console loading and RF calibration are unverified",
+  "design_authorship": "The paired RF design and its metrics are authored by the design workflow that produced rf_pair_design.npz.",
+  "protocol_authorship": "The v1.84 PPL is authored by examples/build_v184_ppl.py; this RF packaging script does not edit it.",
+  "template": {
+    "path": "scanner/utilities/rfstd44.seq",
+    "sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "stock_frame": "3lobe_sinc_3kHz",
+    "stock_signed_area_dac_samples": 307705
+  },
+  "design_contract": {
+    "path": "docs/v184/rf_pair_design.npz",
+    "sha256": "2603034c31b9d80537052fb2d6752d176c68e005d1fd72acedbbadd78933d326",
+    "required_keys": [
+      "excitation_samples",
+      "refocusing_samples",
+      "metrics_json"
+    ],
+    "active_samples_per_pulse": 666,
+    "sample_type": "integer signed DAC, -2047..2047",
+    "metrics": {
+      "status": "Research RF pair; scanner qualification pending",
+      "method": "Real-AM finite-rotation source-train least squares; independent implementation with separately benchmarked SLR and stock seeds",
+      "duration_us": 1332,
+      "dwell_us": 2,
+      "samples": 666,
+      "etls": [
+        8,
+        16,
+        32
+      ],
+      "objective_initial": 1.2150778760986716,
+      "objective_final": 1.1080950435560002,
+      "nfev": 13,
+      "residual_calls": 128,
+      "training_b1": [
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2
+      ],
+      "training_b0_hz": [
+        0
+      ],
+      "phase_settings": [
+        0,
+        200
+      ],
+      "design_grid_points": 192,
+      "validation_required_at_export_grid": 666,
+      "stopband_model_range_mm": [
+        -4,
+        4
+      ],
+      "neighbor_bands_mm": [
+        [
+          -3.3,
+          -2.3
+        ],
+        [
+          2.3,
+          3.3
+        ]
+      ],
+      "perturbation_basis": "cos-squared-envelope, area-preserving, 5 cosines and 3 sines per pulse",
+      "snr_penalty_target_relative_to_stock": 0.98,
+      "snr_penalty_is_not_a_guaranteed_constraint": true,
+      "t1_s": 3.0,
+      "t2_s": 0.2,
+      "limits": [
+        "Affine RF matrices include exact per-dwell rotation followed by relaxation, matching EventBloch",
+        "Single first imaging train from equilibrium; no navigator-history or adjacent-slice propagation",
+        "Training B1 and all three ETLs inform selection; not held-out validation",
+        "B0, B1 interpolation and source-grid agreement checked by separate validator"
+      ],
+      "seed_path": "docs\\v184\\pair_research\\stock_pair_seed.npz",
+      "seed_sha256": "c34ce50d336a24c8c2a6ff519ad0c020b4d84b4a51197bb2ef452fcba6f36235",
+      "excitation": {
+        "signed_area": 307705,
+        "peak_dac": 2039,
+        "energy": 654426671.0,
+        "relative_stock_energy": 0.9874333942474738
+      },
+      "refocusing": {
+        "signed_area": 307705,
+        "peak_dac": 2040,
+        "energy": 663047015.0,
+        "relative_stock_energy": 1.0004402228391234
+      },
+      "selected_initialization": "stock waveform in both roles",
+      "selection": "Smooth stock-initialized joint AM pair with explicit full +/-4 mm stopband and neighbor-Mz penalties. Earlier SLR and unwindowed train candidates rejected. Stock remains default pending scanner qualification.",
+      "designer_sha256": "3c939c19d61a3bb657d273851e04451824f31a0cacf444befd39bb2d03306301"
+    }
+  },
+  "acquisition_contract": {
+    "wait_ticks": 20,
+    "tick_us": 0.1,
+    "dwell_us": 2.0,
+    "active_duration_us": 1332.0,
+    "guard_samples_per_frame": 2,
+    "stored_duration_us": 1336.0
+  },
+  "calibration_assumption": "Signed DAC area scales linearly with RF rotation at equal board multiplier. Matching stock area is an area-based assumption only; per-pulse RF calibration and actual flip angles have not been measured.",
+  "area_tolerance_relative": 0.001,
+  "pulses": {
+    "v184_exc90": {
+      "input_key": "excitation_samples",
+      "nominal_flip_deg": 90,
+      "nominal_ppl_scale_multiplier": 1,
+      "nominal_ppl_scale_control": "alpha=90",
+      "path": "scanner/rf/v184_exc90.seq",
+      "sha256": "0ca5fe27142f82c00c7357e1527912486aec2d082909259ae39e6599297d9a29",
+      "samples_sha256": "bed202eff55cdf639aa5d539525461ca7d219729f5615e072bfc777ffe6d55af",
+      "embedded_user_file": "v184ex.txt",
+      "frame_alias": "668,user(\"v184ex.txt\");",
+      "wait_ticks": 20,
+      "active_sample_count": 666,
+      "guard_sample_count": 2,
+      "active_duration_us": 1332.0,
+      "stored_duration_us": 1336.0,
+      "signed_area_dac_samples": 307705,
+      "reference_signed_area_dac_samples": 307705,
+      "relative_error_vs_stock_area": 0.0,
+      "signed_area_dac_us": 615410.0,
+      "rf_energy_dac2_us": 1308853342.0,
+      "rf_energy_normalized_to_full_scale2_us": 312.3599185625347,
+      "record_sha256": "326758cb9fb234f0b16438c815e7509ca5a325cfca7db475afff3f82d796e761"
+    },
+    "v184_ref180": {
+      "input_key": "refocusing_samples",
+      "nominal_flip_deg": 180,
+      "nominal_ppl_scale_multiplier": 2,
+      "nominal_ppl_scale_control": "p180_scale=200",
+      "path": "scanner/rf/v184_ref180.seq",
+      "sha256": "7353073a6b886e9df238ef2f0dc9591dd3f1b7b93857e4ca311143939fc6f8bb",
+      "samples_sha256": "3c6a0b29a97fa8853d233633a23234b3034ed142b638f1ed3f998b4b39e07429",
+      "embedded_user_file": "v184ref.txt",
+      "frame_alias": "668,user(\"v184ref.txt\");",
+      "wait_ticks": 20,
+      "active_sample_count": 666,
+      "guard_sample_count": 2,
+      "active_duration_us": 1332.0,
+      "stored_duration_us": 1336.0,
+      "signed_area_dac_samples": 307705,
+      "reference_signed_area_dac_samples": 307705,
+      "relative_error_vs_stock_area": 0.0,
+      "signed_area_dac_us": 615410.0,
+      "rf_energy_dac2_us": 1326094030.0,
+      "rf_energy_normalized_to_full_scale2_us": 316.4744360006864,
+      "record_sha256": "82d2b53ade3df4900c14423e88a4a602969dd9e8d2aa458e43fcb31c3e6d03e8"
+    }
+  },
+  "all_samples_roundtrip_exact": true,
+  "original_stock_library_untouched": true
+}

@@ -1,0 +1,30 @@
+:PPL C:\Diagnostics\Sequences\pre_adj.ppl
+:VAR_ARRAY rfdels, 10, 10
+, 25, 50, 100, 250, 500, 1000, 2500, 5000
+, 20000
+:SAMPLE_PERIOD sample_period, 1000, 14, "10.0 KHz 100 µs"
+:DSP_ROUTINE dsp
+:OBSERVE_FREQUENCY "1H 3T", 29732524.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 0
+:OBLIQUE_ORIENTATION 0
+:X_ANGLE r_angle_var, 0
+:Y_ANGLE p_angle_var, 0
+:Z_ANGLE s_angle_var, 0
+:PHASE_ORIENTATION phase_var, 0
+:GRADIENT_STRENGTH grad_var, 4, 25398, 25398, 25614, 26511
+:VAR tramp, 300
+:VAR grad_amp, 10000
+:VAR gx_on, 0
+:VAR gy_on, 0
+:VAR gz_on, 0
+:VAR tplat, 1
+:NO_ECHOES no_experiments, 1
+:NO_SAMPLES no_samples, 2048
+:NO_AVERAGES no_averages, 1000
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 70
+:VAR p90, 10
+:VAR obs_mod_level, 0
+:VAR p90_amp, 115
+:VAR tr, 500

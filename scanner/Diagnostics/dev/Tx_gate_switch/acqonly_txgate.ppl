@@ -1,0 +1,73 @@
+
+/* PARAMLIST
+SPECTRAL_WIDTH 1000, 400000, 400000, sample_period ;
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+NO_SAMPLES 1, 2147483647, 256, no_points ;
+NO_AVERAGES 1, 32767, 256, no_averages ;
+DATA_TYPE 0x15;
+DSP_ROUTINE "c:\smis\dsp" ;
+RECEIVER_MASK 1, 65535, 1, receiver_mask;
+EDITTEXT  "Repetition Time    ","ms ","%d",3,32767,1000,1,tr;
+SCROLLBAR "Tx Gate On ","(0 = off)","%u",0,1,1,1,tx_gate_on;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+
+void systemout (int eightbit);
+
+main(){
+	int completed_av, trextend;
+	long no_points, receiver_mask;
+	void acquire32(int sample_period, long no_points);
+	
+	common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask;
+	common int tx_gate_on;
+	
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+	
+	tacq = (sample_period * no_samples)/10;  /* Acquisition time in us*/
+	tfilter = acqpad(sample_period)/10;
+	tr_min = (tacq + tfilter)/1000;
+	trextend = tr - tr_min;
+	
+	if(trextend<0){
+        printf("\nRelaxation time %d ms too short",-trextend);
+        goto end;
+	}
+	
+	completed_av = 0;
+	averages_loop:
+	
+		hostrequest();
+		
+		systemout(pts_mask);
+		
+		frequency_buffer(0);
+        frequency(MHz, kHz, Hz, rx1MHz);
+		
+		frequency_buffer(1);
+        frequency(MHz, kHz, Hz, rx1MHz);
+        offset_frequency(rec_freq);
+
+		if(tx_gate_on == 1){
+			rfampon(0);
+		}
+		
+		acquire32(sample_period, no_points);
+		
+		if(tx_gate_on == 0){
+		rfoff();
+		}
+		
+		delay (trextend,ms);
+		
+		completed_av=completed_av+1;
+        if(completed_av < no_averages){
+		goto averages_loop;
+		}
+end:
+}

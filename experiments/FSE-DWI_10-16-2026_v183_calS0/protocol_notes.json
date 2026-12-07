@@ -1,0 +1,31 @@
+{
+  "tag": "S0",
+  "tier": "2A",
+  "purpose": "Phase mode 0 (vendor), 3 slices +/-2.8 mm",
+  "offsets": [
+    -1120,
+    0,
+    1120
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calS0",
+  "ppr": "FSE-DWI_10-16-2026_v183_calS0/FSE-DWI_10-16-2026_v183_calS0.ppr",
+  "ppr_sha256": "00f81c757d3a60916e54943e724ba033aed367b7759b63f03d64f224ff851741",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -2.8,
+    0.0,
+    2.8
+  ]
+}

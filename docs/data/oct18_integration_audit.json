@@ -1,0 +1,13 @@
+{
+  "valid_scans": 48,
+  "volume_slice_observations": 373,
+  "raw_paths_unique": 48,
+  "reconstruction_shapes_pass": true,
+  "roi_mean_checks_pass": true,
+  "source_sha256": {
+    "scanner\\recon\\bare_bones_recon_fse.py": "9dafa03a39d5c5a8921127e44a21c7322a2b3d0ce6e26a7d4550bacfd0898fd2",
+    "scanner\\recon\\effective_b.py": "e904e0879afa7dc0ead176b0e75d85d1c6a102063a8b738a5151458ca07c50b8",
+    "scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+    "scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppl": "cb97fb4ff16aaf7e0263209ce41dde54852c77bd1badd423baff4a0c09abd5cb"
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "cases": {
+    "gaussian/offset_0": {
+      "carrier_restore_hz": -5961.0,
+      "chess_offset_hz": -1400,
+      "chess_rf_gate_duration_us": 7000.640000000014,
+      "chess_rf_start_us": 193292.2600000305,
+      "imaging_carrier_hz": -5961.0,
+      "mapped_repeat_minus_configured_us": 134.04000000096858,
+      "mapped_repeat_minus_min_us": 828.0400000009686,
+      "mapped_repetition_us": 150134.04000000097,
+      "mode": "gaussian",
+      "pulse_mapper_warnings": [
+        {
+          "kind": "rf",
+          "msg": "RF waits 70 differ from frame dwell 200 for gauss",
+          "t_us": 193292.26,
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+            3786
+          ]
+        },
+        {
+          "kind": "rf",
+          "msg": "RF waits 70 differ from frame dwell 200 for gauss",
+          "t_us": 343426.3,
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+            3786
+          ]
+        }
+      ],
+      "slice_offset_tenth_mm": 0,
+      "spoiler": {
+        "area_dac_us": -7200000.732444228,
+        "duration_us": 1396.0,
+        "end_us": 201691.7600000305,
+        "mapper_issues": [],
+        "start_us": 200295.7600000305
+      },
+      "tr_auto_ms": 150,
+      "tr_extension_us": 694,
+      "tr_min_reported_ms": 149,
+      "tr_min_unrounded_us": 149306
+    },
+    "gaussian/offset_12": {
+      "carrier_restore_hz": -3408.0,
+      "chess_offset_hz": -1400,
+      "chess_rf_gate_duration_us": 7000.640000000014,
+      "chess_rf_start_us": 193292.2600000305,
+      "imaging_carrier_hz": -3408.0,
+      "mapped_repeat_minus_configured_us": 134.04000000096858,
+      "mapped_repeat_minus_min_us": 828.0400000009686,
+      "mapped_repetition_us": 150134.04000000097,
+      "mode": "gaussian",
+      "pulse_mapper_warnings": [
+        {
+          "kind": "rf",
+          "msg": "RF waits 70 differ from frame dwell 200 for gauss",
+          "t_us": 193292.26,
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+            3786
+          ]
+        },
+        {
+          "kind": "rf",
+          "msg": "RF waits 70 differ from frame dwell 200 for gauss",
+          "t_us": 343426.3,
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+            3786
+          ]
+        }
+      ],
+      "slice_offset_tenth_mm": 12,
+      "spoiler": {
+        "area_dac_us": -7200000.732444228,
+        "duration_us": 1396.0,
+        "end_us": 201691.7600000305,
+        "mapper_issues": [],
+        "start_us": 200295.7600000305
+      },
+      "tr_auto_ms": 150,
+      "tr_extension_us": 694,
+      "tr_min_reported_ms": 149,
+      "tr_min_unrounded_us": 149306
+    },
+    "rectangular/offset_0": {
+      "carrier_restore_hz": -5961.0,
+      "chess_offset_hz": -1400,
+      "chess_rf_gate_duration_us": 710.0,
+      "chess_rf_start_us": 193289.94000003044,
+      "imaging_carrier_hz": -5961.0,
+      "mapped_repeat_minus_configured_us": 128.9200000007404,
+      "mapped_repeat_minus_min_us": 1112.9200000007404,
+      "mapped_repetition_us": 144128.92000000074,
+      "mode": "rectangular",
+      "pulse_mapper_warnings": [],
+      "slice_offset_tenth_mm": 0,
+      "spoiler": {
+        "area_dac_us": -7200000.732444228,
+        "duration_us": 1396.0,
+        "end_us": 195399.04000003045,
+        "mapper_issues": [],
+        "start_us": 194003.04000003045
+      },
+      "tr_auto_ms": 144,
+      "tr_extension_us": 984,
+      "tr_min_reported_ms": 143,
+      "tr_min_unrounded_us": 143016
+    },
+    "rectangular/offset_12": {
+      "carrier_restore_hz": -3408.0,
+      "chess_offset_hz": -1400,
+      "chess_rf_gate_duration_us": 710.0,
+      "chess_rf_start_us": 193289.94000003044,
+      "imaging_carrier_hz": -3408.0,
+      "mapped_repeat_minus_configured_us": 128.9200000007404,
+      "mapped_repeat_minus_min_us": 1112.9200000007404,
+      "mapped_repetition_us": 144128.92000000074,
+      "mode": "rectangular",
+      "pulse_mapper_warnings": [],
+      "slice_offset_tenth_mm": 12,
+      "spoiler": {
+        "area_dac_us": -7200000.732444228,
+        "duration_us": 1396.0,
+        "end_us": 195399.04000003045,
+        "mapper_issues": [],
+        "start_us": 194003.04000003045
+      },
+      "tr_auto_ms": 144,
+      "tr_extension_us": 984,
+      "tr_min_reported_ms": 143,
+      "tr_min_unrounded_us": 143016
+    }
+  },
+  "default_tr_cases": {
+    "gaussian": {
+      "configured_tr_us": 2000000.0,
+      "interval_minus_tr_us": 134.04000000027008,
+      "mapped_chess_start_interval_us": 2000134.0400000003
+    },
+    "rectangular": {
+      "configured_tr_us": 2000000.0,
+      "interval_minus_tr_us": 128.92000000132248,
+      "mapped_chess_start_interval_us": 2000128.9200000013
+    }
+  },
+  "defaults": {
+    "chem_shift_freq": -1400,
+    "chess_mul": 294,
+    "chess_on": 1,
+    "gs_chess_amp": 6000,
+    "t_chess": 710,
+    "t_chess_gauss": 7,
+    "tcrush_chess": 1000
+  },
+  "failures": [],
+  "pass": true,
+  "spectral_numerics": {
+    "calibration": {
+      "cal_hz_per_unit": 1.3999317309305772,
+      "method": "stock pulse area at rfcal is set to a modeled 90-degree rotation per dwfse.ppl.bloch.rf_calibration_hz_per_unit",
+      "rfcal": 594.0,
+      "source": "scanner/utilities/rfstd44.seq frame 3lobe_sinc_3kHz",
+      "stock_dwell_us": 2.0,
+      "stock_sample_sum": 307705.0
+    },
+    "carrier_assumption": "PPL chem_shift_freq=-1400 Hz places fat on the CHESS carrier and water +1400 Hz away",
+    "gaussian_source_frame": {
+      "area_matched_90deg_multiplier_nearest_integer": 51,
+      "area_matched_90deg_multiplier_unrounded": 50.59382499730114,
+      "dwell_us": 7.0,
+      "frame": "gauss",
+      "library": "pf15",
+      "sample_count": 1000,
+      "sample_sum": 1032180.0
+    },
+    "limitations": [
+      "Rectangular waveform is modeled as a flat full-scale hard pulse; scanner RF amplitude scaling is inferred, not measured.",
+      "Gaussian waveform samples and dwell come from the actual mapped pf15 frame; the model has no scanner RF chain, B0/B1 maps, relaxation, gradients, or real fat spectrum.",
+      "The -1400 Hz fat-water offset is the configured nominal value; physical field strength, temperature, and sample composition shift it.",
+      "The Gaussian area-matched multiplier is a first-90-degree numerical seed only and needs separate scanner calibration."
+    ],
+    "results": {
+      "gaussian/mul_256": {
+        "by_b1_and_detuning": {
+          "b1_0.8/fat_on_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0,
+            "mxy": 0.07520904974069925,
+            "my": 0.07520904974069925,
+            "mz": 0.9971677887081521,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_0.8/water_from_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0050808540436187745,
+            "mxy": 0.012443100606233905,
+            "my": -0.011358506718944235,
+            "mz": 0.9999225816268502,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.0/fat_on_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0,
+            "mxy": 0.9955758454104846,
+            "my": 0.9955758454104846,
+            "mz": -0.09396135394510809,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.0/water_from_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.003773403465135577,
+            "mxy": 0.01280952449665965,
+            "my": -0.012241133285763475,
+            "mz": 0.9999179546753667,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.2/fat_on_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0,
+            "mxy": 0.11268037861683394,
+            "my": -0.11268037861683394,
+            "mz": -0.9936312858775961,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.2/water_from_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0017394702910981958,
+            "mxy": 0.011047516807711205,
+            "my": -0.01090971451152817,
+            "mz": 0.9999389743241244,
+            "offset_from_chess_carrier_hz": 1400.0
+          }
+        },
+        "cal_hz_per_unit": 1.3999317309305772,
+        "dwell_us": 7.0,
+        "mode": "gaussian",
+        "multiplier": 256,
+        "nominal_on_resonance_flip_deg_at_b1_1": 455.39154237160443,
+        "nominal_on_resonance_turns_at_b1_1": 1.26497650658779,
+        "pulse_duration_us": 7000.0,
+        "rfcal": 594.0,
+        "sample_count": 1000
+      },
+      "gaussian/mul_294": {
+        "by_b1_and_detuning": {
+          "b1_0.8/fat_on_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0,
+            "mxy": 0.851644429089002,
+            "my": 0.851644429089002,
+            "mz": 0.5241199923697497,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_0.8/water_from_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.004432412773345669,
+            "mxy": 0.012884564629589255,
+            "my": -0.012098170221184056,
+            "mz": 0.9999169905518683,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.0/fat_on_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0,
+            "mxy": 0.292559895633264,
+            "my": 0.292559895633264,
+            "mz": -0.9562471999786696,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.0/water_from_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.002281671193072551,
+            "mxy": 0.011737363994729464,
+            "my": -0.011513456914040826,
+            "mz": 0.9999311147706376,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.2/fat_on_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0,
+            "mxy": 0.9991129131053371,
+            "my": -0.9991129131053371,
+            "mz": -0.042111600137870506,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.2/water_from_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0002596308238033503,
+            "mxy": 0.007239997101799611,
+            "my": -0.007235340342333452,
+            "mz": 0.9999737908775221,
+            "offset_from_chess_carrier_hz": 1400.0
+          }
+        },
+        "cal_hz_per_unit": 1.3999317309305772,
+        "dwell_us": 7.0,
+        "mode": "gaussian",
+        "multiplier": 294,
+        "nominal_on_resonance_flip_deg_at_b1_1": 522.9887244423894,
+        "nominal_on_resonance_turns_at_b1_1": 1.452746456784415,
+        "pulse_duration_us": 7000.0,
+        "rfcal": 594.0,
+        "sample_count": 1000
+      },
+      "gaussian/mul_51": {
+        "by_b1_and_detuning": {
+          "b1_0.8/fat_on_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0,
+            "mxy": 0.9541255761880177,
+            "my": 0.9541255761880177,
+            "mz": 0.2994067214741294,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_0.8/water_from_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0018592694928279878,
+            "mxy": 0.0031334401485674027,
+            "my": -0.002522214130024107,
+            "mz": 0.9999950907643681,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.0/fat_on_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0,
+            "mxy": 0.9999204875091413,
+            "my": 0.9999204875091413,
+            "mz": -0.012610260087685747,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.0/water_from_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0022980241056355195,
+            "mxy": 0.0038997158096566345,
+            "my": -0.003150693353216713,
+            "mz": 0.9999923960793922,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.2/fat_on_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0,
+            "mxy": 0.9462715358024223,
+            "my": 0.9462715358024223,
+            "mz": -0.32337312895496995,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.2/water_from_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.002719456157644381,
+            "mxy": 0.004654438743187153,
+            "my": -0.003777348040720058,
+            "mz": 0.999989168041329,
+            "offset_from_chess_carrier_hz": 1400.0
+          }
+        },
+        "cal_hz_per_unit": 1.3999317309305772,
+        "dwell_us": 7.0,
+        "mode": "gaussian",
+        "multiplier": 51,
+        "nominal_on_resonance_flip_deg_at_b1_1": 90.72253383184307,
+        "nominal_on_resonance_turns_at_b1_1": 0.2520070384217863,
+        "pulse_duration_us": 7000.0,
+        "rfcal": 594.0,
+        "sample_count": 1000
+      },
+      "rectangular/mul_256": {
+        "by_b1_and_detuning": {
+          "b1_0.8/fat_on_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0,
+            "mxy": 0.9577324634497298,
+            "my": 0.9577324634497298,
+            "mz": 0.28766043950204867,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_0.8/water_from_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0008297635596790501,
+            "mxy": 0.018434362083142086,
+            "my": 0.01841567804473719,
+            "mz": 0.9998300727096519,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.0/fat_on_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0,
+            "mxy": 0.9996088601908114,
+            "my": 0.9996088601908114,
+            "mz": -0.027966526921067412,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.0/water_from_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0032112748000889617,
+            "mxy": 0.04053907697242445,
+            "my": 0.04041168736806801,
+            "mz": 0.9991779537390844,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.2/fat_on_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0,
+            "mxy": 0.9401508938071206,
+            "my": 0.9401508938071206,
+            "mz": -0.3407584142375243,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.2/water_from_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.008749108910434131,
+            "mxy": 0.07326641263303807,
+            "my": 0.07274214949661553,
+            "mz": 0.9973124048059793,
+            "offset_from_chess_carrier_hz": 1400.0
+          }
+        },
+        "cal_hz_per_unit": 1.3999317309305772,
+        "dwell_us": 710.0,
+        "mode": "rectangular",
+        "multiplier": 256,
+        "nominal_on_resonance_flip_deg_at_b1_1": 91.602572909019,
+        "nominal_on_resonance_turns_at_b1_1": 0.2544515914139417,
+        "pulse_duration_us": 710.0,
+        "rfcal": 594.0,
+        "sample_count": 1
+      },
+      "rectangular/mul_294": {
+        "by_b1_and_detuning": {
+          "b1_0.8/fat_on_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.0,
+            "mxy": 0.9948096740117259,
+            "my": 0.9948096740117259,
+            "mz": 0.10175319401710986,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_0.8/water_from_chess_carrier": {
+            "b1_scale": 0.8,
+            "mx": 0.001959527264254714,
+            "mxy": 0.030356289072659266,
+            "my": 0.030292978380533908,
+            "mz": 0.9995391416616646,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.0/fat_on_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.0,
+            "mxy": 0.9650172731988973,
+            "my": 0.9650172731988973,
+            "mz": -0.2621863124340492,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.0/water_from_chess_carrier": {
+            "b1_scale": 1.0,
+            "mx": 0.006917588042732893,
+            "mxy": 0.0637432945527247,
+            "my": 0.06336682551703582,
+            "mz": 0.9979663282894692,
+            "offset_from_chess_carrier_hz": 1400.0
+          },
+          "b1_1.2/fat_on_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.0,
+            "mxy": 0.8065499019859428,
+            "my": 0.8065499019859428,
+            "mz": -0.5911660135752613,
+            "offset_from_chess_carrier_hz": 0.0
+          },
+          "b1_1.2/water_from_chess_carrier": {
+            "b1_scale": 1.2,
+            "mx": 0.017912946972235097,
+            "mxy": 0.11224448531829169,
+            "my": 0.11080591507287908,
+            "mz": 0.993680620479051,
+            "offset_from_chess_carrier_hz": 1400.0
+          }
+        },
+        "cal_hz_per_unit": 1.3999317309305772,
+        "dwell_us": 710.0,
+        "mode": "rectangular",
+        "multiplier": 294,
+        "nominal_on_resonance_flip_deg_at_b1_1": 105.1998298252015,
+        "nominal_on_resonance_turns_at_b1_1": 0.2922217495144486,
+        "pulse_duration_us": 710.0,
+        "rfcal": 594.0,
+        "sample_count": 1
+      }
+    },
+    "scope": "isolated, no-gradient Bloch rotations using an inferred stock-pulse gain; a numerical seed check, not scanner calibration or fat-sample validation"
+  }
+}

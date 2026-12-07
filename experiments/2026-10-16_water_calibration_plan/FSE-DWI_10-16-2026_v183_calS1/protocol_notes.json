@@ -1,0 +1,31 @@
+{
+  "tag": "S1",
+  "tier": "2A",
+  "purpose": "Phase mode 1, phcal +540, 3 slices +/-2.8 mm",
+  "offsets": [
+    -1120,
+    0,
+    1120
+  ],
+  "phmode": 1,
+  "phcal": 540,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calS1",
+  "ppr": "FSE-DWI_10-16-2026_v183_calS1/FSE-DWI_10-16-2026_v183_calS1.ppr",
+  "ppr_sha256": "29d07c94bdf451f0e4b98e2a7e30ebdee24b0afee4a1d9875893e9040763487f",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -2.8,
+    0.0,
+    2.8
+  ]
+}

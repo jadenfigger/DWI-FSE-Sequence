@@ -1,0 +1,490 @@
+{
+  "date": "2026-10-16",
+  "ppl_sha256": "591163d14d8bbd73ede352eceb51117a16568aae3c62b570046b657da499b29e",
+  "protocols": [
+    {
+      "tag": "B1",
+      "tier": "1B",
+      "purpose": "Refocusing sweep, train 90 deg off CPMG (phcor0 200 = 45 deg): p180_scale 180",
+      "offsets": [
+        0
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 180,
+        "phcor0": 200,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calB1",
+      "ppr": "FSE-DWI_10-16-2026_v183_calB1/FSE-DWI_10-16-2026_v183_calB1.ppr",
+      "ppr_sha256": "0a6e5cc0048d6740f03a73de59d12c258321a28f8b43a26d25481a05c2bf8ad6",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        0.0
+      ]
+    },
+    {
+      "tag": "B2",
+      "tier": "1B",
+      "purpose": "Refocusing sweep, train 90 deg off CPMG (phcor0 200 = 45 deg): p180_scale 190",
+      "offsets": [
+        0
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 190,
+        "phcor0": 200,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calB2",
+      "ppr": "FSE-DWI_10-16-2026_v183_calB2/FSE-DWI_10-16-2026_v183_calB2.ppr",
+      "ppr_sha256": "71859815c5815101ba848673912c190e74134bf1d3562ca8f5d4dbf46192da70",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        0.0
+      ]
+    },
+    {
+      "tag": "B3",
+      "tier": "1B",
+      "purpose": "Refocusing sweep, train 90 deg off CPMG (phcor0 200 = 45 deg): p180_scale 200",
+      "offsets": [
+        0
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 200,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calB3",
+      "ppr": "FSE-DWI_10-16-2026_v183_calB3/FSE-DWI_10-16-2026_v183_calB3.ppr",
+      "ppr_sha256": "4accd592fb77be9014e775a0cd6658217deea7b6d782a9efb81cd7b36a755ad4",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        0.0
+      ]
+    },
+    {
+      "tag": "B4",
+      "tier": "1B",
+      "purpose": "Refocusing sweep, train 90 deg off CPMG (phcor0 200 = 45 deg): p180_scale 210",
+      "offsets": [
+        0
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 210,
+        "phcor0": 200,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calB4",
+      "ppr": "FSE-DWI_10-16-2026_v183_calB4/FSE-DWI_10-16-2026_v183_calB4.ppr",
+      "ppr_sha256": "ae792736674b56acb73732d1c878ed58d9b9bd7d145b184cda8383b57414184c",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        0.0
+      ]
+    },
+    {
+      "tag": "B5",
+      "tier": "1B",
+      "purpose": "Refocusing sweep, train 90 deg off CPMG (phcor0 200 = 45 deg): p180_scale 220",
+      "offsets": [
+        0
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 220,
+        "phcor0": 200,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calB5",
+      "ppr": "FSE-DWI_10-16-2026_v183_calB5/FSE-DWI_10-16-2026_v183_calB5.ppr",
+      "ppr_sha256": "1c07819acc0749aa369fe5d297da2239c1241a547e41e0b1d6ff418ea57eaf31",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        0.0
+      ]
+    },
+    {
+      "tag": "C1",
+      "tier": "1C",
+      "purpose": "Double-angle B1 map, low angle: alpha 60, TR 10 s, 3 slices +/-2.8 mm",
+      "offsets": [
+        -1120,
+        0,
+        1120
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 60,
+        "slice_interleave": 1,
+        "tr": 10000,
+        "no_disacq": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calC1",
+      "ppr": "FSE-DWI_10-16-2026_v183_calC1/FSE-DWI_10-16-2026_v183_calC1.ppr",
+      "ppr_sha256": "23d8d59da69b082466a329f62352c4f7a5383749eaab921dae6fefecd27cacd6",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 10000,
+      "dummies": 1,
+      "nominal_duration_s": 180.0,
+      "slice_offsets_mm": [
+        -2.8,
+        0.0,
+        2.8
+      ]
+    },
+    {
+      "tag": "C2",
+      "tier": "1C",
+      "purpose": "Double-angle B1 map, high angle: alpha 120 (else identical to C1)",
+      "offsets": [
+        -1120,
+        0,
+        1120
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 120,
+        "slice_interleave": 1,
+        "tr": 10000,
+        "no_disacq": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calC2",
+      "ppr": "FSE-DWI_10-16-2026_v183_calC2/FSE-DWI_10-16-2026_v183_calC2.ppr",
+      "ppr_sha256": "1b6810017f4d56d0ac5c2b05f825ab10c43520ff6fc8b6c2d18cc0e1a7d52b8b",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 10000,
+      "dummies": 1,
+      "nominal_duration_s": 180.0,
+      "slice_offsets_mm": [
+        -2.8,
+        0.0,
+        2.8
+      ]
+    },
+    {
+      "tag": "S0",
+      "tier": "2A",
+      "purpose": "Phase mode 0 (vendor), 3 slices +/-2.8 mm",
+      "offsets": [
+        -1120,
+        0,
+        1120
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calS0",
+      "ppr": "FSE-DWI_10-16-2026_v183_calS0/FSE-DWI_10-16-2026_v183_calS0.ppr",
+      "ppr_sha256": "00f81c757d3a60916e54943e724ba033aed367b7759b63f03d64f224ff851741",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -2.8,
+        0.0,
+        2.8
+      ]
+    },
+    {
+      "tag": "S1",
+      "tier": "2A",
+      "purpose": "Phase mode 1, phcal +540, 3 slices +/-2.8 mm",
+      "offsets": [
+        -1120,
+        0,
+        1120
+      ],
+      "phmode": 1,
+      "phcal": 540,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calS1",
+      "ppr": "FSE-DWI_10-16-2026_v183_calS1/FSE-DWI_10-16-2026_v183_calS1.ppr",
+      "ppr_sha256": "29d07c94bdf451f0e4b98e2a7e30ebdee24b0afee4a1d9875893e9040763487f",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -2.8,
+        0.0,
+        2.8
+      ]
+    },
+    {
+      "tag": "K0",
+      "tier": "2A",
+      "purpose": "Phase mode 0, 3 slices +/-1.2 mm (as 10-12 D); also the phcor0 = 0 point of 2B",
+      "offsets": [
+        -480,
+        0,
+        480
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calK0",
+      "ppr": "FSE-DWI_10-16-2026_v183_calK0/FSE-DWI_10-16-2026_v183_calK0.ppr",
+      "ppr_sha256": "8fc0dcda399423d7d3af7c73df6d2f5fd627f76221d2782e052782f394d65c38",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -1.2,
+        0.0,
+        1.2
+      ]
+    },
+    {
+      "tag": "K1",
+      "tier": "2A",
+      "purpose": "Phase mode 1, phcal +540, 3 slices +/-1.2 mm",
+      "offsets": [
+        -480,
+        0,
+        480
+      ],
+      "phmode": 1,
+      "phcal": 540,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calK1",
+      "ppr": "FSE-DWI_10-16-2026_v183_calK1/FSE-DWI_10-16-2026_v183_calK1.ppr",
+      "ppr_sha256": "c3a2306b418a5a693eadecfe5664aee8fefd9f845106eefd46c090d66ee6fddd",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -1.2,
+        0.0,
+        1.2
+      ]
+    },
+    {
+      "tag": "Km",
+      "tier": "2B",
+      "purpose": "Alternation sweep: K0 with phcor0 -40 (-9 deg on the first 180)",
+      "offsets": [
+        -480,
+        0,
+        480
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": -40,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calKm",
+      "ppr": "FSE-DWI_10-16-2026_v183_calKm/FSE-DWI_10-16-2026_v183_calKm.ppr",
+      "ppr_sha256": "1c933e3e69df3289c08e31895c5211f72eec5691d6912a9d12a41091685f0ba8",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -1.2,
+        0.0,
+        1.2
+      ]
+    },
+    {
+      "tag": "Kp",
+      "tier": "2B",
+      "purpose": "Alternation sweep: K0 with phcor0 +40 (+9 deg on the first 180)",
+      "offsets": [
+        -480,
+        0,
+        480
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 40,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calKp",
+      "ppr": "FSE-DWI_10-16-2026_v183_calKp/FSE-DWI_10-16-2026_v183_calKp.ppr",
+      "ppr_sha256": "4b2384a43d76a4a2add29c3ddb8a659aac06f91c49295866f1bec7bd2c03d912",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -1.2,
+        0.0,
+        1.2
+      ]
+    },
+    {
+      "tag": "X1",
+      "tier": "2C",
+      "purpose": "Cross-talk reference: single centre slice, mode 0",
+      "offsets": [
+        0
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calX1",
+      "ppr": "FSE-DWI_10-16-2026_v183_calX1/FSE-DWI_10-16-2026_v183_calX1.ppr",
+      "ppr_sha256": "02eb759fd27b8087c7ca9b25e42f1912e59e905bdf34b0b2425d34cb25b20955",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        0.0
+      ]
+    },
+    {
+      "tag": "K0i",
+      "tier": "2C",
+      "purpose": "Cross-talk: K0 with slice interleave 2",
+      "offsets": [
+        -480,
+        0,
+        480
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 2
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calK0i",
+      "ppr": "FSE-DWI_10-16-2026_v183_calK0i/FSE-DWI_10-16-2026_v183_calK0i.ppr",
+      "ppr_sha256": "5a69808f2a36b5924cbbebfab7e8db1d09a4b4ef86e2414138f450599a9f703c",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -1.2,
+        0.0,
+        1.2
+      ]
+    },
+    {
+      "tag": "X7",
+      "tier": "2C",
+      "purpose": "Cross-talk: 7 slices at 1.2-mm spacing (0.2-mm gaps), mode 0",
+      "offsets": [
+        -1440,
+        -960,
+        -480,
+        0,
+        480,
+        960,
+        1440
+      ],
+      "phmode": 0,
+      "phcal": 0,
+      "edits": {
+        "p180_scale": 200,
+        "phcor0": 0,
+        "alpha": 90,
+        "slice_interleave": 1
+      },
+      "stem": "FSE-DWI_10-16-2026_v183_calX7",
+      "ppr": "FSE-DWI_10-16-2026_v183_calX7/FSE-DWI_10-16-2026_v183_calX7.ppr",
+      "ppr_sha256": "378f8f14557984e3f1d369d931de40371e76583ea03ff695d9ea4301754cc5c2",
+      "raw_views": 136,
+      "views_per_segment": 8,
+      "tr_ms": 2000,
+      "dummies": 4,
+      "nominal_duration_s": 42.0,
+      "slice_offsets_mm": [
+        -3.6,
+        -2.4,
+        -1.2,
+        0.0,
+        1.2,
+        2.4,
+        3.6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "tag": "K0i",
+  "tier": "2C",
+  "purpose": "Cross-talk: K0 with slice interleave 2",
+  "offsets": [
+    -480,
+    0,
+    480
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 90,
+    "slice_interleave": 2
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calK0i",
+  "ppr": "FSE-DWI_10-16-2026_v183_calK0i/FSE-DWI_10-16-2026_v183_calK0i.ppr",
+  "ppr_sha256": "5a69808f2a36b5924cbbebfab7e8db1d09a4b4ef86e2414138f450599a9f703c",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -1.2,
+    0.0,
+    1.2
+  ]
+}

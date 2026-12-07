@@ -6,8 +6,8 @@ This repo turns the MR Solutions PPL sequence `FSE_dwi_CPMG_non_CPMG_twoTE-1.6` 
 
 ## Current project guide
 
-- **Current sequence work:** [v1.83 overview and validation](docs/v183/README.md).
-- **Latest scanner work:** [October 12 report](docs/physical_scanner_experiments_2026-10-12.md), [October 11 report](docs/physical_scanner_experiments_2026-10-11.md), and the [October 12](experiments/scan_catalog_2026-10-12.md) and [October 11](experiments/scan_catalog_2026-10-11.md) scan catalogs.
+- **Current sequence work:** [v1.84 source candidate, both timing arrays, RF alternatives and validation](docs/v184/README.md); vendor compilation and scanner qualification are pending. [v1.83](docs/v183/README.md) remains the scanner-tested development basis.
+- **Latest scanner work:** [October 16 water calibration](docs/physical_scanner_experiments_2026-10-16.md), [October 12 report](docs/physical_scanner_experiments_2026-10-12.md), [October 11 report](docs/physical_scanner_experiments_2026-10-11.md), and the [October 12](experiments/scan_catalog_2026-10-12.md) and [October 11](experiments/scan_catalog_2026-10-11.md) scan catalogs.
 - **Preparation studies:** [Alsop and ss-MGOT comparison](docs/prepared_fse_comparison.md) and the [October 12 B1 sensitivity study](docs/data/oct12_b1_FINAL.md).
 - **Interactive sequence explorer:** [open the spin explorer](tools/spin_explorer/spin_explorer.html) or read its [guide](tools/spin_explorer/README.md).
 - **Figures:** active figure galleries remain under [docs/figures](docs/figures); the dated scanner gallery indexes its current and historical panels.

@@ -1,0 +1,18 @@
+:PPL C:\Diagnostics\dev\signal_search\1puls_exp.ppl
+:SAMPLE_PERIOD sample_period, 1000, 9, "10.0 KHz 100 µs"
+:DSP_ROUTINE dspe8ex
+:OBSERVE_FREQUENCY "1H 3T", 29731000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 0
+:NO_SAMPLES no_samples, 512
+:NO_AVERAGES no_averages, 1
+:EXPERIMENT_ARRAY no_experiments, 999
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 70
+:VAR p90, 100
+:VAR tramp, 1000
+:VAR obs_mod_level, 1
+:VAR p90_amp, 226
+:VAR tr, 55
+:VAR exp_delay, 10
+:VAR show_frequency, 0

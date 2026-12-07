@@ -1,0 +1,189 @@
+/************************************************************************
+       1puls.ppl     		                                        
+
+Author:     MR Solutions Ltd
+Date:       22 November 2017
+Version:    2.01 For EVO systems
+
+    Single hard pulse and acquire, with phase cycling.              
+	Receive frequency control available.				
+	Possibility to select the value of tramp to set the clock       
+	in order to avoid MR3040 D.C. offset error (minimum set 	
+	for the clock is 2usec per point). 				
+                                                                       
+       Hardware Compatibility : Runs on systems with MR 3020 pp,       
+                                the r.f. channel on a MR 3031          
+				 and the gradient channels on an  MR 3040.                               
+2009 Added Rx gain/attenuation and Tx attenuation control                                                                       
+************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd.seq" pf1
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+/* PARAMLIST
+SPECTRAL_WIDTH 100000, 100000, 100000, sample_period ;
+DSP_ROUTINE "c:\smis\dsp";
+OBSERVE_FREQUENCY "1H", -100000, 100000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+DISCARD 0,10,0,no_discard;
+NO_SAMPLES 16384, 16384, 16384, no_samples ;
+NO_AVERAGES 10000, 10000, 10000, no_averages ;
+PHASE_CYCLE 1, 4, 1, phase_cycle ;
+EDITTEXT  "Ring down delay    ","us ","%d",150,150,150,1,trdd;
+EDITTEXT  "Repetition time    ","ms ","%d",850,850,850,1,tr ;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+#include "m3040_15.pph"
+#include "m3031_15.pph"
+
+void systemout (int eightbit);
+
+main(){
+
+const texec1 9;        \\ execution time of statements between end of rf pulse and acquisition in us.
+
+\\ Declare ints and common ints not in var_15.pph.
+
+int trdd, tradd, trddextend, completed_av, trextend;
+int p90, p90_amp, obsrecvgain, obsrecvattn, obsmodgain;
+common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask;
+
+if (use_pdd>0)
+	userout(pdd_rx_mask);
+
+
+p90 = 200;
+p90_amp = 0;
+
+obsrecvgain = 60;
+obsrecvattn = 0;
+obsmodgain = -459;
+obs_mod_level = 0;
+tramp = 1000;
+
+\\ Test that experimental parameters are allowed.
+
+        if (phase_cycle == 2){
+                if ((no_averages & 1) != 0){
+                printf("\nNo. Averages is not a multiple of 2");
+                goto end; }
+        }
+        if (phase_cycle == 4){
+                if ((no_averages & 3) != 0){
+                printf("\nNo. Averages is not a multiple of 4");
+                goto end; }
+        }
+
+\\ Calculate delay for accurate relaxation time (in ms).
+
+        tacq=scale(no_samples+no_discard,sample_period,10000); \\ in ms.
+        tradd = tacq + 1; \\ add 1 ms for acquire and looping to execute.
+        trddextend = trdd - texec1; \\ ring down delay in us.
+
+\\ Initialisation
+
+        phase_increment(400);   \\ 90 degree steps.
+        discard(no_discard);    \\ If necessary discard points using digital filters.
+
+	MR3031_DEGLITCH \\ macro call to remove initial glitch from MR3031
+
+\\ The base matrix calculates nominal gradient strengths
+
+	BASEMATRIX( 0,0,0 )  /* Calcluate Base matrix */
+	delay(caldelay,us);  /* Matrix calculation delay of 100 us */
+
+	MR3040_DEGLITCH
+
+\\  Synchronise to 100 kHz.
+        sync();
+
+\\ ********** MAIN ACQUISITION LOOP **********
+
+        completed_av = 0;
+        averages_loop:
+
+\\ Update instrument parameters.
+
+        hostrequest();
+
+/* For narrow band systems the observe modulator level can be 0 or 4 ie on or off 
+full controll is provided in the instrument panel 0db to - 40db . So if the RF is on
+set the observe modulator level to 4 */
+
+rf_on = 0 ;
+if ( obs_mod_level > 0 ) rf_on = 4 ;
+
+
+\\ Set up receiver gain and transmit observe attenuation interactively
+
+	SetObsRecvGain(obsrecvgain);
+	delay(1250,us);
+	SetObsRecvAttn(obsrecvattn);
+	delay(1250,us);
+	SetObsModGain(obsmodgain);
+	delay(1250,us);
+
+	systemout(pts_mask);
+	
+\\ Set up frequency buffers.
+
+        frequency_buffer(1); 
+        frequency(MHz, kHz, Hz, rx1MHz);
+        offset_frequency(rec_freq);
+        
+        frequency_buffer(0);
+        frequency(MHz, kHz, Hz, rx1MHz);
+
+\\ Set tr interactively.
+
+        trextend = tr-tradd;
+        if(trextend<0){
+			printf("\nRelaxation time %d ms too short",-trextend);
+        goto end; }
+
+\\ Set phase according to phase cycle.
+
+        phase(aqphase(completed_av,phase_cycle));
+
+\\ Relaxation delay.
+
+        delay (trextend,ms);
+
+\\ Synchronise sequence to adc.
+
+        resync();
+
+	clock=tramp/5; 		/* 100usec is the min tramp which set the clock to 20 i.e.
+				   20*100ns=2usec(This is the chosen minimum setting of 
+				   the clock */
+	MR3040_Clock(clock);
+
+/*
+	MR3031_HARDPULSE(tramp,p90,p90_amp,rf_on)
+*/
+        frequency_buffer(1);
+        reset_frequency(); 
+        delay (trddextend,us);
+        acquire(sample_period, no_samples);
+
+        completed_av=completed_av+1;
+        if(completed_av < no_averages)
+        goto averages_loop;
+                   
+end:
+
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+						
+	26 Aug  98  SR - PPH and SEQ file updates
+	01 October 2012 - parameter reduced version with fixed gains for noise measurements
+	06 September 2016 RG - Pin Diode Controls added
+	22 November 2017 RG - PTS mask added
+
+***************************************************************************/

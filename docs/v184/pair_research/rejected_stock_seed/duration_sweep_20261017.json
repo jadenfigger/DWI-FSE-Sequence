@@ -1,0 +1,254 @@
+{
+  "scope": "Read-only duration sweep of corrected Pauly-style SLR equiripple candidates; standalone profiles calibrated by signed area to nominal flip and evaluated with finite-duration Bloch rotations at actual 2130 Hz/mm. No source or final RF asset changed.",
+  "stock_rf_sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+  "sweep": [
+    {
+      "n": 666,
+      "duration_us": 1332,
+      "actual_bandwidth_hz": 2130.0,
+      "tbw": 2.83716,
+      "pulses": {
+        "ex": {
+          "flip_deg_area_normalized": 90.0,
+          "area_dac": 307705,
+          "peak_abs_dac": 1628,
+          "fits_12bit": true,
+          "energy_dac2": 264589861,
+          "native_complex_imag_over_peak": 1.2246467991473532e-16,
+          "real_asymmetry_before_symmetry_projection": 2.3208005934448018e-15,
+          "fwhm_hz_half_onaxis": 2081.2351612270395,
+          "fwhm_mm_at_2130_hz_per_mm": 0.9771057094962626,
+          "onaxis_response": 0.9999999999999992,
+          "nominal_1mm_passband_mean": 0.8589345264708815,
+          "nominal_1mm_passband_min": 0.47322228010088496,
+          "nominal_1mm_passband_max": 0.9999999999999992,
+          "nominal_1mm_passband_rms_error_from_1": 0.21320851785411327,
+          "outside_1.5BW_peak": 0.038480236815752765,
+          "stock_profile_comparison": {
+            "onaxis_response": 0.9999999999999947,
+            "fwhm_hz_half_onaxis": 3016.1068067160363,
+            "fwhm_mm_at_2130_hz_per_mm": 1.416012585312693,
+            "nominal_1mm_passband_mean": 0.9788560967947705,
+            "nominal_1mm_passband_min": 0.9457730617801866,
+            "nominal_1mm_passband_max": 0.9999999999999947,
+            "nominal_1mm_passband_rms_error_from_1": 0.02898782248582416,
+            "outside_1.5mm_peak": 0.3390854521768706
+          },
+          "fwhm_mm_ratio_vs_stock": 0.6900402719799922,
+          "passband_rms_ratio_vs_stock": 7.355106371248757,
+          "outside_1.5mm_peak_ratio_vs_stock": 0.11348241739277291
+        },
+        "se": {
+          "flip_deg_area_normalized": 180.0,
+          "area_dac": 307705,
+          "peak_abs_dac": 5285,
+          "fits_12bit": false,
+          "energy_dac2": 805413177,
+          "native_complex_imag_over_peak": 5.905603124483451e-13,
+          "real_asymmetry_before_symmetry_projection": 0.00042099863377004064,
+          "fwhm_hz_half_onaxis": 2093.1520370729686,
+          "fwhm_mm_at_2130_hz_per_mm": 0.9827004868887177,
+          "onaxis_response": 1.0000000000000016,
+          "nominal_1mm_passband_mean": 0.8694982046497349,
+          "nominal_1mm_passband_min": 0.4775273328458423,
+          "nominal_1mm_passband_max": 1.0000000000000016,
+          "nominal_1mm_passband_rms_error_from_1": 0.20258441456890547,
+          "outside_1.5BW_peak": 0.024714085916813233,
+          "stock_profile_comparison": {
+            "onaxis_response": 0.9999999999999991,
+            "fwhm_hz_half_onaxis": 1762.7368951078497,
+            "fwhm_mm_at_2130_hz_per_mm": 0.8275760070928871,
+            "nominal_1mm_passband_mean": 0.7879803378272499,
+            "nominal_1mm_passband_min": 0.2373439810014158,
+            "nominal_1mm_passband_max": 0.9999999999999991,
+            "nominal_1mm_passband_rms_error_from_1": 0.3186589645397937,
+            "outside_1.5mm_peak": 0.10885777369269121
+          },
+          "fwhm_mm_ratio_vs_stock": 1.1874443899609324,
+          "passband_rms_ratio_vs_stock": 0.6357405160764181,
+          "outside_1.5mm_peak_ratio_vs_stock": 0.22703096966305636
+        }
+      },
+      "stock_reference": {
+        "area_dac": 307705,
+        "peak_abs_dac": 2047,
+        "energy_dac2": 662755255
+      }
+    },
+    {
+      "n": 1000,
+      "duration_us": 2000,
+      "actual_bandwidth_hz": 2130.0,
+      "tbw": 4.26,
+      "pulses": {
+        "ex": {
+          "flip_deg_area_normalized": 90.0,
+          "area_dac": 307705,
+          "peak_abs_dac": 1453,
+          "fits_12bit": true,
+          "energy_dac2": 428282387,
+          "native_complex_imag_over_peak": 1.0360648350608059e-16,
+          "real_asymmetry_before_symmetry_projection": 4.603866902328412e-15,
+          "fwhm_hz_half_onaxis": 2134.2760369856946,
+          "fwhm_mm_at_2130_hz_per_mm": 1.0020075291012651,
+          "onaxis_response": 0.9999999999999994,
+          "nominal_1mm_passband_mean": 0.9276559280828238,
+          "nominal_1mm_passband_min": 0.5043649984294487,
+          "nominal_1mm_passband_max": 0.9999999999999994,
+          "nominal_1mm_passband_rms_error_from_1": 0.14271096146942513,
+          "outside_1.5BW_peak": 0.017960301152882854,
+          "stock_profile_comparison": {
+            "onaxis_response": 0.9999999999999947,
+            "fwhm_hz_half_onaxis": 3016.1068067160363,
+            "fwhm_mm_at_2130_hz_per_mm": 1.416012585312693,
+            "nominal_1mm_passband_mean": 0.9788560967947705,
+            "nominal_1mm_passband_min": 0.9457730617801866,
+            "nominal_1mm_passband_max": 0.9999999999999947,
+            "nominal_1mm_passband_rms_error_from_1": 0.02898782248582416,
+            "outside_1.5mm_peak": 0.3390854521768706
+          },
+          "fwhm_mm_ratio_vs_stock": 0.7076261464724166,
+          "passband_rms_ratio_vs_stock": 4.923134931546332,
+          "outside_1.5mm_peak_ratio_vs_stock": 0.05296688795576688
+        },
+        "se": {
+          "flip_deg_area_normalized": 180.0,
+          "area_dac": 307705,
+          "peak_abs_dac": 6376,
+          "fits_12bit": false,
+          "energy_dac2": 940870341,
+          "native_complex_imag_over_peak": 6.224227423020332e-15,
+          "real_asymmetry_before_symmetry_projection": 0.0004130071463970562,
+          "fwhm_hz_half_onaxis": 2200.223858000121,
+          "fwhm_mm_at_2130_hz_per_mm": 1.0329689474178971,
+          "onaxis_response": 1.0000000000000009,
+          "nominal_1mm_passband_mean": 0.9335693968113187,
+          "nominal_1mm_passband_min": 0.5636799265945768,
+          "nominal_1mm_passband_max": 1.0000000000000009,
+          "nominal_1mm_passband_rms_error_from_1": 0.130943434651367,
+          "outside_1.5BW_peak": 0.0044303773432866345,
+          "stock_profile_comparison": {
+            "onaxis_response": 0.9999999999999991,
+            "fwhm_hz_half_onaxis": 1762.7368951078497,
+            "fwhm_mm_at_2130_hz_per_mm": 0.8275760070928871,
+            "nominal_1mm_passband_mean": 0.7879803378272499,
+            "nominal_1mm_passband_min": 0.2373439810014158,
+            "nominal_1mm_passband_max": 0.9999999999999991,
+            "nominal_1mm_passband_rms_error_from_1": 0.3186589645397937,
+            "outside_1.5mm_peak": 0.10885777369269121
+          },
+          "fwhm_mm_ratio_vs_stock": 1.2481861950620285,
+          "passband_rms_ratio_vs_stock": 0.4109202916681636,
+          "outside_1.5mm_peak_ratio_vs_stock": 0.04069876861338101
+        }
+      },
+      "stock_reference": {
+        "area_dac": 307705,
+        "peak_abs_dac": 2047,
+        "energy_dac2": 662755255
+      }
+    },
+    {
+      "n": 1332,
+      "duration_us": 2664,
+      "actual_bandwidth_hz": 2130.0,
+      "tbw": 5.67432,
+      "pulses": {
+        "ex": {
+          "flip_deg_area_normalized": 90.0,
+          "area_dac": 307705,
+          "peak_abs_dac": 1481,
+          "fits_12bit": true,
+          "energy_dac2": 461063869,
+          "native_complex_imag_over_peak": 1.0803278164838058e-16,
+          "real_asymmetry_before_symmetry_projection": 5.001498959943599e-15,
+          "fwhm_hz_half_onaxis": 2138.9502144255,
+          "fwhm_mm_at_2130_hz_per_mm": 1.004201978603521,
+          "onaxis_response": 0.9999999999999988,
+          "nominal_1mm_passband_mean": 0.9413561886060976,
+          "nominal_1mm_passband_min": 0.5120368691522397,
+          "nominal_1mm_passband_max": 0.9999999999999988,
+          "nominal_1mm_passband_rms_error_from_1": 0.12341274085770859,
+          "outside_1.5BW_peak": 0.01683298666364643,
+          "stock_profile_comparison": {
+            "onaxis_response": 0.9999999999999947,
+            "fwhm_hz_half_onaxis": 3016.1068067160363,
+            "fwhm_mm_at_2130_hz_per_mm": 1.416012585312693,
+            "nominal_1mm_passband_mean": 0.9788560967947705,
+            "nominal_1mm_passband_min": 0.9457730617801866,
+            "nominal_1mm_passband_max": 0.9999999999999947,
+            "nominal_1mm_passband_rms_error_from_1": 0.02898782248582416,
+            "outside_1.5mm_peak": 0.3390854521768706
+          },
+          "fwhm_mm_ratio_vs_stock": 0.709175885171788,
+          "passband_rms_ratio_vs_stock": 4.257399496566561,
+          "outside_1.5mm_peak_ratio_vs_stock": 0.049642314512703324
+        },
+        "se": {
+          "flip_deg_area_normalized": 180.0,
+          "area_dac": 307705,
+          "peak_abs_dac": 6198,
+          "fits_12bit": false,
+          "energy_dac2": 1086840675,
+          "native_complex_imag_over_peak": 3.375624218374763e-13,
+          "real_asymmetry_before_symmetry_projection": 0.0003996097313144256,
+          "fwhm_hz_half_onaxis": 2119.8159742295734,
+          "fwhm_mm_at_2130_hz_per_mm": 0.9952187672439312,
+          "onaxis_response": 0.9999999999999998,
+          "nominal_1mm_passband_mean": 0.9345429304627915,
+          "nominal_1mm_passband_min": 0.4872855387712105,
+          "nominal_1mm_passband_max": 0.9999999999999998,
+          "nominal_1mm_passband_rms_error_from_1": 0.1397783531555075,
+          "outside_1.5BW_peak": 0.01595126548403865,
+          "stock_profile_comparison": {
+            "onaxis_response": 0.9999999999999991,
+            "fwhm_hz_half_onaxis": 1762.7368951078497,
+            "fwhm_mm_at_2130_hz_per_mm": 0.8275760070928871,
+            "nominal_1mm_passband_mean": 0.7879803378272499,
+            "nominal_1mm_passband_min": 0.2373439810014158,
+            "nominal_1mm_passband_max": 0.9999999999999991,
+            "nominal_1mm_passband_rms_error_from_1": 0.3186589645397937,
+            "outside_1.5mm_peak": 0.10885777369269121
+          },
+          "fwhm_mm_ratio_vs_stock": 1.2025708318199562,
+          "passband_rms_ratio_vs_stock": 0.43864560144220316,
+          "outside_1.5mm_peak_ratio_vs_stock": 0.14653308572219706
+        }
+      },
+      "stock_reference": {
+        "area_dac": 307705,
+        "peak_abs_dac": 2047,
+        "energy_dac2": 662755255
+      }
+    }
+  ],
+  "limits": [
+    "Not train optimized, not scanner calibrated, and no B1/off-resonance robustness or ETL effect assessed.",
+    "Peak/energy refer to direct area match to stock signed area; no clipping is applied."
+  ],
+  "stock_profile_reference": {
+    "description": "The active stock 666-sample waveform is independently calibrated by signed area to the same nominal 90/180 degree target, then evaluated with the identical finite-duration Bloch model and 2130 Hz/mm gradient.",
+    "pulses": {
+      "ex": {
+        "onaxis_response": 0.9999999999999947,
+        "fwhm_hz_half_onaxis": 3016.1068067160363,
+        "fwhm_mm_at_2130_hz_per_mm": 1.416012585312693,
+        "nominal_1mm_passband_mean": 0.9788560967947705,
+        "nominal_1mm_passband_min": 0.9457730617801866,
+        "nominal_1mm_passband_max": 0.9999999999999947,
+        "nominal_1mm_passband_rms_error_from_1": 0.02898782248582416,
+        "outside_1.5mm_peak": 0.3390854521768706
+      },
+      "se": {
+        "onaxis_response": 0.9999999999999991,
+        "fwhm_hz_half_onaxis": 1762.7368951078497,
+        "fwhm_mm_at_2130_hz_per_mm": 0.8275760070928871,
+        "nominal_1mm_passband_mean": 0.7879803378272499,
+        "nominal_1mm_passband_min": 0.2373439810014158,
+        "nominal_1mm_passband_max": 0.9999999999999991,
+        "nominal_1mm_passband_rms_error_from_1": 0.3186589645397937,
+        "outside_1.5mm_peak": 0.10885777369269121
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+:PPL C:\Diagnostics\dev\sysuser_test\sysuser_test_v1.ppl
+:SAMPLE_PERIOD sample_period, 25, 26, "400  KHz 2.5 µs"
+:OBSERVE_FREQUENCY "1H 3T", 127728000.0, MHz, kHz, Hz, rx1MHz
+:NO_SAMPLES no_samples, 256
+:NO_AVERAGES no_averages, 256
+:DATA_TYPE 0x15
+:DSP_ROUTINE dspe8ex

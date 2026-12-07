@@ -1,0 +1,16 @@
+:PPL C:\smis\calib\SeqLib\1puls_tx.ppl
+:SAMPLE_PERIOD sample_period, 25, 21, "400  KHz 2.5 µs"
+:DSP_ROUTINE dspe8
+:OBSERVE_FREQUENCY "1H 0.0", 0.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 0
+:NO_SAMPLES no_samples, 31800
+:NO_AVERAGES no_averages, 1
+:PHASE_CYCLE phase_cycle, 1
+:VAR obs_mod_level, 1
+:VAR p90, 25
+:VAR p90_amp, 203
+:VAR tr, 1000
+:EXPERIMENT_ARRAY no_experiments, 100
+:RECEIVER_MASK receiver_sel, 1
+:DATA_TYPE 0x15

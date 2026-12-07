@@ -1,0 +1,15 @@
+:PPL C:\Diagnostics\Sequences\1puls.ppl
+:SAMPLE_PERIOD sample_period, 200, 19, "200"
+:DSP_ROUTINE dspe8ex
+:OBSERVE_FREQUENCY "1H 0.0", 0.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 10
+:NO_SAMPLES no_samples, 4096
+:NO_AVERAGES no_averages, 10000
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 40
+:VAR p90, 10
+:VAR tramp, 1000
+:VAR obs_mod_level, 1
+:VAR p90_amp, 2047
+:VAR tr, 1000

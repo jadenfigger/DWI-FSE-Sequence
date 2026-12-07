@@ -1,0 +1,92 @@
+# RF design priorities for the v1.84 DWI-FSE sequence
+
+Date: 17 October 2026. Decision report only; no pulse, PPL, PPR, or frozen source package was changed.
+
+**Simulation update:** subsequent convergence checks found that coarse through-slice grids alias rapidly varying coherence pathways in this source-mapped train. Previously quoted full-train gain/loss and neighbor-depletion estimates need spatially converged reassessment; matching two pointwise Bloch implementations does not establish quadrature convergence. Historical numerical values below describe the earlier reports and must not be treated as established performance. Timing, waveform construction and isolated single-pulse profiles are separate findings. See [the converged focused simulation results](rf_simulations_2026-10-17/RESULTS.md) and the separately flagged [coarse exploratory archive](rf_simulations_2026-10-17/README.md). The 72 focused comparisons do not establish a universal replacement for stock. This strengthens the priority of convergence-verified full-train modeling before promoting any replacement.
+
+## Recommendation
+
+The best near-term development target is independently calibrated, role-specific excitation and refocusing pulses with a deliberately matched useful slice profile, initially using constant-gradient SLR designs. Search bandwidth, duration, slice gradient, and RF amplitude together. Refine promising designs using the actual full echo train, both phase modes, and explicit neighboring-slice constraints.
+
+Use the vendor five-lobe sinc as an early benchmark. DIVERSE-SLR is the strongest advanced research candidate because the literature directly addresses non-CPMG diffusion FSE, but it requires coordinated gradient changes and measured timing. It should be developed after the simpler playback and calibration path is established.
+
+These are practical development priorities, not measured performance rankings. The methods overlap and can be combined; a DIVERSE pulse may begin with SLR and later undergo robust numerical refinement.
+
+## Evidence from this project
+
+- The current replacement pair is a stock-initialized, real-AM, train-optimized pair, not a demonstrated best SLR design. Its 666 active samples at 2 us retain the 1.332 ms duration, common signed area, current amplitude multipliers, and constant slice gradient. Those are conservative implementation choices, not universal scanner limits.
+- Isolated models give stock excitation FWHM about 1.416 mm and refocusing-transfer FWHM about 0.828 mm at nominal B1. These are different response measures: their mismatch suggests a design opportunity, but their ratio is not a recoverable-SNR estimate. The correct target is the coherent echo profile and its evolution, not equality of two FWHMs alone.
+- The current candidate's nominal non-CPMG late-echo signal ratios are approximately 1.001, 1.002, and 0.998 for ETL 8, 16, and 32. Across tested conditions, late-echo ratios span about 0.964-1.053. It has no compelling universal advantage over stock.
+- An earlier candidate caused substantial modeled neighboring-slice depletion despite appealing central behavior. Stopband and slice-history constraints must remain rejection gates.
+- Existing checks do not establish physical B1, transmitter behavior, full repeated multislice history, scanner safety limits, or image improvements.
+
+Local evidence: [RF installation and interpretation](v184/rf_install.md), [isolated profiles](v184/rf_pair_profiles.json), [full-train results](v184/validation/rf_pair_train.json), [held-out sensitivity](v184/rf_pair_sensitivity.json), and [direct neighbor checks](v184/rf_pair_neighbor_eventbloch_verification.json).
+
+## Rank the design objectives first
+
+1. **Correct coherent echo behavior.** Preserve signal and phase across both CPMG and non-CPMG modes, all relevant initial transverse phases, and ETL 8/16/32. Avoid early/late losses and odd/even modulation. Magnitude-only pulse profiles and inversion efficiency are insufficient refocusing objectives.
+2. **Useful spatial selectivity with neighboring-slice protection.** Excite tissue that receives adequate, spatially uniform refocusing; control transition bands, side lobes, outside-slice transverse magnetization, and longitudinal depletion. Evaluate the actual 1-mm slices at 2.8-mm center spacing, their ordering, navigators, and repeated TRs.
+3. **Robustness to B1, B0, and slice position.** Start with the established B1 range of 0.8-1.2 and measured field maps when available. Cross B1 and B0 conditions rather than testing separate one-dimensional sweeps alone. Include off-center frequency offsets, both signs, orientations, and RF-gradient delay variation.
+4. **Timing and resulting image fidelity.** Evaluate complete TE/echo spacing, including gradient ramps, crushers, rewinds, RF setup and guards. A shorter RF frame need not mean shorter echo spacing. Compare k-space-weighted signal and point-spread behavior as well as late-echo signal, using plausible tissue relaxation values.
+5. **RF and gradient cost.** Constrain calibrated physical peak B1, RF energy and duty, amplifier/coil limits, gradient amplitude/slew and thermal constraints. Per-pulse energy costs recur across the train and slices. Relative digital waveform energy is not an absolute SAR measurement.
+6. **Reproducibility and deployment.** Preserve a stock fallback; verify WavEd roundtrip, actual samples, timing metadata, phase conventions, quantization, gates, vendor compilation and instruction space. RF waveform storage and PPL instruction space are distinct budgets.
+
+Hardware limits and correct playback are prerequisites for all six objectives, even though they are not a pulse family to rank against SLR or DIVERSE.
+
+## Ranked development avenues
+
+| Practical rank | Avenue | Why it deserves this position | Principal cost or uncertainty |
+|---|---|---|---|
+| 1 | Role-specific, independently calibrated constant-gradient SLR excitation/refocusing | Direct control of passband, transition width, ripple and response phase; relatively close to the existing waveform path. Include a distinct preparation refocuser if justified. | Must relax the common-area convention responsibly and establish actual physical amplitude headroom. SLR alone does not guarantee B1 robustness or train stability. |
+| 2 | Joint sweep of duration, bandwidth, time-bandwidth product, gradient and amplitude; benchmark vendor five-lobe sinc | Tests whether a simple parameter choice beats elaborate optimization. The vendor 3-kHz five-lobe pulse is 2 ms versus the present 1.332 ms. | Longer pulses may affect TE/echo spacing; wider refocusing can affect neighbors. Nominal bandwidth labels do not establish actual echo profile. |
+| 3 | Robust full-train numerical refinement, first with one shared refocusing shape | Targets the measured failure modes directly and can refine SLR or sinc seeds. Optimize complex coherent signals, not only central magnitude. | Computational and model bias; current optimization was local and restrictive. Require held-out conditions and true slice-history checks. |
+| 4 | DIVERSE-SLR joint RF/gradient design | Strongest directly applicable advanced literature: selective refocusing and stable non-CPMG diffusion-FSE echo trains with limited duration. Prefer delay-aware design over blindly minimizing VERSE duration. | New gradient assets, measured RF-gradient synchronization, moments, off-center frequency handling, response/slew constraints and sequence timing. Not an RF-file-only substitution. |
+| 5 | Phase- and energy-optimized SLR/complex optimal-control designs | Expands the waveform space and may improve phase accuracy or distribute peak/energy cost. Includes joint polynomial design such as SLfRank and appropriately constrained root choices. | WavEd documents AM+phase, but our exporter and installed controller path still need verification. Preserve the global phase cycle and off-center carrier handling. Lower energy is not automatically lower peak B1. |
+| 6 | Separate preparation/first refocuser and modest constant train-angle optimization | Preparation and train pulses have different jobs; a high, flat angle below 180 degrees may sometimes offer a better energy/robustness tradeoff. | Must jointly assess phase preparation, profile, B1 variation, coherence pathways and diffusion contrast. Published 160-degree choices are not a prescription for this scanner. |
+| 7 | Echo-dependent flip angles or pulse shapes | Can target echo envelope, slice-profile consistency, blur and RF cost, especially at ETL 32. Differentiable-EPG TSE literature is encouraging. | More frames/schedules, optimization and compiler-space burden; the library manual p.116 states up to 32 RF pulses subject to 3090 memory. A unique shape for each of 32 echoes plus excitation/preparation/CHESS may exceed that legacy limit; check installed hardware and consider a small reusable shape set or multiplier schedules. Conventional CPMG results do not establish non-CPMG diffusion performance. Stimulated pathways can alter diffusion weighting and quantitative interpretation. |
+| 8 | Matched-phase adiabatic or semi-adiabatic refocusing; universal-rotation variants | Conditional option if measured B1 variation remains the dominant problem. | Adiabatic inversion is not automatically transverse refocusing. Nonlinear phase compensation, power, duration and repeated-train performance must be designed together; a pair matched for one echo does not automatically work through ETL 32. |
+| 9 | Composite refocusing pulses | Another approach to rotation-error robustness, potentially useful as a comparison. | Selective segments and their phase/gradient treatment can be complex; added duration/energy repeats in every echo. Standard nonselective NMR composites are not direct selective MRI replacements. |
+| 10 | Spectral-spatial water-selective excitation/refocusing; alternative CHESS shapes | Useful if fat suppression is the limiting image defect. | Separate objective from water echo-train fidelity. Spectral selectivity trades against duration and B0 robustness. Optimize/calibrate the existing CHESS path before integrating spectral-spatial refocusing. |
+| 11 | Nonselective or broad-slab refocusing | Useful diagnostic control for separating slice-profile effects from phase-cycle problems; possibly suitable for a dedicated single-slice experiment. | Repeatedly affects other slices and tissue, so it is a poor default for this multislice sequence. |
+| 12 | Parallel-transmit, multiband/PINS and multidimensional selective methods | Potentially powerful for different acquisition goals. | No established independently controlled transmit hardware or simultaneous-slice goal here. They add substantial hardware/reconstruction requirements and are not presently justified. |
+
+## What the manuals establish
+
+- **PowerScan User Guide, pp. 80-92:** WavEd constructs RF/gradient frames; RF amplitude values clip/round to signed 12-bit values (-2047 to +2047). Complex `AP` expressions generate magnitude and phase arrays. Phase and frequency controls are multiplexed and cannot change simultaneously; amplitude is independent. This documents a broader design space than real AM alone, not an installed-system peak-B1 rating. For complex or shaped-gradient pulses, offset-frequency handling must be implemented within that interface rather than copied from a paper's different controller.
+- **Pulse Sequence Library manual, pp. 51, 55 and appendix p.116:** FSE sinc options include three-lobe 3000 Hz/1332 us, 1500 Hz/2664 us and 750 Hz/5328 us; five-lobe 3000 Hz/2000 us, 1500 Hz/4000 us and 750 Hz/8000 us. The pages 51/55 tables transpose the final five-lobe entry; the p.116 appendix and current PPL agree on 750 Hz/8000 us. Availability in the manual does not prove a particular installed frame mapping. Recalibrate and verify the actual used frame. The appendix states up to 32 RF pulses, subject to available 3090 memory; establish whether that legacy limit applies to the installed system before planning unique frames for every ETL-32 echo. Pages 112-113 describe chemically selective hard-pulse CHESS and a field-specific first-null example, not a universal timing prescription.
+- **EVO Pulse Sequence Program Manual, pp. 65-74 and 191-197:** RF frame selection, multiplier controls, sampled gradient playback, and pulse duration/bandwidth bindings exist. The MR3040 clock uses 100-ns units with values 10-4096: minimum 1 us and adjustment in 0.1 us increments. This is not a numerical RF dwell specification or a demonstration of gradient/RF synchronization accuracy.
+- **Manual RF Calibration, pp. 5-10:** Coil-dependent transmit attenuation and automatic amplitude calibration are documented. These sections do not supply the actual peak-B1, amplifier, coil, duty-cycle or SAR headroom for a new custom refocuser.
+
+Manual locations: `scanner/MR-only Manuals/Software/MR Solutions/PowerScan/MRS PowerScan User Guide.pdf`; `scanner/MR-only Manuals/Sequence manuals/Pulse Sequence Library manual.pdf`; `scanner/MR-only Manuals/Sequence manuals/EVO Pulse Sequence Program Manual.pdf`; `scanner/MR-only Manuals/Calibrations/Manual RF Calibration.pdf`.
+
+## Important interpretations
+
+Do not assume that the optimal refocusing width equals the excitation FWHM or is simply wider. The useful target is the excited region receiving stable coherent refocusing, balanced against adjacent-slice depletion. Likewise, do not use signed RF area as flip-angle calibration for a general phase-modulated pulse; use its full rotation/transfer response and scanner measurements.
+
+The approximately 120-degree stability threshold discussed in the Gibbons nCPMG work pertains to that phase scheme and model. It motivates avoiding broad low-angle transition regions; it is not a universal numerical constraint for every possible phase schedule. Their high-selectivity pulses also illustrate that increasing selectivity may help phase stability rather than merely improve slice geometry.
+
+DIVERSE is not a guarantee of lower SAR or shorter complete echo spacing than the present sinc. One cited DWI implementation reported a 23% higher RF power integral than its low-TBW sinc; its duration advantage was versus a similarly selective conventional SLR design. Gradient ramps can offset RF-duration savings.
+
+The stock off-center first-refocusing phase law was measured with the stock waveform. Any new pulse requires rechecking that law; pulse design should not be assumed to remove the underlying off-center phase error. Account for the pulse's intrinsic phase and actual RF-gradient delay rather than blindly reusing a fitted correction.
+
+## Recommended work order and acceptance
+
+1. Verify installed waveform playback, frame mapping, amplitude calibration/headroom and RF-gradient timing. Establish repeatable stock measurements.
+2. Compare stock, current research pair and vendor five-lobe at matched physical slice geometry and calibrated flips. Document timing and energy differences explicitly.
+3. Search role-specific constant-gradient SLR pairs over feasible duration/bandwidth/amplitude choices. Do not reject a design merely because it exceeds a common-area digital encoding when a permissible alternative scaling may exist.
+4. Refine finalists using the actual source-mapped train with B1/B0, initial transverse phase, relaxation, and full neighboring-slice/navigator history. Keep a separate held-out validation set. If changing pulse duration, use actual resulting TE and echo spacing in comparisons.
+5. Develop a separate DIVERSE research implementation if sharper profiles otherwise require unacceptable echo spacing. Use measured limits/delay and check all slice positions and orientations.
+6. Pursue echo-specific, adiabatic or composite options only when an identified remaining failure mode justifies their added cost.
+
+Before promoting any candidate, predeclare acceptable non-inferiority margins versus stock for coherent early/late and central-k-space signal, odd/even phase, slice width, neighboring-slice loss and power/timing. Compare absolute signals when stock is near a null. Test all three ETLs and both modes, repeated acquisitions, water/fat phantoms when relevant, and b=0 plus diffusion-weighted conditions/directions/timings. Changes in stimulated pathways require revisiting effective diffusion weighting; the existing ideal-primary-pathway b model is not a full validation of such changes. Preserve the frozen stock fallback and give every tested asset/report a traceable version.
+
+## Literature supporting the ranking
+
+- Gibbons et al., [Slice Profile Effects on nCPMG SS-FSE](https://pmc.ncbi.nlm.nih.gov/articles/PMC5623605/): selective, flat-passband refocusing improves phase/echo stability; DIVERSE trades some timing optimality for delay robustness. Directly relevant pulse physics, but its scanner and phase scheme differ from ours.
+- Gibbons et al., [Body diffusion weighted imaging using non-CPMG fast spin echo](https://pmc.ncbi.nlm.nih.gov/articles/PMC5492898/): conventional SLR excitation/preparation and DIVERSE train refocusing in diffusion FSE. Establishes a practical precedent, not predicted gain for this scanner.
+- Augelli et al. (2026), [Optimizing Selective RF Pulses for Enhanced Signal Stability in Turbo Spin Echo Using a Differentiable Extended Phase Graph Model](https://onlinelibrary.wiley.com/doi/full/10.1002/mrm.70340): joint train-aware shape design improves profile consistency in conventional TSE. Reported total SAR was 32.1% higher in the tested comparison; it is not non-CPMG DWI validation.
+- Ong et al., [SLfRank](https://arxiv.org/abs/2103.07629): jointly designs SLR polynomial parameters for energy/phase improvements. An optional design tool, not evidence of a scanner-specific gain.
+- Borneman et al., [Application of Optimal Control to CPMG Refocusing Pulse Design](https://arxiv.org/abs/1002.1702): demonstrates robust CPMG pulse design across B0/B1 ranges; motivates robust objectives but does not establish selective non-CPMG DWI behavior.
+- [Designing Adiabatic Radio Frequency Pulses Using the Shinnar-Le Roux Algorithm](https://pmc.ncbi.nlm.nih.gov/articles/PMC2975518/) and [Matched-Phase Adiabatic Spin Echo DWI](https://pmc.ncbi.nlm.nih.gov/articles/PMC4670296/): adiabatic design and phase-matched excitation/refocusing possibilities; full long-train applicability must be established separately.
+
+No percentage improvement in this report is a prediction of future scanner image performance.

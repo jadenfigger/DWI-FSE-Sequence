@@ -1,0 +1,27 @@
+{
+  "tag": "X1",
+  "tier": "2C",
+  "purpose": "Cross-talk reference: single centre slice, mode 0",
+  "offsets": [
+    0
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calX1",
+  "ppr": "FSE-DWI_10-16-2026_v183_calX1/FSE-DWI_10-16-2026_v183_calX1.ppr",
+  "ppr_sha256": "02eb759fd27b8087c7ca9b25e42f1912e59e905bdf34b0b2425d34cb25b20955",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    0.0
+  ]
+}

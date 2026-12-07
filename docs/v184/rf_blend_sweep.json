@@ -1,0 +1,2027 @@
+{
+  "scope": "Historical reduced-PE screening sweep: in-memory area-matched stock/prototype blends through a 16-view v1.84 map; EventBloch model only, not the exact 136-view experiment geometry.",
+  "inputs": {
+    "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+    "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppl": "fe657cbb86e9bde2fd387c69f4df6945e9326fe250fb0118709186aa270d7819",
+    "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppr": "3febd85fbbd1f489fa19ccb595ba0d3a4d7ed4201a2a0d5932e8fc3ef8c7bb46",
+    "scanner/utilities/rfstd44.seq": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "scanner/rf/v184_profile_rf.seq": "1038033be865c2cba792dd37d08eb5a66166f3008c157fea60deab4bf0c93186",
+    "docs/v184/rf_design.npz": "43c53752659066ed7a69d1781deb901225261d189e53ff31f30b35908eb60100"
+  },
+  "candidate_waveform_source": "docs/v184/rf_design.npz:prototype_samples, symmetrized stock blend",
+  "prototype_samples_sha256_i16_le": "e3186addfe2c527cc8503cdf0af467b63b00d0750b12c0a0b88a89e277a4d9c1",
+  "final_selected_blend_fraction": 0.1,
+  "final_selected_blend_reproduces_npz_and_library": true,
+  "design_metrics": {
+    "excitation_fwhm_mm": 1.4272300469483568,
+    "refocusing_fwhm_mm": 0.8403755868544601,
+    "spin_echo_fwhm_mm": 0.8356807511737089,
+    "excitation_inner_flip_rms_deg": 11.569955969289827,
+    "refocusing_inner_efficiency_mean": 0.8970888217104149,
+    "outside_excitation_energy": 28.04298452594449,
+    "normalized_rf_energy": 0.0069082393175335325,
+    "peak_dac": 2011.0,
+    "signed_area_dac": 307694.0,
+    "prototype_metrics": {
+      "excitation_fwhm_mm": 1.5446009389671362,
+      "refocusing_fwhm_mm": 1.0140845070422535,
+      "spin_echo_fwhm_mm": 1.0093896713615023,
+      "excitation_inner_flip_rms_deg": 1.3301704655990165,
+      "refocusing_inner_efficiency_mean": 0.9338322485100711,
+      "outside_excitation_energy": 107.80925443809983,
+      "normalized_rf_energy": 0.007863338437664319,
+      "peak_dac": 2046.0,
+      "signed_area_dac": 307694.0,
+      "seed_tbw": 4.0,
+      "objective": 8.428910494962718,
+      "evaluations": 82
+    },
+    "prototype_blend_fraction": 0.1,
+    "selection": "0.1 conservative experimental alternative after B1 interpolation checks exposed losses; validation informed this selection and is not an independent success claim. Stock remains default.",
+    "stock": {
+      "excitation_fwhm_mm": 1.4131455399061033,
+      "refocusing_fwhm_mm": 0.8262910798122066,
+      "spin_echo_fwhm_mm": 0.8169014084507042,
+      "excitation_inner_flip_rms_deg": 12.68590104549438,
+      "refocusing_inner_efficiency_mean": 0.8895605142647329,
+      "outside_excitation_energy": 27.665808039089725,
+      "normalized_rf_energy": 0.006999774887598719,
+      "peak_dac": 2047.0,
+      "signed_area_dac": 307705.0
+    },
+    "candidates": [
+      {
+        "excitation_fwhm_mm": 1.5446009389671362,
+        "refocusing_fwhm_mm": 1.0140845070422535,
+        "spin_echo_fwhm_mm": 1.0093896713615023,
+        "excitation_inner_flip_rms_deg": 1.3293360344444267,
+        "refocusing_inner_efficiency_mean": 0.9338288107923053,
+        "outside_excitation_energy": 107.79802040575765,
+        "normalized_rf_energy": 0.007863192679054698,
+        "peak_dac": 2046.0,
+        "signed_area_dac": 307698.0,
+        "seed_tbw": 3.2,
+        "objective": 8.428910508728714,
+        "evaluations": 64
+      },
+      {
+        "excitation_fwhm_mm": 1.5446009389671362,
+        "refocusing_fwhm_mm": 1.0140845070422535,
+        "spin_echo_fwhm_mm": 1.0093896713615023,
+        "excitation_inner_flip_rms_deg": 1.33354024010205,
+        "refocusing_inner_efficiency_mean": 0.9337108479480326,
+        "outside_excitation_energy": 106.80951060548695,
+        "normalized_rf_energy": 0.007792318113170111,
+        "peak_dac": 2046.0,
+        "signed_area_dac": 307718.0,
+        "seed_tbw": 3.6,
+        "objective": 8.429078001097762,
+        "evaluations": 65
+      },
+      {
+        "excitation_fwhm_mm": 1.5446009389671362,
+        "refocusing_fwhm_mm": 1.0140845070422535,
+        "spin_echo_fwhm_mm": 1.0093896713615023,
+        "excitation_inner_flip_rms_deg": 1.3301704655990165,
+        "refocusing_inner_efficiency_mean": 0.9338322485100711,
+        "outside_excitation_energy": 107.80925443809983,
+        "normalized_rf_energy": 0.007863338437664319,
+        "peak_dac": 2046.0,
+        "signed_area_dac": 307694.0,
+        "seed_tbw": 4.0,
+        "objective": 8.428910494962718,
+        "evaluations": 82
+      },
+      {
+        "excitation_fwhm_mm": 1.5446009389671362,
+        "refocusing_fwhm_mm": 1.0140845070422535,
+        "spin_echo_fwhm_mm": 1.0093896713615023,
+        "excitation_inner_flip_rms_deg": 1.3418027520664217,
+        "refocusing_inner_efficiency_mean": 0.9336652148185469,
+        "outside_excitation_energy": 106.51370861156886,
+        "normalized_rf_energy": 0.007761630193889287,
+        "peak_dac": 2046.0,
+        "signed_area_dac": 307700.0,
+        "seed_tbw": 4.4,
+        "objective": 8.429273013245044,
+        "evaluations": 90
+      }
+    ],
+    "description": "Joint 90/180 finite-pulse cosine-basis design; amplitude-only symmetric research RF",
+    "duration_us": 1332,
+    "dwell_us": 2,
+    "active_samples": 666,
+    "calibration": "Area matched to the stock library; physical RF calibration still required",
+    "model_limits": "Isolated finite pulses, constant selection gradient, no relaxation/B0 in design; train/B1 checks reported separately"
+  },
+  "settings": {
+    "lambda_values": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "blend_definition": "w=round(palindrome((1-\u03bb)*stock+\u03bb*candidate) * stock_signed_area / mixed_signed_area)",
+    "active_points": 666,
+    "guard_points": 2,
+    "dwell_us": 2,
+    "phase_cases": {
+      "CPMG_phcor0_0": 0,
+      "nonCPMG_phcor0_200": 200
+    },
+    "b1_scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "df_hz": 0,
+    "spatial_grid": "Historical reduced-PE screening map: 401 z points from -2.5 to +2.5 mm; 8 y midpoints across one 35/136-mm phase voxel; not the exact raw-136-view protocol geometry.",
+    "map_overrides": {
+      "nav_on": 0,
+      "no_views": 16,
+      "views_per_seg": 8,
+      "max_shots": 1
+    },
+    "geometry_caveat": "This sweep omitted navigator and mapped only 16 phase-encode views without parse-time PPR rescaling; its PE step is about 8x the exact 136-view train. Use rf_train.json for exact protocol geometry.",
+    "rf_calibration": "Shared stock-derived calibration, rfcal=594; no candidate-specific renormalization.",
+    "relaxation": "T1=3 s, T2=0.2 s, generic water model assumptions; not measured.",
+    "physical_gradient_lag_us": 60,
+    "gating": "The mapped candidate train reports all 668 records gated; each in-memory replacement preserves event timing, gate span, multiplier, phase and all non-amplitude events.",
+    "signal_metric": "Complex coherent mean over y and nominal |z|<=0.5 mm, divided by 1-mm slice width; ratios use the same unmodified stock train at matching phase/B1.",
+    "training_vs_selection_checks": "All six \u03bb values use training B1 x0.8/1.0/1.2 at df=0. The B1 x0.9/1.1 and df=\u00b1100/\u00b1200 comparisons informed final \u03bb selection; they are selection evidence, not independent validation."
+  },
+  "blend_waveforms": {
+    "0.0": {
+      "sha256_i16_le": "f3dfa0ad0e5359b278095a3ef97754cc9335d4ad1ed1c12c6ab97028cbc4700c",
+      "peak_dac": 2047,
+      "signed_area_dac": 307704,
+      "matches_stock_exactly": false
+    },
+    "0.05": {
+      "sha256_i16_le": "1ba44c432649aaca7e263cbe74b0b2014b424d6332fa0222a17d9b4c74c57950",
+      "peak_dac": 2027,
+      "signed_area_dac": 307692,
+      "matches_stock_exactly": false
+    },
+    "0.1": {
+      "sha256_i16_le": "f7ddbfb660f9cbdc9a85523e43221afb3eb825aa9e6e10b6ab9f51833d9d7d1f",
+      "peak_dac": 2011,
+      "signed_area_dac": 307694,
+      "matches_stock_exactly": false
+    },
+    "0.2": {
+      "sha256_i16_le": "ea25e8ed2c59a86edd8ce46a874c9ef59e66177935109bb64be8259dab3c95b2",
+      "peak_dac": 2003,
+      "signed_area_dac": 307694,
+      "matches_stock_exactly": false
+    },
+    "0.35": {
+      "sha256_i16_le": "b8eef1c53efa2f7d8eeb293332212731cfc5cbafcfe94bd6c344300abab33bc4",
+      "peak_dac": 2006,
+      "signed_area_dac": 307718,
+      "matches_stock_exactly": false
+    },
+    "0.5": {
+      "sha256_i16_le": "f01a9ea5c60630e53a38dd6665faf8b8899aa3e1748cc0cdf713722235d7e07b",
+      "peak_dac": 2013,
+      "signed_area_dac": 307736,
+      "matches_stock_exactly": false
+    }
+  },
+  "conditions": {
+    "0.0": {
+      "CPMG_phcor0_0_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.683092041580491,
+          0.6443202608325217,
+          0.5909450656231104,
+          0.528468371376948,
+          0.48283569173029184,
+          0.4214055165659968,
+          0.3637899892648297,
+          0.3095676530320238
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6828386103664528,
+          0.6446500943735458,
+          0.5908756767231721,
+          0.5282452567784776,
+          0.48305634062543945,
+          0.4213780160192607,
+          0.36373297789225445,
+          0.30951160980184494
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0003711436497449,
+          0.9994883526056959,
+          1.0001174340096772,
+          1.0004223693362269,
+          0.9995432232710952,
+          1.0000652633637508,
+          1.0001567396305542,
+          1.0001810698804312
+        ],
+        "all8_mean_signal_ratio": 1.000033796638331,
+        "late_echoes_6_8_mean_signal_ratio": 1.0001284051224717,
+        "mean_of_echo_wise_ratios_all8": 1.0000431994683971,
+        "mean_of_echo_wise_ratios_late6_8": 1.0001343576249122
+      },
+      "CPMG_phcor0_0_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6115006870343179,
+          0.5761449929421697,
+          0.5493313598064112,
+          0.4666975414065418,
+          0.45477727653908423,
+          0.36018814298481067,
+          0.34480857463067666,
+          0.28157566543565515
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6112571239819427,
+          0.5761768691535033,
+          0.5496902127485251,
+          0.4664474140389765,
+          0.45466051997435314,
+          0.3602416338748422,
+          0.34474898800808473,
+          0.2817220426781541
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0003984625173588,
+          0.9999446763432548,
+          0.9993471724003969,
+          1.000536239155877,
+          1.0002567994351867,
+          0.9998515138590279,
+          1.0001728406019006,
+          0.9994804196323887
+        ],
+        "all8_mean_signal_ratio": 1.0000217935594495,
+        "late_echoes_6_8_mean_signal_ratio": 0.9998578294219006,
+        "mean_of_echo_wise_ratios_all8": 0.9999985154931739,
+        "mean_of_echo_wise_ratios_late6_8": 0.9998349246977724
+      },
+      "CPMG_phcor0_0_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.3753863752000274,
+          0.24844693302905232,
+          0.31297328242066896,
+          0.2511507237392489,
+          0.23812121671210784,
+          0.18763806959270196,
+          0.1852790671610501,
+          0.16157044095251186
+        ],
+        "stock_echoes_common_stock_units": [
+          0.37529657206263534,
+          0.2482088519506793,
+          0.3130093709080645,
+          0.251311195214241,
+          0.238393020301649,
+          0.1875043820852176,
+          0.18514868645481375,
+          0.16154896298396307
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0002392857917632,
+          1.0009591965657225,
+          0.9998847047700493,
+          0.9993614630862135,
+          0.9988598508916191,
+          1.0007129833766957,
+          1.0007041946056052,
+          1.0001329502099678
+        ],
+        "all8_mean_signal_ratio": 1.000073997800983,
+        "late_echoes_6_8_mean_signal_ratio": 1.0005345284469527,
+        "mean_of_echo_wise_ratios_all8": 1.0001068286622048,
+        "mean_of_echo_wise_ratios_late6_8": 1.000516709397423
+      },
+      "nonCPMG_phcor0_200_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6665974154188126,
+          0.5061860746887467,
+          0.30724862353496757,
+          0.16912315501034628,
+          0.08567196142131757,
+          0.03875438062812485,
+          0.03334000060158536,
+          0.05130813055736512
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6663494424409583,
+          0.5062123586040883,
+          0.3071492361525515,
+          0.16919699094202775,
+          0.08569131664024902,
+          0.0388106436659149,
+          0.033317063793072824,
+          0.051212107560940176
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0003721365428715,
+          0.9999480772942523,
+          1.0003235801060781,
+          0.9995636096642713,
+          0.9997741285851318,
+          0.9985503193846934,
+          1.0006884402735785,
+          1.0018750057554393
+        ],
+        "all8_mean_signal_ratio": 1.0001564002028434,
+        "late_echoes_6_8_mean_signal_ratio": 1.0005083254514149,
+        "mean_of_echo_wise_ratios_all8": 1.0001369122007895,
+        "mean_of_echo_wise_ratios_late6_8": 1.0003712551379038
+      },
+      "nonCPMG_phcor0_200_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6025202804259379,
+          0.440571280518014,
+          0.31521362755567195,
+          0.26262839718649417,
+          0.20540288971311912,
+          0.13683402805774358,
+          0.10810035138656485,
+          0.083268680685131
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6021812643485311,
+          0.44078197674444614,
+          0.3150700093588352,
+          0.262850887719698,
+          0.20517920190556455,
+          0.13694833768454914,
+          0.10791368254968434,
+          0.08344387929393092
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0005629801149218,
+          0.9995219944608708,
+          1.0004558294746269,
+          0.9991535484809125,
+          1.0010902070262342,
+          0.9991653084021446,
+          1.0017297976722699,
+          0.9979004019194412
+        ],
+        "all8_mean_signal_ratio": 1.0000790467670564,
+        "late_echoes_6_8_mean_signal_ratio": 0.9996867573842786,
+        "mean_of_echo_wise_ratios_all8": 0.9999475084439278,
+        "mean_of_echo_wise_ratios_late6_8": 0.9995985026646186
+      },
+      "nonCPMG_phcor0_200_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.3766413592317387,
+          0.2620416539918214,
+          0.12865318880209545,
+          0.020668532735885706,
+          0.09109690493767889,
+          0.08251027931261808,
+          0.053262800398208444,
+          0.02073355751195031
+        ],
+        "stock_echoes_common_stock_units": [
+          0.3764233212831107,
+          0.26230408243531755,
+          0.12844222612309045,
+          0.020541715185272997,
+          0.09128797843040526,
+          0.08243393544052598,
+          0.05341419691622904,
+          0.020765949817346422
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0005792360257721,
+          0.9989995258897243,
+          1.0016424713692118,
+          1.0061736592815593,
+          0.9979069150614169,
+          1.0009261218900216,
+          0.9971656127628759,
+          0.9984401240645852
+        ],
+        "all8_mean_signal_ratio": 0.9999950476603783,
+        "late_echoes_6_8_mean_signal_ratio": 0.9993139508923267,
+        "mean_of_echo_wise_ratios_all8": 1.0002292082931459,
+        "mean_of_echo_wise_ratios_late6_8": 0.9988439529058275
+      }
+    },
+    "0.05": {
+      "CPMG_phcor0_0_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6830430287862701,
+          0.6421660966616154,
+          0.5905176157097828,
+          0.5270392557018435,
+          0.4825889557236997,
+          0.42005008299224567,
+          0.3637157122176067,
+          0.3081955458081468
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6828386103664528,
+          0.6446500943735458,
+          0.5908756767231721,
+          0.5282452567784776,
+          0.48305634062543945,
+          0.4213780160192607,
+          0.36373297789225445,
+          0.30951160980184494
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.000299365643234,
+          0.9961467504098571,
+          0.9993940163261161,
+          0.9977169675237807,
+          0.9990324422589411,
+          0.9968485944293914,
+          0.9999525320064521,
+          0.9957479333504138
+        ],
+        "all8_mean_signal_ratio": 0.9982674480628904,
+        "late_echoes_6_8_mean_signal_ratio": 0.9975687851809993,
+        "mean_of_echo_wise_ratios_all8": 0.9981423252435233,
+        "mean_of_echo_wise_ratios_late6_8": 0.9975163532620858
+      },
+      "CPMG_phcor0_0_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.617257839357006,
+          0.5829897804740672,
+          0.5536830988253181,
+          0.47186692271681463,
+          0.4580949159839116,
+          0.36518540079562173,
+          0.3470440454149184,
+          0.28452072390361666
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6112571239819427,
+          0.5761768691535033,
+          0.5496902127485251,
+          0.4664474140389765,
+          0.45466051997435314,
+          0.3602416338748422,
+          0.34474898800808473,
+          0.2817220426781541
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0098170068529795,
+          1.0118243402075011,
+          1.0072638842464157,
+          1.0116186916568162,
+          1.0075537590326782,
+          1.0137234746234165,
+          1.0066571838835385,
+          1.009934193288027
+        ],
+        "all8_mean_signal_ratio": 1.0097938171709016,
+        "late_echoes_6_8_mean_signal_ratio": 1.0101726732751937,
+        "mean_of_echo_wise_ratios_all8": 1.0097990667239216,
+        "mean_of_echo_wise_ratios_late6_8": 1.0101049505983273
+      },
+      "CPMG_phcor0_0_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.3825594879433158,
+          0.2578563140461522,
+          0.3218790710849522,
+          0.25794194633207884,
+          0.24385187437215272,
+          0.19380128741982733,
+          0.19134620568564667,
+          0.16494075484743254
+        ],
+        "stock_echoes_common_stock_units": [
+          0.37529657206263534,
+          0.2482088519506793,
+          0.3130093709080645,
+          0.251311195214241,
+          0.238393020301649,
+          0.1875043820852176,
+          0.18514868645481375,
+          0.16154896298396307
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0193524706094792,
+          1.0388683240732686,
+          1.028336851868543,
+          1.0263846229062146,
+          1.0228985482192239,
+          1.0335827102523283,
+          1.0334732011849592,
+          1.0209954418822618
+        ],
+        "all8_mean_signal_ratio": 1.0274205890569894,
+        "late_echoes_6_8_mean_signal_ratio": 1.029738217924015,
+        "mean_of_echo_wise_ratios_all8": 1.027986521374535,
+        "mean_of_echo_wise_ratios_late6_8": 1.0293504511065164
+      },
+      "nonCPMG_phcor0_200_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6666797717557715,
+          0.5066703269833432,
+          0.3059927102433401,
+          0.16432683700927073,
+          0.07915053488344787,
+          0.0348080164735016,
+          0.03785608030472739,
+          0.05580870772357551
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6663494424409583,
+          0.5062123586040883,
+          0.3071492361525515,
+          0.16919699094202775,
+          0.08569131664024902,
+          0.0388106436659149,
+          0.033317063793072824,
+          0.051212107560940176
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0004957298585007,
+          1.0009046961645065,
+          0.9962346450093824,
+          0.9712160724275192,
+          0.9236704252747009,
+          0.8968677967088557,
+          1.1362369907458143,
+          1.0897561217758043
+        ],
+        "all8_mean_signal_ratio": 0.9964228245108191,
+        "late_echoes_6_8_mean_signal_ratio": 1.041616646506623,
+        "mean_of_echo_wise_ratios_all8": 1.0019228097456354,
+        "mean_of_echo_wise_ratios_late6_8": 1.0409536364101581
+      },
+      "nonCPMG_phcor0_200_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6081840056314736,
+          0.44575397371825287,
+          0.3166667671426299,
+          0.2638819356806828,
+          0.20920316690212995,
+          0.14021866564922997,
+          0.10922955819871265,
+          0.08577043592683574
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6021812643485311,
+          0.44078197674444614,
+          0.3150700093588352,
+          0.262850887719698,
+          0.20517920190556455,
+          0.13694833768454914,
+          0.10791368254968434,
+          0.08344387929393092
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0099683295351882,
+          1.0112799461777662,
+          1.00506794596872,
+          1.0039225584129825,
+          1.0196119536443926,
+          1.0238800121270095,
+          1.0121937794905893,
+          1.027881693092306
+        ],
+        "all8_mean_signal_ratio": 1.0113904658466089,
+        "late_echoes_6_8_mean_signal_ratio": 1.0210558514377868,
+        "mean_of_echo_wise_ratios_all8": 1.0142257773061192,
+        "mean_of_echo_wise_ratios_late6_8": 1.0213184949033016
+      },
+      "nonCPMG_phcor0_200_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.3837606813443014,
+          0.263884299846809,
+          0.13100979309593394,
+          0.01846960903480873,
+          0.0919641623789428,
+          0.08248172547604192,
+          0.05832715387310322,
+          0.017250276917182387
+        ],
+        "stock_echoes_common_stock_units": [
+          0.3764233212831107,
+          0.26230408243531755,
+          0.12844222612309045,
+          0.020541715185272997,
+          0.09128797843040526,
+          0.08243393544052598,
+          0.05341419691622904,
+          0.020765949817346422
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0194923099774476,
+          1.00602437215929,
+          1.0199900535076596,
+          0.8991269165317887,
+          1.0074071521810841,
+          1.0005797374013572,
+          1.0919784858804356,
+          0.8307001157622327
+        ],
+        "all8_mean_signal_ratio": 1.0111376468024704,
+        "late_echoes_6_8_mean_signal_ratio": 1.0092269741786033,
+        "mean_of_echo_wise_ratios_all8": 0.984412392925162,
+        "mean_of_echo_wise_ratios_late6_8": 0.9744194463480085
+      }
+    },
+    "0.1": {
+      "CPMG_phcor0_0_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.682822619019944,
+          0.6397888825858469,
+          0.5899594314492,
+          0.5254358983690389,
+          0.4822233518564559,
+          0.41856030044466525,
+          0.36351630650788536,
+          0.3068162444647095
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6828386103664528,
+          0.6446500943735458,
+          0.5908756767231721,
+          0.5282452567784776,
+          0.48305634062543945,
+          0.4213780160192607,
+          0.36373297789225445,
+          0.30951160980184494
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.9999765810745527,
+          0.9924591467058995,
+          0.9984493433897071,
+          0.9946817157875272,
+          0.9982755867195428,
+          0.9933130930720726,
+          0.9994043119608658,
+          0.9912915533641499
+        ],
+        "all8_mean_signal_ratio": 0.996231495934872,
+        "late_echoes_6_8_mean_signal_ratio": 0.9947655454248225,
+        "mean_of_echo_wise_ratios_all8": 0.9959814165092897,
+        "mean_of_echo_wise_ratios_late6_8": 0.9946696527990294
+      },
+      "CPMG_phcor0_0_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6228807536088763,
+          0.5895181645329434,
+          0.5578489752694915,
+          0.476879603268781,
+          0.4612909296372536,
+          0.3699779444300499,
+          0.34915833423655923,
+          0.28743781128926255
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6112571239819427,
+          0.5761768691535033,
+          0.5496902127485251,
+          0.4664474140389765,
+          0.45466051997435314,
+          0.3602416338748422,
+          0.34474898800808473,
+          0.2817220426781541
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0190159413623079,
+          1.0231548611089518,
+          1.014842473691084,
+          1.0223651989823932,
+          1.014583209607191,
+          1.0270271663230084,
+          1.0127900193527792,
+          1.0202886808457452
+        ],
+        "all8_mean_signal_ratio": 1.0192177702469338,
+        "late_echoes_6_8_mean_signal_ratio": 1.0201288846369734,
+        "mean_of_echo_wise_ratios_all8": 1.0192584439091825,
+        "mean_of_echo_wise_ratios_late6_8": 1.0200352888405109
+      },
+      "CPMG_phcor0_0_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.3898283933035431,
+          0.26741516481618155,
+          0.3307675631262353,
+          0.2646569467619291,
+          0.24970054204905365,
+          0.20001395016914902,
+          0.1973048358783123,
+          0.1686267912468359
+        ],
+        "stock_echoes_common_stock_units": [
+          0.37529657206263534,
+          0.2482088519506793,
+          0.3130093709080645,
+          0.251311195214241,
+          0.238393020301649,
+          0.1875043820852176,
+          0.18514868645481375,
+          0.16154896298396307
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0387209005428444,
+          1.0773796450632578,
+          1.0567337398450816,
+          1.0531044848054258,
+          1.0474322684997102,
+          1.066716137216708,
+          1.0656561472633796,
+          1.0438122791514017
+        ],
+        "all8_mean_signal_ratio": 1.0550357005360629,
+        "late_echoes_6_8_mean_signal_ratio": 1.0594223606371236,
+        "mean_of_echo_wise_ratios_all8": 1.0561944502984761,
+        "mean_of_echo_wise_ratios_late6_8": 1.058728187877163
+      },
+      "nonCPMG_phcor0_200_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6665980618899302,
+          0.5069447511737464,
+          0.30450043491634887,
+          0.15929290706147248,
+          0.07243705517293798,
+          0.03162192888566738,
+          0.04265534368579062,
+          0.060356193135748325
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6663494424409583,
+          0.5062123586040883,
+          0.3071492361525515,
+          0.16919699094202775,
+          0.08569131664024902,
+          0.0388106436659149,
+          0.033317063793072824,
+          0.051212107560940176
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0003731067111892,
+          1.0014468089472919,
+          0.9913761750822422,
+          0.9414641842894905,
+          0.8453255010311564,
+          0.8147746571242532,
+          1.280285200121968,
+          1.1785531978727313
+        ],
+        "all8_mean_signal_ratio": 0.9927164009613647,
+        "late_echoes_6_8_mean_signal_ratio": 1.0915653285636413,
+        "mean_of_echo_wise_ratios_all8": 1.0066998538975405,
+        "mean_of_echo_wise_ratios_late6_8": 1.0912043517063175
+      },
+      "nonCPMG_phcor0_200_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.613712960350807,
+          0.4509631761262254,
+          0.3181736528810125,
+          0.26479341687108365,
+          0.2126300402285829,
+          0.14351583809465707,
+          0.11010699013454824,
+          0.08765804008062195
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6021812643485311,
+          0.44078197674444614,
+          0.3150700093588352,
+          0.262850887719698,
+          0.20517920190556455,
+          0.13694833768454914,
+          0.10791368254968434,
+          0.08344387929393092
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0191498751040544,
+          1.0230980392097158,
+          1.0098506472529492,
+          1.0073902324174653,
+          1.0363138088744865,
+          1.0479560432871824,
+          1.0203246477466292,
+          1.0505029346951458
+        ],
+        "all8_mean_signal_ratio": 1.0219019443347348,
+        "late_echoes_6_8_mean_signal_ratio": 1.0395209735807678,
+        "mean_of_echo_wise_ratios_all8": 1.0268232785734537,
+        "mean_of_echo_wise_ratios_late6_8": 1.0395945419096524
+      },
+      "nonCPMG_phcor0_200_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.3909742504508927,
+          0.2658738883598163,
+          0.1330915256225834,
+          0.01642946543725538,
+          0.09274859747908802,
+          0.0825354519434075,
+          0.062484763243684814,
+          0.016242604962008415
+        ],
+        "stock_echoes_common_stock_units": [
+          0.3764233212831107,
+          0.26230408243531755,
+          0.12844222612309045,
+          0.020541715185272997,
+          0.09128797843040526,
+          0.08243393544052598,
+          0.05341419691622904,
+          0.020765949817346422
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0386557589423056,
+          1.0136094180897053,
+          1.0361975935782783,
+          0.799809815737012,
+          1.016000124811574,
+          1.0012314892202954,
+          1.1698156454861877,
+          0.7821749115679977
+        ],
+        "all8_mean_signal_ratio": 1.023915431890668,
+        "late_echoes_6_8_mean_signal_ratio": 1.0296827584752657,
+        "mean_of_echo_wise_ratios_all8": 0.9821868446791695,
+        "mean_of_echo_wise_ratios_late6_8": 0.9844073487581602
+      }
+    },
+    "0.2": {
+      "CPMG_phcor0_0_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6818498810296841,
+          0.6343245464817262,
+          0.5884215863599364,
+          0.5216892153958507,
+          0.48109724844210605,
+          0.4151722404784292,
+          0.3627219162056535,
+          0.3040553237144038
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6828386103664528,
+          0.6446500943735458,
+          0.5908756767231721,
+          0.5282452567784776,
+          0.48305634062543945,
+          0.4213780160192607,
+          0.36373297789225445,
+          0.30951160980184494
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.9985520307115644,
+          0.9839827094078786,
+          0.9958466891430606,
+          0.9875890198757123,
+          0.9959443815998836,
+          0.9852726641995774,
+          0.9972203188931072,
+          0.9823713039684219
+        ],
+        "all8_mean_signal_ratio": 0.9913135890343522,
+        "late_echoes_6_8_mean_signal_ratio": 0.9884223811276309,
+        "mean_of_echo_wise_ratios_all8": 0.9908473897249008,
+        "mean_of_echo_wise_ratios_late6_8": 0.9882880956870356
+      },
+      "CPMG_phcor0_0_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6338169865299428,
+          0.6017645811455166,
+          0.5657275555574044,
+          0.4865261521639169,
+          0.46736994940004506,
+          0.37903250251541776,
+          0.3531527524668243,
+          0.29317298483106635
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6112571239819427,
+          0.5761768691535033,
+          0.5496902127485251,
+          0.4664474140389765,
+          0.45466051997435314,
+          0.3602416338748422,
+          0.34474898800808473,
+          0.2817220426781541
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.036907320443216,
+          1.0444094745240393,
+          1.0291752380466999,
+          1.0430460916292328,
+          1.0279536684346573,
+          1.0521618460322217,
+          1.0243764731763114,
+          1.0406462413947286
+        ],
+        "all8_mean_signal_ratio": 1.0372073288972354,
+        "late_echoes_6_8_mean_signal_ratio": 1.039165986857398,
+        "mean_of_echo_wise_ratios_all8": 1.0373345442101383,
+        "mean_of_echo_wise_ratios_late6_8": 1.039061520201087
+      },
+      "CPMG_phcor0_0_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.40483497418663117,
+          0.28717001103521395,
+          0.348643695698735,
+          0.2780183419694501,
+          0.26184862751014215,
+          0.21276805903709187,
+          0.20892938659553592,
+          0.17700101519320918
+        ],
+        "stock_echoes_common_stock_units": [
+          0.37529657206263534,
+          0.2482088519506793,
+          0.3130093709080645,
+          0.251311195214241,
+          0.238393020301649,
+          0.1875043820852176,
+          0.18514868645481375,
+          0.16154896298396307
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0787068263417712,
+          1.1569692570524297,
+          1.1138442746531598,
+          1.1062712177722183,
+          1.0983904947335026,
+          1.1347364614678304,
+          1.1284410956192548,
+          1.09564934323212
+        ],
+        "all8_mean_signal_ratio": 1.1116051422534512,
+        "late_echoes_6_8_mean_signal_ratio": 1.1207341520545033,
+        "mean_of_echo_wise_ratios_all8": 1.1141261213590357,
+        "mean_of_echo_wise_ratios_late6_8": 1.1196089667730684
+      },
+      "nonCPMG_phcor0_200_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6659294515563349,
+          0.506842937666383,
+          0.300720966205448,
+          0.1483856576378859,
+          0.058528394163799596,
+          0.029374848619190194,
+          0.05277681999742122,
+          0.06911396176026648
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6663494424409583,
+          0.5062123586040883,
+          0.3071492361525515,
+          0.16919699094202775,
+          0.08569131664024902,
+          0.0388106436659149,
+          0.033317063793072824,
+          0.051212107560940176
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.9993697137599682,
+          1.0012456808917773,
+          0.9790711836772703,
+          0.8769993887700256,
+          0.6830142943130942,
+          0.7568761000732486,
+          1.5840777664325392,
+          1.3495629266579954
+        ],
+        "all8_mean_signal_ratio": 0.9858627651747736,
+        "late_echoes_6_8_mean_signal_ratio": 1.2264136309304343,
+        "mean_of_echo_wise_ratios_all8": 1.0287771318219898,
+        "mean_of_echo_wise_ratios_late6_8": 1.2301722643879278
+      },
+      "nonCPMG_phcor0_200_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6244631885316487,
+          0.4615362070962912,
+          0.32145606499877055,
+          0.2657137051515081,
+          0.2183253417618102,
+          0.1498393387122106,
+          0.1112910118710534,
+          0.08967186501447012
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6021812643485311,
+          0.44078197674444614,
+          0.3150700093588352,
+          0.262850887719698,
+          0.20517920190556455,
+          0.13694833768454914,
+          0.10791368254968434,
+          0.08344387929393092
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0370020216540998,
+          1.047085024903089,
+          1.0202686877527027,
+          1.0108914124530672,
+          1.0640715030283443,
+          1.0941303943196081,
+          1.0312965811338533,
+          1.074636819060163
+        ],
+        "all8_mean_signal_ratio": 1.0408135624646382,
+        "late_echoes_6_8_mean_signal_ratio": 1.0685224240621354,
+        "mean_of_echo_wise_ratios_all8": 1.0474228055381158,
+        "mean_of_echo_wise_ratios_late6_8": 1.0666879315045412
+      },
+      "nonCPMG_phcor0_200_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.4058642743108443,
+          0.2705185071761499,
+          0.13657573934782863,
+          0.013342387667220873,
+          0.09373219173403344,
+          0.083169994424991,
+          0.06826145490459531,
+          0.02246484634994379
+        ],
+        "stock_echoes_common_stock_units": [
+          0.3764233212831107,
+          0.26230408243531755,
+          0.12844222612309045,
+          0.020541715185272997,
+          0.09128797843040526,
+          0.08243393544052598,
+          0.05341419691622904,
+          0.020765949817346422
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0782123512628774,
+          1.0313164197238827,
+          1.0633242934994256,
+          0.64952646587109,
+          1.0267747555116642,
+          1.0089290773336435,
+          1.2779646394693838,
+          1.0818116458693465
+        ],
+        "all8_mean_signal_ratio": 1.0563105788001654,
+        "late_echoes_6_8_mean_signal_ratio": 1.1103490392787074,
+        "mean_of_echo_wise_ratios_all8": 1.0272324560676642,
+        "mean_of_echo_wise_ratios_late6_8": 1.1229017875574578
+      }
+    },
+    "0.35": {
+      "CPMG_phcor0_0_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6790851052947798,
+          0.6245152285436838,
+          0.5850696776733123,
+          0.5148717664577427,
+          0.4783639910195151,
+          0.4092482424507354,
+          0.3605490721512285,
+          0.3000630161528747
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6828386103664528,
+          0.6446500943735458,
+          0.5908756767231721,
+          0.5282452567784776,
+          0.48305634062543945,
+          0.4213780160192607,
+          0.36373297789225445,
+          0.30951160980184494
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.994503086066474,
+          0.9687662097537912,
+          0.9901739075095151,
+          0.97468317954752,
+          0.9902861235609723,
+          0.9712140332257606,
+          0.9912465849000662,
+          0.9694725711419373
+        ],
+        "all8_mean_signal_ratio": 0.9819788066018682,
+        "late_echoes_6_8_mean_signal_ratio": 0.9773782554146798,
+        "mean_of_echo_wise_ratios_all8": 0.9812932119632546,
+        "mean_of_echo_wise_ratios_late6_8": 0.9773110630892546
+      },
+      "CPMG_phcor0_0_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6491172450629488,
+          0.6177034446524332,
+          0.5762729369561207,
+          0.49967829797100444,
+          0.4754702037672436,
+          0.39105334653635826,
+          0.35860020813725685,
+          0.30112683351703434
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6112571239819427,
+          0.5761768691535033,
+          0.5496902127485251,
+          0.4664474140389765,
+          0.45466051997435314,
+          0.3602416338748422,
+          0.34474898800808473,
+          0.2817220426781541
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0619381265192822,
+          1.0720726181874312,
+          1.0483594642783949,
+          1.0712425086555442,
+          1.0457697180174437,
+          1.0855306820871817,
+          1.0401776962688207,
+          1.0688792068040225
+        ],
+        "all8_mean_signal_ratio": 1.061476297766686,
+        "late_echoes_6_8_mean_signal_ratio": 1.0649304766530665,
+        "mean_of_echo_wise_ratios_all8": 1.0617462526022652,
+        "mean_of_echo_wise_ratios_late6_8": 1.0648625283866748
+      },
+      "CPMG_phcor0_0_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.4280599773767055,
+          0.3175895567923486,
+          0.37496242722247936,
+          0.29755271433048647,
+          0.28077574043487746,
+          0.23239798482576396,
+          0.22524843518707546,
+          0.19042669172424315
+        ],
+        "stock_echoes_common_stock_units": [
+          0.37529657206263534,
+          0.2482088519506793,
+          0.3130093709080645,
+          0.251311195214241,
+          0.238393020301649,
+          0.1875043820852176,
+          0.18514868645481375,
+          0.16154896298396307
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.1405912263575488,
+          1.2795255056232069,
+          1.197927161524539,
+          1.1840010313779492,
+          1.1777850713900926,
+          1.23942695227327,
+          1.2165813298494463,
+          1.1787552715095222
+        ],
+        "all8_mean_signal_ratio": 1.197198702553181,
+        "late_echoes_6_8_mean_signal_ratio": 1.213161076696455,
+        "mean_of_echo_wise_ratios_all8": 1.2018241937381968,
+        "mean_of_echo_wise_ratios_late6_8": 1.211587851210746
+      },
+      "nonCPMG_phcor0_200_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6636888905105144,
+          0.5050520704267342,
+          0.29309860574330265,
+          0.13027491286422482,
+          0.038649870494830374,
+          0.03888107359660858,
+          0.06775307748613768,
+          0.07957349809344866
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6663494424409583,
+          0.5062123586040883,
+          0.3071492361525515,
+          0.16919699094202775,
+          0.08569131664024902,
+          0.0388106436659149,
+          0.033317063793072824,
+          0.051212107560940176
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.9960072722193661,
+          0.9977079023108923,
+          0.9542547115361526,
+          0.7699599865157244,
+          0.4510360210368925,
+          1.0018147065866763,
+          2.0335848893210295,
+          1.553802447961347
+        ],
+        "all8_mean_signal_ratio": 0.9779502141564119,
+        "late_echoes_6_8_mean_signal_ratio": 1.5097124083258073,
+        "mean_of_echo_wise_ratios_all8": 1.0947709921860103,
+        "mean_of_echo_wise_ratios_late6_8": 1.5297340146230176
+      },
+      "nonCPMG_phcor0_200_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6395015506229722,
+          0.4773768170350307,
+          0.3269887808539856,
+          0.2649049329755714,
+          0.22318655101624854,
+          0.1576994145648732,
+          0.11163675549021632,
+          0.08831117335882005
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6021812643485311,
+          0.44078197674444614,
+          0.3150700093588352,
+          0.262850887719698,
+          0.20517920190556455,
+          0.13694833768454914,
+          0.10791368254968434,
+          0.08344387929393092
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0619751700757678,
+          1.083022542257442,
+          1.0378289622658943,
+          1.007814488563051,
+          1.087764007966909,
+          1.151524854052064,
+          1.0345004716044033,
+          1.0583301508280085
+        ],
+        "all8_mean_signal_ratio": 1.062773239529385,
+        "late_echoes_6_8_mean_signal_ratio": 1.089372271189504,
+        "mean_of_echo_wise_ratios_all8": 1.0653450809516924,
+        "mean_of_echo_wise_ratios_late6_8": 1.081451825494825
+      },
+      "nonCPMG_phcor0_200_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.42889441739480794,
+          0.27922014433428294,
+          0.13981372806094533,
+          0.014055140970084003,
+          0.09304377142392033,
+          0.08597074457389765,
+          0.07126434142882407,
+          0.03548109112213274
+        ],
+        "stock_echoes_common_stock_units": [
+          0.3764233212831107,
+          0.26230408243531755,
+          0.12844222612309045,
+          0.020541715185272997,
+          0.09128797843040526,
+          0.08243393544052598,
+          0.05341419691622904,
+          0.020765949817346422
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.1393938503407268,
+          1.064490273052219,
+          1.0885339835745076,
+          0.6842243134672891,
+          1.0192335620056876,
+          1.0429047711294022,
+          1.334183523166882,
+          1.7086187453123054
+        ],
+        "all8_mean_signal_ratio": 1.108273968903718,
+        "late_echoes_6_8_mean_signal_ratio": 1.2305162757370682,
+        "mean_of_echo_wise_ratios_all8": 1.1351978777561276,
+        "mean_of_echo_wise_ratios_late6_8": 1.3619023465361966
+      }
+    },
+    "0.5": {
+      "CPMG_phcor0_0_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6748018512992638,
+          0.6129466882822496,
+          0.5804611810994261,
+          0.506813611142548,
+          0.4742776660725324,
+          0.4025534149300851,
+          0.3572196114635337,
+          0.2963177573826538
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6828386103664528,
+          0.6446500943735458,
+          0.5908756767231721,
+          0.5282452567784776,
+          0.48305634062543945,
+          0.4213780160192607,
+          0.36373297789225445,
+          0.30951160980184494
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.9882303681350475,
+          0.9508207531992922,
+          0.9823744722722354,
+          0.9594286075247864,
+          0.9818268102194025,
+          0.9553260958722746,
+          0.9820930000175839,
+          0.9573720274091234
+        ],
+        "all8_mean_signal_ratio": 0.9704552001010035,
+        "late_echoes_6_8_mean_signal_ratio": 0.9647989911715933,
+        "mean_of_echo_wise_ratios_all8": 0.9696840168312182,
+        "mean_of_echo_wise_ratios_late6_8": 0.9649303744329939
+      },
+      "CPMG_phcor0_0_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.662911126987715,
+          0.6305997599093729,
+          0.585329778214236,
+          0.5110073420726159,
+          0.48226168052713586,
+          0.4011611933298691,
+          0.36349242372387564,
+          0.30776493644129
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6112571239819427,
+          0.5761768691535033,
+          0.5496902127485251,
+          0.4664474140389765,
+          0.45466051997435314,
+          0.3602416338748422,
+          0.34474898800808473,
+          0.2817220426781541
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.084504541508294,
+          1.0944551815067232,
+          1.0648357286325114,
+          1.09553044285913,
+          1.0607071855597658,
+          1.113589201267179,
+          1.0543683560148736,
+          1.092441803685514
+        ],
+        "all8_mean_signal_ratio": 1.0821914878879064,
+        "late_echoes_6_8_mean_signal_ratio": 1.0868600272522886,
+        "mean_of_echo_wise_ratios_all8": 1.0825540551292487,
+        "mean_of_echo_wise_ratios_late6_8": 1.0867997869891888
+      },
+      "CPMG_phcor0_0_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.4518802490197971,
+          0.3483164091671067,
+          0.40019648822360715,
+          0.31651465847950305,
+          0.3003489582479183,
+          0.2523538521960706,
+          0.2404670925185492,
+          0.2019850946038634
+        ],
+        "stock_echoes_common_stock_units": [
+          0.37529657206263534,
+          0.2482088519506793,
+          0.3130093709080645,
+          0.251311195214241,
+          0.238393020301649,
+          0.1875043820852176,
+          0.18514868645481375,
+          0.16154896298396307
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.204061754511257,
+          1.4033198511240825,
+          1.2785447511127415,
+          1.259453078521538,
+          1.2598898989067455,
+          1.3458557575544021,
+          1.2987782798947165,
+          1.250302638116683
+        ],
+        "all8_mean_signal_ratio": 1.2813894304782982,
+        "late_echoes_6_8_mean_signal_ratio": 1.30064282484346,
+        "mean_of_echo_wise_ratios_all8": 1.2875257512177707,
+        "mean_of_echo_wise_ratios_late6_8": 1.2983122251886006
+      },
+      "nonCPMG_phcor0_200_b1_0.8": {
+        "b1_scale": 0.8,
+        "candidate_echoes_common_stock_units": [
+          0.6600185299962987,
+          0.501331633746907,
+          0.2831693792373302,
+          0.11042162947238385,
+          0.02788445603812971,
+          0.05662996082763008,
+          0.08059381821920582,
+          0.08468457351034703
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6663494424409583,
+          0.5062123586040883,
+          0.3071492361525515,
+          0.16919699094202775,
+          0.08569131664024902,
+          0.0388106436659149,
+          0.033317063793072824,
+          0.051212107560940176
+        ],
+        "candidate_to_stock_echo_ratios": [
+          0.990499110464521,
+          0.9903583451209288,
+          0.9219276687267708,
+          0.6526217095091117,
+          0.3254058536081874,
+          1.459134801141287,
+          2.4189952247821616,
+          1.6536045389183813
+        ],
+        "all8_mean_signal_ratio": 0.9713633363767932,
+        "late_echoes_6_8_mean_signal_ratio": 1.7991623590592334,
+        "mean_of_echo_wise_ratios_all8": 1.1765684065339186,
+        "mean_of_echo_wise_ratios_late6_8": 1.8439115216139434
+      },
+      "nonCPMG_phcor0_200_b1_1.0": {
+        "b1_scale": 1.0,
+        "candidate_echoes_common_stock_units": [
+          0.6530763126275103,
+          0.49285248665640724,
+          0.3332245434415828,
+          0.26186629225502983,
+          0.22308456683518982,
+          0.16250370103703543,
+          0.1104297667457268,
+          0.08259264918867802
+        ],
+        "stock_echoes_common_stock_units": [
+          0.6021812643485311,
+          0.44078197674444614,
+          0.3150700093588352,
+          0.262850887719698,
+          0.20517920190556455,
+          0.13694833768454914,
+          0.10791368254968434,
+          0.08344387929393092
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.0845178209488797,
+          1.1181321212281559,
+          1.0576206352349813,
+          0.9962541672458868,
+          1.087266958655324,
+          1.186605867472092,
+          1.0233157106364528,
+          0.9897987711926187
+        ],
+        "all8_mean_signal_ratio": 1.076709728371448,
+        "late_echoes_6_8_mean_signal_ratio": 1.0829111431820027,
+        "mean_of_echo_wise_ratios_all8": 1.067939006576799,
+        "mean_of_echo_wise_ratios_late6_8": 1.0665734497670545
+      },
+      "nonCPMG_phcor0_200_b1_1.2": {
+        "b1_scale": 1.2,
+        "candidate_echoes_common_stock_units": [
+          0.45249388890905073,
+          0.2902891309761509,
+          0.14095314413102605,
+          0.019353807748847866,
+          0.08911599510342633,
+          0.0907399195868131,
+          0.07006729655388393,
+          0.04045036885659767
+        ],
+        "stock_echoes_common_stock_units": [
+          0.3764233212831107,
+          0.26230408243531755,
+          0.12844222612309045,
+          0.020541715185272997,
+          0.09128797843040526,
+          0.08243393544052598,
+          0.05341419691622904,
+          0.020765949817346422
+        ],
+        "candidate_to_stock_echo_ratios": [
+          1.2020878179562282,
+          1.1066893365936623,
+          1.0974050231420467,
+          0.9421709713278091,
+          0.9762073455418363,
+          1.100759281986236,
+          1.3117729105573261,
+          1.9479180683952275
+        ],
+        "all8_mean_signal_ratio": 1.152421883857591,
+        "late_echoes_6_8_mean_signal_ratio": 1.2850542058763585,
+        "mean_of_echo_wise_ratios_all8": 1.2106263444375465,
+        "mean_of_echo_wise_ratios_late6_8": 1.4534834203129299
+      }
+    }
+  },
+  "heldout_checks_for_lambda_0p1_and_0p2": {
+    "0.1": {
+      "CPMG_phcor0_0": {
+        "b1_0.9_df_+0": {
+          "b1_scale": 0.9,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0090774374407285,
+            1.0055770972886984,
+            1.0056227116723,
+            1.0080430002243068,
+            1.004551773285769,
+            1.0087957523058737,
+            1.005740886749873,
+            1.00508172363604
+          ],
+          "all8_mean_signal_ratio": 1.0066772790502059,
+          "late_echoes_6_8_mean_signal_ratio": 1.0067099721481911
+        },
+        "b1_1.1_df_+0": {
+          "b1_scale": 1.1,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0292794315905958,
+            1.0468277511778852,
+            1.0309869970844272,
+            1.034507956484859,
+            1.0294308753516346,
+            1.0465984622632278,
+            1.0339994626509663,
+            1.0247277822088194
+          ],
+          "all8_mean_signal_ratio": 1.0345250495677571,
+          "late_echoes_6_8_mean_signal_ratio": 1.0356982157551218
+        },
+        "b1_1.0_df_-100": {
+          "b1_scale": 1.0,
+          "df_hz": -100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0181412228159847,
+            1.0179020959668799,
+            1.0191303221368624,
+            1.0160800976956539,
+            1.0252510995939288,
+            1.0081202393840376,
+            1.0199768259151585,
+            1.0189695525725024
+          ],
+          "all8_mean_signal_ratio": 1.0179382565490653,
+          "late_echoes_6_8_mean_signal_ratio": 1.0149484559347275
+        },
+        "b1_1.0_df_+100": {
+          "b1_scale": 1.0,
+          "df_hz": 100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0194545711625644,
+            1.0195767382394996,
+            1.021111538102459,
+            1.0193605616039634,
+            1.027318665807677,
+            1.0078838183944534,
+            1.0264312661511616,
+            1.0198204626783869
+          ],
+          "all8_mean_signal_ratio": 1.0200287028629629,
+          "late_echoes_6_8_mean_signal_ratio": 1.0172384516850688
+        },
+        "b1_1.0_df_-200": {
+          "b1_scale": 1.0,
+          "df_hz": -200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0178681400043905,
+            1.0211990787577099,
+            1.0252933136823414,
+            1.017852600992349,
+            1.01621113163896,
+            1.0244294719077027,
+            1.0311698261491653,
+            1.023793437981503
+          ],
+          "all8_mean_signal_ratio": 1.0214802727658112,
+          "late_echoes_6_8_mean_signal_ratio": 1.026436974681817
+        },
+        "b1_1.0_df_+200": {
+          "b1_scale": 1.0,
+          "df_hz": 200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0195970824715672,
+            1.0216803415199305,
+            1.0260883096269307,
+            1.018877567408881,
+            1.0186098784332147,
+            1.0295704479583159,
+            1.0346489241264913,
+            1.025112338992923
+          ],
+          "all8_mean_signal_ratio": 1.0233672527848352,
+          "late_echoes_6_8_mean_signal_ratio": 1.0298803657864184
+        }
+      },
+      "nonCPMG_phcor0_200": {
+        "b1_0.9_df_+0": {
+          "b1_scale": 0.9,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0093235829611948,
+            1.0145780433101974,
+            1.01005523064312,
+            0.9889303631000191,
+            0.9865578816378502,
+            0.9984279995358186,
+            0.9743173592974466,
+            0.9134234224878531
+          ],
+          "all8_mean_signal_ratio": 1.0012127056740763,
+          "late_echoes_6_8_mean_signal_ratio": 0.973644472849763
+        },
+        "b1_1.1_df_+0": {
+          "b1_scale": 1.1,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.029333491630171,
+            1.0230147228449684,
+            1.0079884950256752,
+            1.0526355390925186,
+            1.0873832881686156,
+            0.8182235032202195,
+            0.929723932618643,
+            0.9701687227902737
+          ],
+          "all8_mean_signal_ratio": 1.0192931532370626,
+          "late_echoes_6_8_mean_signal_ratio": 0.9384582304393934
+        },
+        "b1_1.0_df_-100": {
+          "b1_scale": 1.0,
+          "df_hz": -100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0188285857224961,
+            1.023193687105161,
+            1.045770381584846,
+            1.0530046915026197,
+            1.0203220431048017,
+            1.0131548171576759,
+            1.0529166324867771,
+            0.9829164767096824
+          ],
+          "all8_mean_signal_ratio": 1.027074050957265,
+          "late_echoes_6_8_mean_signal_ratio": 1.017117979281629
+        },
+        "b1_1.0_df_+100": {
+          "b1_scale": 1.0,
+          "df_hz": 100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.019597967549081,
+            1.0248805722974474,
+            1.0117222712748413,
+            1.000680273739471,
+            1.0410768966670367,
+            1.0550895109390879,
+            0.994261720843169,
+            1.0149162047893379
+          ],
+          "all8_mean_signal_ratio": 1.0200608889989171,
+          "late_echoes_6_8_mean_signal_ratio": 1.0239453354910713
+        },
+        "b1_1.0_df_-200": {
+          "b1_scale": 1.0,
+          "df_hz": -200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0191553787294543,
+            1.0178501285750743,
+            1.0459094323323856,
+            1.0707472719383653,
+            1.0446743034443218,
+            1.0073951945860862,
+            1.0189800285152015,
+            1.115191109387592
+          ],
+          "all8_mean_signal_ratio": 1.0313080431172137,
+          "late_echoes_6_8_mean_signal_ratio": 1.03311927519838
+        },
+        "b1_1.0_df_+200": {
+          "b1_scale": 1.0,
+          "df_hz": 200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0202818576921364,
+            1.0236716477006569,
+            1.0415363503236594,
+            1.0481815223934021,
+            1.0309929814454708,
+            1.0383026908380995,
+            1.0180017430293655,
+            1.0708735424200997
+          ],
+          "all8_mean_signal_ratio": 1.0306466764669324,
+          "late_echoes_6_8_mean_signal_ratio": 1.0410886812518112
+        }
+      }
+    },
+    "0.2": {
+      "CPMG_phcor0_0": {
+        "b1_0.9_df_+0": {
+          "b1_scale": 0.9,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0167267678284653,
+            1.0096151626697136,
+            1.0105845246669738,
+            1.0136563800335483,
+            1.0084707426798678,
+            1.0158517458386636,
+            1.0105688673645081,
+            1.0072406505611633
+          ],
+          "all8_mean_signal_ratio": 1.0118799969977672,
+          "late_echoes_6_8_mean_signal_ratio": 1.0116093876398982
+        },
+        "b1_1.1_df_+0": {
+          "b1_scale": 1.1,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0582557420097398,
+            1.0923393357723918,
+            1.0612423321041276,
+            1.0687460952913637,
+            1.0590610134437035,
+            1.0919109530097582,
+            1.065528476043098,
+            1.0476802365680575
+          ],
+          "all8_mean_signal_ratio": 1.0681794366039412,
+          "late_echoes_6_8_mean_signal_ratio": 1.069546722013945
+        },
+        "b1_1.0_df_-100": {
+          "b1_scale": 1.0,
+          "df_hz": -100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0350455730210446,
+            1.0354575314809493,
+            1.0381611946386238,
+            1.0311126330248568,
+            1.0485969125831616,
+            1.0157245823836052,
+            1.0410641229673687,
+            1.0373289266933814
+          ],
+          "all8_mean_signal_ratio": 1.0352173279150705,
+          "late_echoes_6_8_mean_signal_ratio": 1.02987858349087
+        },
+        "b1_1.0_df_+100": {
+          "b1_scale": 1.0,
+          "df_hz": 100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0376222931816514,
+            1.0389893899890557,
+            1.0424083865915263,
+            1.0376087118128676,
+            1.0525862538892412,
+            1.0160045055473372,
+            1.0545335262774256,
+            1.0385189766538299
+          ],
+          "all8_mean_signal_ratio": 1.039518678785127,
+          "late_echoes_6_8_mean_signal_ratio": 1.034797043362088
+        },
+        "b1_1.0_df_-200": {
+          "b1_scale": 1.0,
+          "df_hz": -200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0346132975878313,
+            1.0441711709398875,
+            1.0500049307299286,
+            1.0368585516556585,
+            1.033953270718059,
+            1.0487771838984308,
+            1.0633387585013612,
+            1.0428075381582387
+          ],
+          "all8_mean_signal_ratio": 1.0429410109863873,
+          "late_echoes_6_8_mean_signal_ratio": 1.0517389142127147
+        },
+        "b1_1.0_df_+200": {
+          "b1_scale": 1.0,
+          "df_hz": 200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0380465038868272,
+            1.0450719878447365,
+            1.0514952897718441,
+            1.038768631314742,
+            1.0392526801078357,
+            1.059907588982671,
+            1.0683452322019962,
+            1.0436512039055748
+          ],
+          "all8_mean_signal_ratio": 1.046496289588289,
+          "late_echoes_6_8_mean_signal_ratio": 1.0577754667892185
+        }
+      },
+      "nonCPMG_phcor0_200": {
+        "b1_0.9_df_+0": {
+          "b1_scale": 0.9,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0171455133783152,
+            1.0283106480969164,
+            1.0188224380392594,
+            0.9747508764199221,
+            0.9627929484928877,
+            0.9825470567947306,
+            0.9302801901985933,
+            0.8052553039968577
+          ],
+          "all8_mean_signal_ratio": 0.997980085030193,
+          "late_echoes_6_8_mean_signal_ratio": 0.930271417523239
+        },
+        "b1_1.1_df_+0": {
+          "b1_scale": 1.1,
+          "df_hz": 0.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0580891374046812,
+            1.0491858393946343,
+            1.0136569053083762,
+            1.097892799790883,
+            1.197010559032115,
+            0.7730316853059883,
+            0.8636837133318243,
+            0.9059375855659358
+          ],
+          "all8_mean_signal_ratio": 1.0387204750566323,
+          "late_echoes_6_8_mean_signal_ratio": 0.8753777226511642
+        },
+        "b1_1.0_df_-100": {
+          "b1_scale": 1.0,
+          "df_hz": -100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.036291927745497,
+            1.0448852076553938,
+            1.0898760560323764,
+            1.1054840271474722,
+            1.034180388542018,
+            1.0162350697263405,
+            1.0949829355733403,
+            0.9639149655004792
+          ],
+          "all8_mean_signal_ratio": 1.0515264463822807,
+          "late_echoes_6_8_mean_signal_ratio": 1.0261230900718665
+        },
+        "b1_1.0_df_+100": {
+          "b1_scale": 1.0,
+          "df_hz": 100.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0380399254665205,
+            1.0503932313850544,
+            1.024977582442279,
+            0.9975544877302219,
+            1.0724643878446358,
+            1.1161081485057176,
+            0.9910580252633866,
+            1.015663186467475
+          ],
+          "all8_mean_signal_ratio": 1.0387140280218488,
+          "late_echoes_6_8_mean_signal_ratio": 1.0475736008645302
+        },
+        "b1_1.0_df_-200": {
+          "b1_scale": 1.0,
+          "df_hz": -200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.037271452749645,
+            1.0342603291689207,
+            1.0869596764232135,
+            1.1432990910738865,
+            1.0858895818659462,
+            1.013660905665705,
+            1.0240020401787713,
+            1.2123751233324205
+          ],
+          "all8_mean_signal_ratio": 1.059838568251291,
+          "late_echoes_6_8_mean_signal_ratio": 1.0569127251245063
+        },
+        "b1_1.0_df_+200": {
+          "b1_scale": 1.0,
+          "df_hz": 200.0,
+          "candidate_to_stock_echo_ratios": [
+            1.0393088865229685,
+            1.0460088003114687,
+            1.0814019527439374,
+            1.0952427623290277,
+            1.0545055563905017,
+            1.0661117703444343,
+            1.0210591181787612,
+            1.1253661648507611
+          ],
+          "all8_mean_signal_ratio": 1.057904353346965,
+          "late_echoes_6_8_mean_signal_ratio": 1.068450877561329
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Generic T1/T2 and linear RF calibration; no scanner RF-chain or transmit-map validation.",
+    "No diffusion-driven molecular motion, spatial B1 map, or inter-slice RF cross-talk.",
+    "v184_phase_on=0; this evaluates pulse shape only, not the v1.84 phase law.",
+    "A selected blend remains an unvalidated research waveform and is not installed by this script."
+  ],
+  "event_checks": {
+    "CPMG_phcor0_0": {
+      "rf_events": 9,
+      "adc_events": 8,
+      "gradient_mapper_issues": {
+        "S": 0,
+        "P": 0,
+        "R": 0
+      },
+      "center_slice_frequency_hz": 0
+    },
+    "nonCPMG_phcor0_200": {
+      "rf_events": 9,
+      "adc_events": 8,
+      "gradient_mapper_issues": {
+        "S": 0,
+        "P": 0,
+        "R": 0
+      },
+      "center_slice_frequency_hz": 0
+    }
+  },
+  "summary_by_lambda": [
+    {
+      "lambda": 0.0,
+      "minimum_CPMG_late_ratio_over_B1": 0.9998578294219006,
+      "minimum_nonCPMG_late_ratio_over_B1": 0.9993139508923267,
+      "mean_nonCPMG_late_ratio_over_B1": 0.9998363445760067,
+      "minimum_all8_mean_ratio_over_all_phase_B1": 0.9999950476603783,
+      "mean_all8_mean_ratio_over_all_phase_B1": 1.000060013771507
+    },
+    {
+      "lambda": 0.05,
+      "minimum_CPMG_late_ratio_over_B1": 0.9975687851809993,
+      "minimum_nonCPMG_late_ratio_over_B1": 1.0092269741786033,
+      "mean_nonCPMG_late_ratio_over_B1": 1.0239664907076709,
+      "minimum_all8_mean_ratio_over_all_phase_B1": 0.9964228245108191,
+      "mean_all8_mean_ratio_over_all_phase_B1": 1.0090721319084466
+    },
+    {
+      "lambda": 0.1,
+      "minimum_CPMG_late_ratio_over_B1": 0.9947655454248225,
+      "minimum_nonCPMG_late_ratio_over_B1": 1.0296827584752657,
+      "mean_nonCPMG_late_ratio_over_B1": 1.0535896868732249,
+      "minimum_all8_mean_ratio_over_all_phase_B1": 0.9927164009613647,
+      "mean_all8_mean_ratio_over_all_phase_B1": 1.0181697906507727
+    },
+    {
+      "lambda": 0.2,
+      "minimum_CPMG_late_ratio_over_B1": 0.9884223811276309,
+      "minimum_nonCPMG_late_ratio_over_B1": 1.0685224240621354,
+      "mean_nonCPMG_late_ratio_over_B1": 1.1350950314237591,
+      "minimum_all8_mean_ratio_over_all_phase_B1": 0.9858627651747736,
+      "mean_all8_mean_ratio_over_all_phase_B1": 1.037185494437436
+    },
+    {
+      "lambda": 0.35,
+      "minimum_CPMG_late_ratio_over_B1": 0.9773782554146798,
+      "minimum_nonCPMG_late_ratio_over_B1": 1.089372271189504,
+      "mean_nonCPMG_late_ratio_over_B1": 1.2765336517507933,
+      "minimum_all8_mean_ratio_over_all_phase_B1": 0.9779502141564119,
+      "mean_all8_mean_ratio_over_all_phase_B1": 1.0649418715852084
+    },
+    {
+      "lambda": 0.5,
+      "minimum_CPMG_late_ratio_over_B1": 0.9647989911715933,
+      "minimum_nonCPMG_late_ratio_over_B1": 1.0829111431820027,
+      "mean_nonCPMG_late_ratio_over_B1": 1.3890425693725315,
+      "minimum_all8_mean_ratio_over_all_phase_B1": 0.9704552001010035,
+      "mean_all8_mean_ratio_over_all_phase_B1": 1.08908851117884
+    }
+  ],
+  "blend_nomination": {
+    "rule": "Final selected blend fraction is read from rf_design.npz; performance is mixed and stock remains protocol default.",
+    "eligible_lambdas": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "note": "Earlier \u03bb=.2 checks informed the change to \u03bb=.1 and are selection evidence, not independent validation. No waveform or library is written."
+  }
+}

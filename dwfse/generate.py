@@ -140,7 +140,7 @@ def read_ppr(path):
         kw, name = head[0], (head[1].strip() if len(head) > 1 else '')
         vals = [_num(t) for t in toks[1:] if t.strip() != '']
         if kw == 'PPL':
-            version = re.search(r'twoTE-(1\.[67])\.ppl$', name.strip('"'), re.I)
+            version = re.search(r'twoTE-(1\.[67]|1\.84)(?:_newrf)?\.ppl$', name.strip('"'), re.I)
             if version:
                 out['scanner_version'] = version[1]
             continue
@@ -167,6 +167,10 @@ def read_ppr(path):
 def load_params(ppr_path=None, overrides=None):
     """PPR values + EXTRA_DEFAULTS + overrides -> namespace C."""
     p = read_ppr(ppr_path or DEFAULT_PPR)
+    if p.get('scanner_version') == '1.84':
+        raise PPLAbort('v1.84 requires the actual PPL event mapper (dwfse.ppl.run.map_events); '
+                       'the legacy v1.6/1.7 Pulseq generator cannot represent its row timing, '
+                       'CHESS or selected vendor RF library.')
     p.update({k: v for k, v in EXTRA_DEFAULTS.items() if k not in p})
     if p['scanner_version'] == '1.7':
         p['sim_fix_refocus_centering'] = True

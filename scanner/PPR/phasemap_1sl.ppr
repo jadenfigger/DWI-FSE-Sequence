@@ -1,0 +1,64 @@
+:PPL C:\smis\calib\SeqLib\AUTOSH.PPL
+:OBSERVE_FREQUENCY "1H 0.0", 0.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:SAMPLE_PERIOD sample_period, 200, 19, "50.0 KHz  20 µs"
+:GRADIENT_STRENGTH grad_var, 4, 25447, 25447, 25910, 25925
+:SWZ 1
+:SLICE_THICKNESS gs_var, -1931, 1
+:SLICE_SEPARATION slice_offset, 0, 0
+:NO_SLICES no_slices, 1
+:SLICE_INTERLEAVE slice_interleave, 1
+:SMX 0.0392986
+:SWX 1
+:SMY 0.000196493
+:SWY 1
+:READ_VAR gr_var, -1287
+:PHASE_VAR gp_init_var, -6
+:FOV 50
+:VAR gp_slice, 100
+:MULTI_ORIENTATION 1
+, 0
+:X_ANGLE r_angle_var, 1
+, 100
+:Y_ANGLE p_angle_var, 1
+, 450
+:Z_ANGLE s_angle_var, 1
+, 0
+:PHASE_ORIENTATION phase_var, 0
+:FOV_READ_OFF fov_read_off, 1, 0
+:FOV_PHASE_OFF fov_phase_off, 1, 0
+:FOV_SLICE_OFF fov_slice_off, 1, 0
+:FOV_OFFSETS 1
+, 0, 0, 0
+:VAR rfnum, 1
+:VAR obs_mod_level, 1
+:VAR p90_mul, 594
+:VAR rfnum_hyp, 8
+:VAR hyp_obs_mod_level, 1
+:VAR hyp_mul, 1311
+:NO_SAMPLES no_samples, 256
+:EXPERIMENT_ARRAY no_expts, 1
+:VAR tau, 10
+:VAR tr, 500
+:VAR te, 30
+:VAR tramp, 500
+:NO_VIEWS no_views, 1
+:NO_AVERAGES no_averages, 1
+:VIEW_BLOCK view_block, 1
+:SLICE_BLOCK slice_block, 1
+:PHASE_CYCLE phase_cycle, 1
+:VAR gs_comp_scale, 0
+:VAR gr_comp_sl1, 0
+:VAR gr_comp_sl2, 0
+:VAR gr_comp_sl3, 0
+:VAR gr_comp_sl4, 0
+:VAR gr_comp_sl5, 0
+:VAR gr_comp_sl6, 0
+:VAR gs_on, 1
+:VAR gr_on, 1
+:VAR gp_on, 1
+:DSP_ROUTINE dspe8ex
+:DISCARD no_discard, 0
+:DATA_TYPE 0x15
+:VAR slice_number, 0
+:VAR no_dummy_cycles, 1

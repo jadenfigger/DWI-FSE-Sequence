@@ -1,0 +1,188 @@
+{
+  "source_ppl_sha256": "d4f910fbb9ca355c34f1f8c9bd582c4e98c6fc1ec19987361400bfd4d9ffef90",
+  "testE_directions": [
+    [
+      -774,
+      -191,
+      604
+    ],
+    [
+      -514,
+      846,
+      146
+    ],
+    [
+      104,
+      432,
+      896
+    ],
+    [
+      251,
+      -455,
+      854
+    ],
+    [
+      362,
+      932,
+      21
+    ],
+    [
+      897,
+      60,
+      438
+    ]
+  ],
+  "testE_design_condition": 1.7160639214408808,
+  "protocols": [
+    {
+      "scan": "testA",
+      "ppr": "experiments/2026-11-03_scan_plan/FSE-DWI_11-03-2026_v184_testA/FSE-DWI_11-03-2026_v184_testA.ppr",
+      "purpose": "water: direction-dependent ADC, b1000 Delta40, 18 directions incl. signs",
+      "template": "experiments/10-29-2026/FSE-DWI_10-29-2026_v184_test0/FSE-DWI_10-29-2026_v184_test0.ppr",
+      "volumes": 21,
+      "duration": "8:02",
+      "duration_s": 482.5,
+      "sha256": "a948c8c1cd90149a8145a8f617e640e028320b9856b33c2b09928517b4589cef",
+      "ppl_messages": [],
+      "checks": {
+        "latin1_CRLF": true,
+        "console_record_order": true,
+        "only_intended_records_changed": true,
+        "table_matches": true,
+        "counts": true,
+        "unit_directions": true,
+        "small_deltas_inherit_5ms": true,
+        "nav1_layout": true,
+        "timing_as_template": true,
+        "PPL_preflight_all_rows": true,
+        "PPL_preflight_Delta": true,
+        "PPL_no_messages": true,
+        "volume_completed": true,
+        "volume_144_ADC_per_slice": true,
+        "volume_128_unique_PE": true,
+        "no_timer_overrun": true
+      },
+      "all_pass": true
+    },
+    {
+      "scan": "testB",
+      "ppr": "experiments/2026-11-03_scan_plan/FSE-DWI_11-03-2026_v184_testB/FSE-DWI_11-03-2026_v184_testB.ppr",
+      "purpose": "water: Delta15 vs Delta40 at b1000/2500 along x, y, z",
+      "template": "experiments/10-29-2026/tm4/FSE/FSE-DWI_tm4.ppr",
+      "volumes": 14,
+      "duration": "5:25",
+      "duration_s": 325.0,
+      "sha256": "229eb7dad998f3da4bd7360a64f473fb568e90e35de04b9bba4a92347a103e70",
+      "ppl_messages": [],
+      "checks": {
+        "latin1_CRLF": true,
+        "console_record_order": true,
+        "only_intended_records_changed": true,
+        "table_matches": true,
+        "counts": true,
+        "unit_directions": true,
+        "small_deltas_inherit_5ms": true,
+        "nav1_layout": true,
+        "timing_as_template": true,
+        "PPL_preflight_all_rows": true,
+        "PPL_preflight_Delta": true,
+        "PPL_no_messages": true,
+        "volume_completed": true,
+        "volume_144_ADC_per_slice": true,
+        "volume_128_unique_PE": true,
+        "no_timer_overrun": true
+      },
+      "all_pass": true
+    },
+    {
+      "scan": "testC",
+      "ppr": "experiments/2026-11-03_scan_plan/FSE-DWI_11-03-2026_v184_testC/FSE-DWI_11-03-2026_v184_testC.ppr",
+      "purpose": "water: low-b sweep b5-b1000 along x, b10/b50 along y, z",
+      "template": "experiments/10-29-2026/tm4/FSE/FSE-DWI_tm4.ppr",
+      "volumes": 14,
+      "duration": "5:25",
+      "duration_s": 325.0,
+      "sha256": "839b7179169d70d5450f7493b57c3fe75b4ce3ddaa1e4798e5cab2cc0f924afc",
+      "ppl_messages": [],
+      "checks": {
+        "latin1_CRLF": true,
+        "console_record_order": true,
+        "only_intended_records_changed": true,
+        "table_matches": true,
+        "counts": true,
+        "unit_directions": true,
+        "small_deltas_inherit_5ms": true,
+        "nav1_layout": true,
+        "timing_as_template": true,
+        "PPL_preflight_all_rows": true,
+        "PPL_preflight_Delta": true,
+        "PPL_no_messages": true,
+        "volume_completed": true,
+        "volume_144_ADC_per_slice": true,
+        "volume_128_unique_PE": true,
+        "no_timer_overrun": true
+      },
+      "all_pass": true
+    },
+    {
+      "scan": "testD",
+      "ppr": "experiments/2026-11-03_scan_plan/FSE-DWI_11-03-2026_v184_testD/FSE-DWI_11-03-2026_v184_testD.ppr",
+      "purpose": "in vivo: b0 + b6000 Delta40 along 10-20 main direction",
+      "template": "experiments/10-29-2026/tm4/FSE/FSE-DWI_tm4.ppr",
+      "volumes": 2,
+      "duration": "0:55",
+      "duration_s": 55.0,
+      "sha256": "40309c29e447bf75b2a41182ce6a8fc60e4f6dfcaab25e09a822cfa237a08a5f",
+      "ppl_messages": [],
+      "checks": {
+        "latin1_CRLF": true,
+        "console_record_order": true,
+        "only_intended_records_changed": true,
+        "table_matches": true,
+        "counts": true,
+        "unit_directions": true,
+        "small_deltas_inherit_5ms": true,
+        "nav1_layout": true,
+        "timing_as_template": true,
+        "PPL_preflight_all_rows": true,
+        "PPL_preflight_Delta": true,
+        "PPL_no_messages": true,
+        "volume_completed": true,
+        "volume_144_ADC_per_slice": true,
+        "volume_128_unique_PE": true,
+        "no_timer_overrun": true
+      },
+      "all_pass": true
+    },
+    {
+      "scan": "testE",
+      "ppr": "experiments/2026-11-03_scan_plan/FSE-DWI_11-03-2026_v184_testE/FSE-DWI_11-03-2026_v184_testE.ppr",
+      "purpose": "in vivo: Delta15/40 x b1000-6000 x 6 directions + 4 b0",
+      "template": "experiments/10-29-2026/tm4/FSE/FSE-DWI_tm4.ppr",
+      "volumes": 52,
+      "duration": "19:40",
+      "duration_s": 1180.0,
+      "sha256": "ac7c54f2b4aafa97b55b9665bb970fcdbc927d546f868880c0a9cda01d7a49df",
+      "ppl_messages": [],
+      "checks": {
+        "latin1_CRLF": true,
+        "console_record_order": true,
+        "only_intended_records_changed": true,
+        "table_matches": true,
+        "counts": true,
+        "unit_directions": true,
+        "small_deltas_inherit_5ms": true,
+        "nav1_layout": true,
+        "timing_as_template": true,
+        "PPL_preflight_all_rows": true,
+        "PPL_preflight_Delta": true,
+        "PPL_no_messages": true,
+        "volume_completed": true,
+        "volume_144_ADC_per_slice": true,
+        "volume_128_unique_PE": true,
+        "no_timer_overrun": true
+      },
+      "all_pass": true
+    }
+  ]
+}

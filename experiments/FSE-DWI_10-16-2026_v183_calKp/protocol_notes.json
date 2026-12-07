@@ -1,0 +1,31 @@
+{
+  "tag": "Kp",
+  "tier": "2B",
+  "purpose": "Alternation sweep: K0 with phcor0 +40 (+9 deg on the first 180)",
+  "offsets": [
+    -480,
+    0,
+    480
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 40,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calKp",
+  "ppr": "FSE-DWI_10-16-2026_v183_calKp/FSE-DWI_10-16-2026_v183_calKp.ppr",
+  "ppr_sha256": "4b2384a43d76a4a2add29c3ddb8a659aac06f91c49295866f1bec7bd2c03d912",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -1.2,
+    0.0,
+    1.2
+  ]
+}

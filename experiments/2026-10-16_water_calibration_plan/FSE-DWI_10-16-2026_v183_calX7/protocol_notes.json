@@ -1,0 +1,39 @@
+{
+  "tag": "X7",
+  "tier": "2C",
+  "purpose": "Cross-talk: 7 slices at 1.2-mm spacing (0.2-mm gaps), mode 0",
+  "offsets": [
+    -1440,
+    -960,
+    -480,
+    0,
+    480,
+    960,
+    1440
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calX7",
+  "ppr": "FSE-DWI_10-16-2026_v183_calX7/FSE-DWI_10-16-2026_v183_calX7.ppr",
+  "ppr_sha256": "378f8f14557984e3f1d369d931de40371e76583ea03ff695d9ea4301754cc5c2",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -3.6,
+    -2.4,
+    -1.2,
+    0.0,
+    1.2,
+    2.4,
+    3.6
+  ]
+}

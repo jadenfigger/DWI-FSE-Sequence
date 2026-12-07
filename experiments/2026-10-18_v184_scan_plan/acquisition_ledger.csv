@@ -1,0 +1,46 @@
+id,test,ppr,table_rows,volumes,slices,tr_ms,dummy_cycles_at_start,source_flow_seconds,conservative_seconds,model_elapsed_seconds,actual_seconds,status,reason_or_notes,cumulative_source_flow_seconds,cumulative_conservative_seconds
+SOURCE_INITIALIZATION_ALLOWANCE,0,,record actual,record actual,record actual,record actual,record actual,10,10,,,ALLOWANCE_NOT_MEASURED,Acquisition time only; never count manual work here,10,10
+SETUP_SCOUT_SPECTRUM_RF_CAL,1,Installed vendor workflow; exact protocols not supplied,record actual,record actual,record actual,record actual,record actual,300,300,,,ALLOWANCE_NOT_MEASURED,Acquisition time only; never count manual work here,310,310
+02_stock_E8,02,experiments/2026-10-18_v184_scan_plan/stock/02_stock_E8.ppr,1,2,1,2000,4,76.0,84.0,76.032242799979,,NOT_ACQUIRED,,386.0,394.0
+02_stock_E16,02,experiments/2026-10-18_v184_scan_plan/stock/02_stock_E16.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,430.0,446.0
+03_pair_E8,03,experiments/2026-10-18_v184_scan_plan/newrf/03_pair_E8.ppr,1,2,1,2000,4,76.0,84.0,76.032250799979,,NOT_ACQUIRED,,506.0,530.0
+03_pair_E16,03,experiments/2026-10-18_v184_scan_plan/newrf/03_pair_E16.ppr,1,2,1,2000,4,44.0,52.0,44.034649679993684,,NOT_ACQUIRED,,550.0,582.0
+T4_phase_+0mm_ph0_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+0mm_ph0_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,594.0,634.0
+T4_phase_+0mm_ph1_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+0mm_ph1_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,638.0,686.0
+T4_phase_+1.2mm_ph0_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+1.2mm_ph0_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,682.0,738.0
+T4_phase_+1.2mm_ph1_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+1.2mm_ph1_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,726.0,790.0
+T4_phase_-1.2mm_ph0_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_-1.2mm_ph0_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,770.0,842.0
+T4_phase_-1.2mm_ph1_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_-1.2mm_ph1_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,814.0,894.0
+T4_phase_+2.8mm_ph0_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+2.8mm_ph0_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,858.0,946.0
+T4_phase_+2.8mm_ph1_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_+2.8mm_ph1_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,902.0,998.0
+T4_phase_-2.8mm_ph0_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_-2.8mm_ph0_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,946.0,1050.0
+T4_phase_-2.8mm_ph1_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_phase_-2.8mm_ph1_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,990.0,1102.0
+T4_highb_+2.8mm_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_highb_+2.8mm_stock.ppr,1,1,1,2000,4,26.0,26.0,26.032469440000295,,NOT_ACQUIRED,,1016.0,1128.0
+T4_highb_-2.8mm_stock,T4,experiments/2026-10-18_v184_scan_plan/stock/T4_highb_-2.8mm_stock.ppr,1,1,1,2000,4,26.0,26.0,26.032469440000295,,NOT_ACQUIRED,,1042.0,1154.0
+T5_stack_outer28_stock,T5,experiments/2026-10-18_v184_scan_plan/stock/T5_stack_outer28_stock.ppr,1,2,3,2000,4,44.0,52.0,44.045213999980135,,NOT_ACQUIRED,,1086.0,1206.0
+T5_stack_inner12_stock,T5,experiments/2026-10-18_v184_scan_plan/stock/T5_stack_inner12_stock.ppr,1,2,3,2000,4,44.0,52.0,44.045213999980135,,NOT_ACQUIRED,,1130.0,1258.0
+T5_stack_inner10_stock,T5,experiments/2026-10-18_v184_scan_plan/stock/T5_stack_inner10_stock.ppr,1,2,3,2000,4,44.0,52.0,44.045213999980135,,NOT_ACQUIRED,,1174.0,1310.0
+T6_CHESS_off_stock,T6,experiments/2026-10-18_v184_scan_plan/stock/T6_CHESS_off_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,1218.0,1362.0
+T6_CHESS_rect710_mul256_stock,T6,experiments/2026-10-18_v184_scan_plan/stock/T6_CHESS_rect710_mul256_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03455503999346,,NOT_ACQUIRED,,1262.0,1414.0
+T6_CHESS_gauss7ms_mul51_stock,T6,experiments/2026-10-18_v184_scan_plan/stock/T6_CHESS_gauss7ms_mul51_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03465335999332,,NOT_ACQUIRED,,1306.0,1466.0
+CHESS_INDEPENDENT_CALIBRATIONS,6,Installed vendor workflow; exact protocols not supplied,record actual,record actual,record actual,record actual,record actual,120,120,,,ALLOWANCE_NOT_MEASURED,Acquisition time only; never count manual work here,1426.0,1586.0
+T7_nav0_stock,T7,experiments/2026-10-18_v184_scan_plan/stock/T7_nav0_stock.ppr,1,2,1,2000,4,40.0,48.0,40.03411383999546,,NOT_ACQUIRED,,1466.0,1634.0
+T7_nav1_stock,T7,experiments/2026-10-18_v184_scan_plan/stock/T7_nav1_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,1510.0,1686.0
+T7_nav2_stock,T7,experiments/2026-10-18_v184_scan_plan/stock/T7_nav2_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03525343999335,,NOT_ACQUIRED,,1554.0,1738.0
+T7_nav2_wide_lowhigh_stock,T7,experiments/2026-10-18_v184_scan_plan/stock/T7_nav2_wide_lowhigh_stock.ppr,2,2,3,2000,4,44.0,52.0,44.0635711199789,,NOT_ACQUIRED,,1598.0,1790.0
+T8_TE_tune_combined_stock,T8,experiments/2026-10-18_v184_scan_plan/stock/T8_TE_tune_combined_stock.ppr,7,7,1,2000,4,78.0,126.0,78.14055299995799,,NOT_ACQUIRED,,1676.0,1916.0
+T8_TE_control_b100_x30_d4_stock,T8,experiments/2026-10-18_v184_scan_plan/stock/T8_TE_control_b100_x30_d4_stock.ppr,1,2,1,2000,4,28.0,36.0,28.031621359999775,,NOT_ACQUIRED,,1704.0,1952.0
+T8_TE_control_b300_y35_d4_stock,T8,experiments/2026-10-18_v184_scan_plan/stock/T8_TE_control_b300_y35_d4_stock.ppr,1,2,1,2000,4,28.0,36.0,28.031159359999776,,NOT_ACQUIRED,,1732.0,1988.0
+T8_TE_control_b600_z35_d5_stock,T8,experiments/2026-10-18_v184_scan_plan/stock/T8_TE_control_b600_z35_d5_stock.ppr,1,2,1,2000,4,28.0,36.0,28.031621119999777,,NOT_ACQUIRED,,1760.0,2024.0
+T9_directional_60_stock,T9,experiments/2026-10-18_v184_scan_plan/stock/T9_directional_60_stock.ppr,60,60,3,2000,4,608.0,1080.0,609.2530991202083,,NOT_ACQUIRED,,2368.0,3104.0
+T10_ADC_off_stock,T10,experiments/2026-10-18_v184_scan_plan/stock/T10_ADC_off_stock.ppr,6,6,3,2000,4,68.0,108.0,68.13805983994328,,NOT_ACQUIRED,,2436.0,3212.0
+T10_ADC_rect710_mul256_stock,T10,experiments/2026-10-18_v184_scan_plan/stock/T10_ADC_rect710_mul256_stock.ppr,6,6,3,2000,4,68.0,108.0,68.13766599994054,,NOT_ACQUIRED,,2504.0,3320.0
+T11_control_stock,T11,experiments/2026-10-18_v184_scan_plan/stock/T11_control_stock.ppr,2,2,3,2000,4,44.0,52.0,44.062364479980054,,NOT_ACQUIRED,,2548.0,3372.0
+T11_ETL32_stock,T11,experiments/2026-10-18_v184_scan_plan/stock/T11_ETL32_stock.ppr,2,2,3,2000,4,28.0,36.0,28.070016959996668,,NOT_ACQUIRED,,2576.0,3408.0
+T11_TE60_stock,T11,experiments/2026-10-18_v184_scan_plan/stock/T11_TE60_stock.ppr,2,2,3,2000,4,44.0,52.0,44.06236447998,,NOT_ACQUIRED,,2620.0,3460.0
+T11_TR1000_stock,T11,experiments/2026-10-18_v184_scan_plan/stock/T11_TR1000_stock.ppr,2,2,3,1000,4,22.0,26.0,22.062386480006456,,NOT_ACQUIRED,,2642.0,3486.0
+T11_narrowgap02_at1mm_stock,T11,experiments/2026-10-18_v184_scan_plan/stock/T11_narrowgap02_at1mm_stock.ppr,2,2,3,2000,4,44.0,52.0,44.062364479980054,,NOT_ACQUIRED,,2686.0,3538.0
+T11_thin08_gap02_stock,T11,experiments/2026-10-18_v184_scan_plan/stock/T11_thin08_gap02_stock.ppr,2,2,3,2000,4,44.0,52.0,44.062364479980054,,NOT_ACQUIRED,,2730.0,3590.0
+T12_combined_thin08_zero_gap_c-08_stock,T12,experiments/2026-10-18_v184_scan_plan/stock/T12_combined_thin08_zero_gap_c-08_stock.ppr,2,2,3,1300,4,18.2,23.4,18.270028400018095,,NOT_ACQUIRED,,2748.2,3613.4
+T13_selected_reference_stock,T13,experiments/2026-10-18_v184_scan_plan/stock/T13_selected_reference_stock.ppr,1,2,1,2000,4,44.0,52.0,44.03464167999368,,NOT_ACQUIRED,,2792.2,3665.4
+T13_ADC_closing_stock,T13,experiments/2026-10-18_v184_scan_plan/stock/T13_ADC_closing_stock.ppr,4,4,3,2000,4,48.0,72.0,48.096557759974594,,NOT_ACQUIRED,,2840.2,3737.4

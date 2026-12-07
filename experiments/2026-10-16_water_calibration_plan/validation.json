@@ -1,0 +1,277 @@
+{
+ "pass_": true,
+ "results": [
+  {
+   "test": "B1",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 16,
+   "rf_multipliers": [
+    594,
+    1069
+   ],
+   "expected_multipliers": [
+    594,
+    1069
+   ],
+   "first_180_offset_deg": 45.0,
+   "pass_": true
+  },
+  {
+   "test": "B2",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 16,
+   "rf_multipliers": [
+    594,
+    1128
+   ],
+   "expected_multipliers": [
+    594,
+    1128
+   ],
+   "first_180_offset_deg": 45.0,
+   "pass_": true
+  },
+  {
+   "test": "B3",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 16,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 45.0,
+   "pass_": true
+  },
+  {
+   "test": "B4",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 16,
+   "rf_multipliers": [
+    594,
+    1247
+   ],
+   "expected_multipliers": [
+    594,
+    1247
+   ],
+   "first_180_offset_deg": 45.0,
+   "pass_": true
+  },
+  {
+   "test": "B5",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 16,
+   "rf_multipliers": [
+    594,
+    1306
+   ],
+   "expected_multipliers": [
+    594,
+    1306
+   ],
+   "first_180_offset_deg": 45.0,
+   "pass_": true
+  },
+  {
+   "test": "C1",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    396,
+    1188
+   ],
+   "expected_multipliers": [
+    396,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "C2",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    792,
+    1188
+   ],
+   "expected_multipliers": [
+    792,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "S0",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "S1",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "K0",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "K1",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "Km",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 351.0,
+   "pass_": true
+  },
+  {
+   "test": "Kp",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 9.0,
+   "pass_": true
+  },
+  {
+   "test": "X1",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 16,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "K0i",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 32,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  },
+  {
+   "test": "X7",
+   "divisor_ok": true,
+   "var_order_ok": true,
+   "model_messages": [],
+   "adc": 64,
+   "rf_multipliers": [
+    594,
+    1188
+   ],
+   "expected_multipliers": [
+    594,
+    1188
+   ],
+   "first_180_offset_deg": 0.0,
+   "pass_": true
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+:PPL C:\Diagnostics\Sequences\1puls_noise.ppl
+:SAMPLE_PERIOD sample_period, 100, 23, "100  KHz  10 µs"
+:DSP_ROUTINE dsp
+:OBSERVE_FREQUENCY "13C 9.4T", 30627000.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 0
+:NO_SAMPLES no_samples, 16384
+:NO_AVERAGES no_averages, 10000
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 150
+:VAR tr, 850

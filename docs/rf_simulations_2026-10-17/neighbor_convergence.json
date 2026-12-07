@@ -1,0 +1,1702 @@
+{
+  "status": "source-model numerical convergence check; not scanner qualification",
+  "method": "Recomputed final-ADC mean Mz in two isolated neighbor bands using the actual mapped PPL schedules and RF matrices. Same ETL/phase/B1/B0/T2 for candidates and stock baseline; each run starts from equilibrium.",
+  "inputs": {
+    "train_report": "docs/rf_simulations_2026-10-17/trains.json",
+    "train_report_sha256": "654251ede3e12366d8fbeb6ed74448d0f802be14e2c9d349d04d1925b3d4032f",
+    "candidate_manifest": "docs/rf_simulations_2026-10-17/candidates.json",
+    "candidate_manifest_sha256": "393020ee62f9b5f19151b6380b5fce34e1c8610c262687928fdcbea790afa4d9",
+    "candidate_samples": "docs/rf_simulations_2026-10-17/candidates.npz",
+    "candidate_samples_sha256": "e6c22abc7720936b92add5ef6adad64608a095b88fd0b90062eb8adc463fcb11",
+    "stock_rf_library": "scanner/utilities/rfstd44.seq",
+    "stock_rf_library_sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "candidate_source_hashes": {
+      "scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+      "scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppr": "caa3169959d3146ab796b63ed5b73e3fd27cd2f27378403b82ec12f75fa55891",
+      "scanner\\utilities\\rfstd44.seq": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+      "docs\\rf_simulations_2026-10-17\\candidates.npz": "e6c22abc7720936b92add5ef6adad64608a095b88fd0b90062eb8adc463fcb11",
+      "docs\\rf_simulations_2026-10-17\\candidates.json": "393020ee62f9b5f19151b6380b5fce34e1c8610c262687928fdcbea790afa4d9",
+      "examples\\simulate_rf_rank_trains.py": "bbea12ab0b5576d41f085325054189bed6dbba22213a44f5246d32a61873ada3"
+    },
+    "candidate_ids": [
+      "stock_3lobe_1332us",
+      "current_paired_1332us",
+      "vendor_5lobe_2000us",
+      "slr_tbw2.60000_1332us",
+      "slr_tbw3.55000_1332us"
+    ],
+    "grid_points_per_band": [
+      17,
+      65,
+      129,
+      257
+    ],
+    "neighbor_bands_mm": [
+      [
+        -3.3,
+        -2.3
+      ],
+      [
+        2.3,
+        3.3
+      ]
+    ],
+    "phase_voxel_points": 8,
+    "gradient_latency_us": 60,
+    "generic_t1_s": 3.0,
+    "schedule": {
+      "stock_1332_us_esp_ms": 11,
+      "vendor_2000_us_esp_ms": 12
+    },
+    "model_functions": [
+      "examples/simulate_rf_rank_trains.py:mapped",
+      "examples/simulate_rf_rank_trains.py:make_model",
+      "examples/simulate_rf_rank_trains.py:matrices",
+      "examples/simulate_rf_rank_trains.py:run_matrices"
+    ],
+    "current_train_helper_sha256": "efca61a1b9cd40ec62265ae8809ef988ad95ae308406497768ff6524b0c4dbd8",
+    "train_report_source_hash_comparison": {
+      "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl": {
+        "train_report_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+        "current_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+        "matches": true
+      },
+      "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppr": {
+        "train_report_sha256": "caa3169959d3146ab796b63ed5b73e3fd27cd2f27378403b82ec12f75fa55891",
+        "current_sha256": "caa3169959d3146ab796b63ed5b73e3fd27cd2f27378403b82ec12f75fa55891",
+        "matches": true
+      },
+      "scanner/utilities/rfstd44.seq": {
+        "train_report_sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+        "current_sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+        "matches": true
+      },
+      "docs/rf_simulations_2026-10-17/candidates.npz": {
+        "train_report_sha256": "e6c22abc7720936b92add5ef6adad64608a095b88fd0b90062eb8adc463fcb11",
+        "current_sha256": "e6c22abc7720936b92add5ef6adad64608a095b88fd0b90062eb8adc463fcb11",
+        "matches": true
+      },
+      "docs/rf_simulations_2026-10-17/candidates.json": {
+        "train_report_sha256": "393020ee62f9b5f19151b6380b5fce34e1c8610c262687928fdcbea790afa4d9",
+        "current_sha256": "393020ee62f9b5f19151b6380b5fce34e1c8610c262687928fdcbea790afa4d9",
+        "matches": true
+      },
+      "examples/simulate_rf_rank_trains.py": {
+        "train_report_sha256": "bbea12ab0b5576d41f085325054189bed6dbba22213a44f5246d32a61873ada3",
+        "current_sha256": "efca61a1b9cd40ec62265ae8809ef988ad95ae308406497768ff6524b0c4dbd8",
+        "matches": false
+      }
+    },
+    "non_helper_source_hashes_match_train_report": true
+  },
+  "condition_selection": {
+    "source": "max(max(extra-loss minus, extra-loss plus)) among the requested four candidates in trains.json at its original 17 points/band",
+    "candidate_id": "slr_tbw3.55000_1332us",
+    "source_report_row": {
+      "id": "slr_tbw3.55000_1332us",
+      "etl": 32,
+      "phcor": 0,
+      "initial_phase_deg": 0.0,
+      "b1": 1.2,
+      "b0_hz": 0.0,
+      "t2_s": 0.08,
+      "early_mean": 0.2738339812147179,
+      "late_mean": 0.00844003225576602,
+      "train_rms": 0.15299302428321598,
+      "signal_complex": [
+        [
+          -0.010625292560768997,
+          0.4171147091210735
+        ],
+        [
+          0.0108732270178434,
+          0.3461546910162478
+        ],
+        [
+          -0.004543290883737005,
+          0.3265745640621982
+        ],
+        [
+          -0.0014052342648782413,
+          0.2647267668587714
+        ],
+        [
+          0.002142608880762297,
+          0.2612032879565384
+        ],
+        [
+          0.0014795542861242791,
+          0.20411418136292145
+        ],
+        [
+          -0.005832979112463197,
+          0.19574844849256476
+        ],
+        [
+          0.007607424568442493,
+          0.17442697831705595
+        ],
+        [
+          -0.0063564128481680944,
+          0.14073061402503156
+        ],
+        [
+          0.004429617288546409,
+          0.1331931380039632
+        ],
+        [
+          -0.0041853946218618964,
+          0.12208889488649224
+        ],
+        [
+          0.006631839595765643,
+          0.09117679335518541
+        ],
+        [
+          -0.011482037570544761,
+          0.10076480985411693
+        ],
+        [
+          0.017655231977406954,
+          0.06927751080203828
+        ],
+        [
+          -0.02151084023035217,
+          0.07687081205922915
+        ],
+        [
+          0.019351983186143243,
+          0.056305496586070244
+        ],
+        [
+          -0.011061185873214675,
+          0.05797073419289528
+        ],
+        [
+          0.00195485008712699,
+          0.04151078280918265
+        ],
+        [
+          0.0034097670273309055,
+          0.04873140305632598
+        ],
+        [
+          -0.004805080785112573,
+          0.029568410794237308
+        ],
+        [
+          0.005492199093101893,
+          0.03821578932656646
+        ],
+        [
+          -0.006142344486190669,
+          0.021886874729595315
+        ],
+        [
+          0.005307335432397727,
+          0.031252090545190125
+        ],
+        [
+          -0.0016909912348943095,
+          0.015746620533011683
+        ],
+        [
+          -0.0024711057328232313,
+          0.023328239283593382
+        ],
+        [
+          0.004575085913636107,
+          0.014143478558130529
+        ],
+        [
+          -0.003268413920458696,
+          0.015491303498750976
+        ],
+        [
+          0.00045359423195037165,
+          0.012761848700266185
+        ],
+        [
+          0.0017870030491374232,
+          0.011433012713361178
+        ],
+        [
+          -0.001984640490060901,
+          0.008689419031634815
+        ],
+        [
+          0.0012563891826837055,
+          0.010073360275062459
+        ],
+        [
+          -0.0006533889162876554,
+          0.0062212897605347164
+        ]
+      ],
+      "neighbor_loss_minus": 0.16036893554903764,
+      "neighbor_loss_plus": 0.1607016461346788,
+      "early_mean_over_stock": 1.7316136621720049,
+      "late_mean_over_stock": 0.7622395522607482,
+      "train_rms_over_stock": 1.6667517818912705,
+      "max_extra_neighbor_loss": 0.1374470786258507,
+      "phase_difference_vs_stock_deg": [
+        1.0439599554014483,
+        -1.4136206892379968,
+        1.1635692077745414,
+        -0.2490021783370979,
+        -3.145398228797269,
+        9.371682637542348,
+        -7.756148192636605,
+        -5.332910393772691,
+        -1.079493610882154,
+        17.249673161474558,
+        -14.878819882612136,
+        7.092437452875242,
+        -2.3407700471937636,
+        -16.16221769811279,
+        16.26358970016715,
+        -8.765975237359472,
+        4.205125246548561,
+        -5.866013120631782,
+        16.791077821750832,
+        -7.587492303717159,
+        -4.389205828910781,
+        13.144905396256567,
+        2.8525081681841136,
+        14.228883793035568,
+        -18.23884076779435,
+        -5.198265321373245,
+        12.791395001130292,
+        -9.909835914348768,
+        13.908857993176985,
+        -2.2923104041911975,
+        -11.191285603459077,
+        24.280117008846403
+      ],
+      "max_phase_difference_deg_above_signal_floor": 18.23884076779435,
+      "odd_even_phase_difference_vs_stock_deg": -1.0049111106575557
+    },
+    "selected_worst_condition": {
+      "etl": 32,
+      "phcor": 0,
+      "initial_phase_deg": 0.0,
+      "b1": 1.2,
+      "b0_hz": 0.0,
+      "t2_s": 0.08
+    },
+    "nominal_condition": {
+      "etl": 32,
+      "phcor": 200,
+      "initial_phase_deg": 0.0,
+      "b1": 1.0,
+      "b0_hz": 0.0,
+      "t2_s": 0.2
+    }
+  },
+  "rows": [
+    {
+      "condition": {
+        "name": "worst_reported_17_point_extra_neighbor_loss",
+        "etl": 32,
+        "phcor": 0,
+        "initial_phase_deg": 0.0,
+        "b1": 1.2,
+        "b0_hz": 0.0,
+        "t2_s": 0.08
+      },
+      "points_per_band": 17,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9765872163464977,
+          "mean_mz_plus": 0.976745432491172,
+          "depletion_minus": 0.0234127836535023,
+          "depletion_plus": 0.02325456750882804,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9768633992894673,
+          "mean_mz_plus": 0.9770134536958546,
+          "depletion_minus": 0.023136600710532695,
+          "depletion_plus": 0.022986546304145428,
+          "extra_loss_minus_vs_stock": -0.000276182942969605,
+          "extra_loss_plus_vs_stock": -0.00026802120468261137
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9856491496438494,
+          "mean_mz_plus": 0.9856753199435514,
+          "depletion_minus": 0.01435085035615058,
+          "depletion_plus": 0.014324680056448602,
+          "extra_loss_minus_vs_stock": -0.00906193329735172,
+          "extra_loss_plus_vs_stock": -0.008929887452379437
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.96334761533315,
+          "mean_mz_plus": 0.9634831695706896,
+          "depletion_minus": 0.036652384666849946,
+          "depletion_plus": 0.03651683042931042,
+          "extra_loss_minus_vs_stock": 0.013239601013347646,
+          "extra_loss_plus_vs_stock": 0.013262262920482382
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8396310644509625,
+          "mean_mz_plus": 0.8392983538653214,
+          "depletion_minus": 0.16036893554903753,
+          "depletion_plus": 0.16070164613467863,
+          "extra_loss_minus_vs_stock": 0.13695615189553523,
+          "extra_loss_plus_vs_stock": 0.1374470786258506
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "worst_reported_17_point_extra_neighbor_loss",
+        "etl": 32,
+        "phcor": 0,
+        "initial_phase_deg": 0.0,
+        "b1": 1.2,
+        "b0_hz": 0.0,
+        "t2_s": 0.08
+      },
+      "points_per_band": 65,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9799321689564804,
+          "mean_mz_plus": 0.9799602566444695,
+          "depletion_minus": 0.020067831043519613,
+          "depletion_plus": 0.020039743355530493,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9801904443595271,
+          "mean_mz_plus": 0.9802210829115824,
+          "depletion_minus": 0.01980955564047293,
+          "depletion_plus": 0.019778917088417614,
+          "extra_loss_minus_vs_stock": -0.0002582754030466816,
+          "extra_loss_plus_vs_stock": -0.00026082626711287915
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9876769927076997,
+          "mean_mz_plus": 0.9876809718261386,
+          "depletion_minus": 0.012323007292300292,
+          "depletion_plus": 0.012319028173861435,
+          "extra_loss_minus_vs_stock": -0.007744823751219321,
+          "extra_loss_plus_vs_stock": -0.007720715181669058
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9617749300254448,
+          "mean_mz_plus": 0.9616966603829225,
+          "depletion_minus": 0.038225069974555215,
+          "depletion_plus": 0.03830333961707755,
+          "extra_loss_minus_vs_stock": 0.018157238931035602,
+          "extra_loss_plus_vs_stock": 0.018263596261547055
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8814924181837562,
+          "mean_mz_plus": 0.8813816515608924,
+          "depletion_minus": 0.11850758181624377,
+          "depletion_plus": 0.11861834843910757,
+          "extra_loss_minus_vs_stock": 0.09843975077272415,
+          "extra_loss_plus_vs_stock": 0.09857860508357708
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "worst_reported_17_point_extra_neighbor_loss",
+        "etl": 32,
+        "phcor": 0,
+        "initial_phase_deg": 0.0,
+        "b1": 1.2,
+        "b0_hz": 0.0,
+        "t2_s": 0.08
+      },
+      "points_per_band": 129,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9798711455458697,
+          "mean_mz_plus": 0.9798659114807171,
+          "depletion_minus": 0.020128854454130263,
+          "depletion_plus": 0.02013408851928289,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9799930324962005,
+          "mean_mz_plus": 0.9799870163105311,
+          "depletion_minus": 0.02000696750379949,
+          "depletion_plus": 0.02001298368946891,
+          "extra_loss_minus_vs_stock": -0.00012188695033077401,
+          "extra_loss_plus_vs_stock": -0.0001211048298139783
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9877183082784763,
+          "mean_mz_plus": 0.9877121047376927,
+          "depletion_minus": 0.012281691721523713,
+          "depletion_plus": 0.012287895262307336,
+          "extra_loss_minus_vs_stock": -0.00784716273260655,
+          "extra_loss_plus_vs_stock": -0.007846193256975553
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9567291679771067,
+          "mean_mz_plus": 0.9567042886397186,
+          "depletion_minus": 0.04327083202289328,
+          "depletion_plus": 0.04329571136028143,
+          "extra_loss_minus_vs_stock": 0.023141977568763017,
+          "extra_loss_plus_vs_stock": 0.02316162284099854
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8809181587246715,
+          "mean_mz_plus": 0.8809178233070462,
+          "depletion_minus": 0.1190818412753285,
+          "depletion_plus": 0.11908217669295384,
+          "extra_loss_minus_vs_stock": 0.09895298682119824,
+          "extra_loss_plus_vs_stock": 0.09894808817367096
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "worst_reported_17_point_extra_neighbor_loss",
+        "etl": 32,
+        "phcor": 0,
+        "initial_phase_deg": 0.0,
+        "b1": 1.2,
+        "b0_hz": 0.0,
+        "t2_s": 0.08
+      },
+      "points_per_band": 257,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9795359070285335,
+          "mean_mz_plus": 0.9795391058464354,
+          "depletion_minus": 0.020464092971466452,
+          "depletion_plus": 0.020460894153564557,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.979740225560063,
+          "mean_mz_plus": 0.9797422181241504,
+          "depletion_minus": 0.020259774439936984,
+          "depletion_plus": 0.02025778187584959,
+          "extra_loss_minus_vs_stock": -0.00020431853152946822,
+          "extra_loss_plus_vs_stock": -0.00020311227771496743
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9876041165479235,
+          "mean_mz_plus": 0.9875956054096482,
+          "depletion_minus": 0.01239588345207654,
+          "depletion_plus": 0.012404394590351808,
+          "extra_loss_minus_vs_stock": -0.008068209519389913,
+          "extra_loss_plus_vs_stock": -0.008056499563212749
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9560926892717695,
+          "mean_mz_plus": 0.9560877558453859,
+          "depletion_minus": 0.04390731072823051,
+          "depletion_plus": 0.043912244154614144,
+          "extra_loss_minus_vs_stock": 0.023443217756764057,
+          "extra_loss_plus_vs_stock": 0.023451350001049587
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8782740837230038,
+          "mean_mz_plus": 0.8782629837233518,
+          "depletion_minus": 0.12172591627699625,
+          "depletion_plus": 0.12173701627664824,
+          "extra_loss_minus_vs_stock": 0.1012618233055298,
+          "extra_loss_plus_vs_stock": 0.10127612212308368
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+        "etl": 32,
+        "phcor": 200,
+        "initial_phase_deg": 0.0,
+        "b1": 1.0,
+        "b0_hz": 0.0,
+        "t2_s": 0.2
+      },
+      "points_per_band": 17,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9918437983074274,
+          "mean_mz_plus": 0.99202992405965,
+          "depletion_minus": 0.008156201692572584,
+          "depletion_plus": 0.007970075940350041,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9920867192270455,
+          "mean_mz_plus": 0.9922635085371423,
+          "depletion_minus": 0.0079132807729545,
+          "depletion_plus": 0.007736491462857709,
+          "extra_loss_minus_vs_stock": -0.0002429209196180837,
+          "extra_loss_plus_vs_stock": -0.00023358447749233235
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9902740503155705,
+          "mean_mz_plus": 0.9903072698446723,
+          "depletion_minus": 0.009725949684429525,
+          "depletion_plus": 0.009692730155327678,
+          "extra_loss_minus_vs_stock": 0.0015697479918569401,
+          "extra_loss_plus_vs_stock": 0.001722654214977637
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9823514938055146,
+          "mean_mz_plus": 0.9827793768418891,
+          "depletion_minus": 0.017648506194485436,
+          "depletion_plus": 0.017220623158110904,
+          "extra_loss_minus_vs_stock": 0.009492304501912852,
+          "extra_loss_plus_vs_stock": 0.009250547217760863
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8822059856701383,
+          "mean_mz_plus": 0.8839434537562307,
+          "depletion_minus": 0.1177940143298617,
+          "depletion_plus": 0.11605654624376927,
+          "extra_loss_minus_vs_stock": 0.10963781263728911,
+          "extra_loss_plus_vs_stock": 0.10808647030341922
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+        "etl": 32,
+        "phcor": 200,
+        "initial_phase_deg": 0.0,
+        "b1": 1.0,
+        "b0_hz": 0.0,
+        "t2_s": 0.2
+      },
+      "points_per_band": 65,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9907670201239577,
+          "mean_mz_plus": 0.9908952157063473,
+          "depletion_minus": 0.009232979876042324,
+          "depletion_plus": 0.00910478429365269,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9905490753048215,
+          "mean_mz_plus": 0.9906834054470322,
+          "depletion_minus": 0.009450924695178498,
+          "depletion_plus": 0.00931659455296785,
+          "extra_loss_minus_vs_stock": 0.00021794481913617325,
+          "extra_loss_plus_vs_stock": 0.0002118102593151594
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9946950862663543,
+          "mean_mz_plus": 0.9946639241764438,
+          "depletion_minus": 0.005304913733645722,
+          "depletion_plus": 0.005336075823556219,
+          "extra_loss_minus_vs_stock": -0.003928066142396602,
+          "extra_loss_plus_vs_stock": -0.0037687084700964713
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9727959522599856,
+          "mean_mz_plus": 0.9725368599736189,
+          "depletion_minus": 0.027204047740014392,
+          "depletion_plus": 0.02746314002638106,
+          "extra_loss_minus_vs_stock": 0.017971067863972068,
+          "extra_loss_plus_vs_stock": 0.01835835573272837
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9188008147613634,
+          "mean_mz_plus": 0.9163613392040048,
+          "depletion_minus": 0.08119918523863656,
+          "depletion_plus": 0.08363866079599525,
+          "extra_loss_minus_vs_stock": 0.07196620536259424,
+          "extra_loss_plus_vs_stock": 0.07453387650234256
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+        "etl": 32,
+        "phcor": 200,
+        "initial_phase_deg": 0.0,
+        "b1": 1.0,
+        "b0_hz": 0.0,
+        "t2_s": 0.2
+      },
+      "points_per_band": 129,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9912602469523392,
+          "mean_mz_plus": 0.991304634397804,
+          "depletion_minus": 0.008739753047660836,
+          "depletion_plus": 0.00869536560219597,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9911812750238912,
+          "mean_mz_plus": 0.9912349626227774,
+          "depletion_minus": 0.008818724976108805,
+          "depletion_plus": 0.008765037377222562,
+          "extra_loss_minus_vs_stock": 7.897192844796841e-05,
+          "extra_loss_plus_vs_stock": 6.967177502659183e-05
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.995278531182595,
+          "mean_mz_plus": 0.9952515272552697,
+          "depletion_minus": 0.0047214688174049835,
+          "depletion_plus": 0.0047484727447303365,
+          "extra_loss_minus_vs_stock": -0.004018284230255853,
+          "extra_loss_plus_vs_stock": -0.003946892857465634
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9768291879570958,
+          "mean_mz_plus": 0.9767039915029476,
+          "depletion_minus": 0.023170812042904165,
+          "depletion_plus": 0.02329600849705238,
+          "extra_loss_minus_vs_stock": 0.014431058995243329,
+          "extra_loss_plus_vs_stock": 0.014600642894856408
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9318304607600313,
+          "mean_mz_plus": 0.9297885774789989,
+          "depletion_minus": 0.06816953923996871,
+          "depletion_plus": 0.0702114225210011,
+          "extra_loss_minus_vs_stock": 0.059429786192307876,
+          "extra_loss_plus_vs_stock": 0.06151605691880513
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+        "etl": 32,
+        "phcor": 200,
+        "initial_phase_deg": 0.0,
+        "b1": 1.0,
+        "b0_hz": 0.0,
+        "t2_s": 0.2
+      },
+      "points_per_band": 257,
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9913746013504633,
+          "mean_mz_plus": 0.9913820362592324,
+          "depletion_minus": 0.008625398649536709,
+          "depletion_plus": 0.00861796374076762,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9914397437232122,
+          "mean_mz_plus": 0.9914490608775614,
+          "depletion_minus": 0.008560256276787803,
+          "depletion_plus": 0.00855093912243865,
+          "extra_loss_minus_vs_stock": -6.514237274890533e-05,
+          "extra_loss_plus_vs_stock": -6.702461832897022e-05
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.995520520332728,
+          "mean_mz_plus": 0.9955027635667214,
+          "depletion_minus": 0.004479479667272024,
+          "depletion_plus": 0.004497236433278595,
+          "extra_loss_minus_vs_stock": -0.004145918982264685,
+          "extra_loss_plus_vs_stock": -0.004120727307489025
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9751005027943938,
+          "mean_mz_plus": 0.9750904868702891,
+          "depletion_minus": 0.024899497205606247,
+          "depletion_plus": 0.024909513129710903,
+          "extra_loss_minus_vs_stock": 0.01627409855606954,
+          "extra_loss_plus_vs_stock": 0.016291549388943283
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9315930228864948,
+          "mean_mz_plus": 0.9296424478358009,
+          "depletion_minus": 0.06840697711350519,
+          "depletion_plus": 0.07035755216419914,
+          "extra_loss_minus_vs_stock": 0.05978157846396848,
+          "extra_loss_plus_vs_stock": 0.061739588423431524
+        }
+      }
+    }
+  ],
+  "high_resolution_midpoint_rows": [
+    {
+      "condition": {
+        "name": "worst_reported_17_point_extra_neighbor_loss",
+        "etl": 32,
+        "phcor": 0,
+        "initial_phase_deg": 0.0,
+        "b1": 1.2,
+        "b0_hz": 0.0,
+        "t2_s": 0.08
+      },
+      "points_per_band": 2048,
+      "grid_type": "cell_midpoint",
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9795047611987604,
+          "mean_mz_plus": 0.9795065632603107,
+          "depletion_minus": 0.0204952388012396,
+          "depletion_plus": 0.020493436739689286,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9797242747974338,
+          "mean_mz_plus": 0.9797252382039368,
+          "depletion_minus": 0.020275725202566153,
+          "depletion_plus": 0.020274761796063245,
+          "extra_loss_minus_vs_stock": -0.00021951359867344866,
+          "extra_loss_plus_vs_stock": -0.00021867494362604045
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9876468205037018,
+          "mean_mz_plus": 0.9876381382635198,
+          "depletion_minus": 0.012353179496298217,
+          "depletion_plus": 0.01236186173648024,
+          "extra_loss_minus_vs_stock": -0.008142059304941385,
+          "extra_loss_plus_vs_stock": -0.008131575003209046
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9559707009484303,
+          "mean_mz_plus": 0.9559664621335087,
+          "depletion_minus": 0.044029299051569715,
+          "depletion_plus": 0.044033537866491335,
+          "extra_loss_minus_vs_stock": 0.023534060250330113,
+          "extra_loss_plus_vs_stock": 0.02354010112680205
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8782693493536017,
+          "mean_mz_plus": 0.8782528541559642,
+          "depletion_minus": 0.12173065064639832,
+          "depletion_plus": 0.12174714584403579,
+          "extra_loss_minus_vs_stock": 0.10123541184515872,
+          "extra_loss_plus_vs_stock": 0.1012537091043465
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "worst_reported_17_point_extra_neighbor_loss",
+        "etl": 32,
+        "phcor": 0,
+        "initial_phase_deg": 0.0,
+        "b1": 1.2,
+        "b0_hz": 0.0,
+        "t2_s": 0.08
+      },
+      "points_per_band": 4096,
+      "grid_type": "cell_midpoint",
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9795047613892096,
+          "mean_mz_plus": 0.9795065634981596,
+          "depletion_minus": 0.02049523861079039,
+          "depletion_plus": 0.020493436501840434,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9797242750587014,
+          "mean_mz_plus": 0.9797252385051346,
+          "depletion_minus": 0.02027572494129859,
+          "depletion_plus": 0.0202747614948654,
+          "extra_loss_minus_vs_stock": -0.00021951366949179985,
+          "extra_loss_plus_vs_stock": -0.00021867500697503317
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9876468795893679,
+          "mean_mz_plus": 0.9876381988083786,
+          "depletion_minus": 0.012353120410632079,
+          "depletion_plus": 0.012361801191621447,
+          "extra_loss_minus_vs_stock": -0.00814211820015831,
+          "extra_loss_plus_vs_stock": -0.008131635310218988
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9559707039197323,
+          "mean_mz_plus": 0.9559664654380753,
+          "depletion_minus": 0.04402929608026773,
+          "depletion_plus": 0.044033534561924714,
+          "extra_loss_minus_vs_stock": 0.023534057469477343,
+          "extra_loss_plus_vs_stock": 0.02354009806008428
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.8782693571243122,
+          "mean_mz_plus": 0.8782528611982516,
+          "depletion_minus": 0.1217306428756878,
+          "depletion_plus": 0.12174713880174837,
+          "extra_loss_minus_vs_stock": 0.10123540426489741,
+          "extra_loss_plus_vs_stock": 0.10125370229990793
+        }
+      },
+      "max_abs_change_vs_previous_midpoint_grid": 6.054485879314342e-08
+    },
+    {
+      "condition": {
+        "name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+        "etl": 32,
+        "phcor": 200,
+        "initial_phase_deg": 0.0,
+        "b1": 1.0,
+        "b0_hz": 0.0,
+        "t2_s": 0.2
+      },
+      "points_per_band": 2048,
+      "grid_type": "cell_midpoint",
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9913313647524136,
+          "mean_mz_plus": 0.9913234657159546,
+          "depletion_minus": 0.008668635247586431,
+          "depletion_plus": 0.008676534284045356,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.991396741281505,
+          "mean_mz_plus": 0.991389942194845,
+          "depletion_minus": 0.008603258718494988,
+          "depletion_plus": 0.008610057805155003,
+          "extra_loss_minus_vs_stock": -6.53765290914432e-05,
+          "extra_loss_plus_vs_stock": -6.64764788903538e-05
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9955617468131601,
+          "mean_mz_plus": 0.9955544507632663,
+          "depletion_minus": 0.00443825318683988,
+          "depletion_plus": 0.004445549236733681,
+          "extra_loss_minus_vs_stock": -0.004230382060746551,
+          "extra_loss_plus_vs_stock": -0.004230985047311675
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9747369583199637,
+          "mean_mz_plus": 0.974737000159126,
+          "depletion_minus": 0.025263041680036347,
+          "depletion_plus": 0.02526299984087399,
+          "extra_loss_minus_vs_stock": 0.016594406432449915,
+          "extra_loss_plus_vs_stock": 0.016586465556828633
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9316341527624907,
+          "mean_mz_plus": 0.9299339332216437,
+          "depletion_minus": 0.06836584723750927,
+          "depletion_plus": 0.07006606677835625,
+          "extra_loss_minus_vs_stock": 0.05969721198992284,
+          "extra_loss_plus_vs_stock": 0.061389532494310894
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+        "etl": 32,
+        "phcor": 200,
+        "initial_phase_deg": 0.0,
+        "b1": 1.0,
+        "b0_hz": 0.0,
+        "t2_s": 0.2
+      },
+      "points_per_band": 4096,
+      "grid_type": "cell_midpoint",
+      "results": {
+        "stock_3lobe_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9913313649340583,
+          "mean_mz_plus": 0.991323465841748,
+          "depletion_minus": 0.008668635065941732,
+          "depletion_plus": 0.00867653415825198,
+          "extra_loss_minus_vs_stock": 0.0,
+          "extra_loss_plus_vs_stock": 0.0
+        },
+        "current_paired_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9913967416743958,
+          "mean_mz_plus": 0.9913899421575099,
+          "depletion_minus": 0.008603258325604157,
+          "depletion_plus": 0.008610057842490138,
+          "extra_loss_minus_vs_stock": -6.53767403375749e-05,
+          "extra_loss_plus_vs_stock": -6.64763157618431e-05
+        },
+        "vendor_5lobe_2000us": {
+          "duration_us": 2000,
+          "mapped_esp_ms": 12,
+          "mean_mz_minus": 0.9955617534744944,
+          "mean_mz_plus": 0.9955544676711126,
+          "depletion_minus": 0.004438246525505618,
+          "depletion_plus": 0.004445532328887447,
+          "extra_loss_minus_vs_stock": -0.004230388540436114,
+          "extra_loss_plus_vs_stock": -0.0042310018293645335
+        },
+        "slr_tbw2.60000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9747369697110329,
+          "mean_mz_plus": 0.9747370122704764,
+          "depletion_minus": 0.025263030288967148,
+          "depletion_plus": 0.025262987729523623,
+          "extra_loss_minus_vs_stock": 0.016594395223025415,
+          "extra_loss_plus_vs_stock": 0.016586453571271642
+        },
+        "slr_tbw3.55000_1332us": {
+          "duration_us": 1332,
+          "mapped_esp_ms": 11,
+          "mean_mz_minus": 0.9316341474552086,
+          "mean_mz_plus": 0.9299339363010606,
+          "depletion_minus": 0.06836585254479144,
+          "depletion_plus": 0.07006606369893942,
+          "extra_loss_minus_vs_stock": 0.05969721747884971,
+          "extra_loss_plus_vs_stock": 0.06138952954068744
+        }
+      },
+      "max_abs_change_vs_previous_midpoint_grid": 1.690784623420427e-08
+    }
+  ],
+  "convergence_summary": {
+    "maximum_adjacent_grid_change_in_any_mean_mz_or_extra_loss": 0.042083297695571065,
+    "maximum_129_to_257_change_in_any_mean_mz_or_extra_loss": 0.0026548395836943905,
+    "maximum_absolute_candidate_extra_loss_across_conditions_grids_bands": 0.1374470786258506,
+    "maximum_positive_candidate_extra_loss_across_conditions_grids_bands": 0.1374470786258506,
+    "maximum_candidate_mz_change_between_17_and_257_points_per_band": 0.04938703721635651,
+    "all_candidates_within_0.001_on_129_to_257_refinement": false,
+    "maximum_2048_to_4096_midpoint_change_in_any_mean_mz_or_extra_loss": 6.054485879314342e-08,
+    "all_candidates_within_0.001_on_2048_to_4096_midpoint_refinement": true
+  },
+  "grid_convergence_by_candidate": [
+    {
+      "condition_name": "worst_reported_17_point_extra_neighbor_loss",
+      "candidate_id": "stock_3lobe_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9765872163464977,
+          0.9799321689564804,
+          0.9798711455458697,
+          0.9795359070285335
+        ],
+        "mean_mz_plus": [
+          0.976745432491172,
+          0.9799602566444695,
+          0.9798659114807171,
+          0.9795391058464354
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          0.0033449526099826876,
+          -6.1023410610649975e-05,
+          -0.00033523851733618937
+        ],
+        "mean_mz_plus": [
+          0.0032148241532975463,
+          -9.434516375239621e-05,
+          -0.0003268056342816683
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.00033523851733618937,
+      "max_abs_17_to_257_mz_delta": 0.0029486906820358483,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "worst_reported_17_point_extra_neighbor_loss",
+      "candidate_id": "current_paired_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9768633992894673,
+          0.9801904443595271,
+          0.9799930324962005,
+          0.979740225560063
+        ],
+        "mean_mz_plus": [
+          0.9770134536958546,
+          0.9802210829115824,
+          0.9799870163105311,
+          0.9797422181241504
+        ],
+        "extra_loss_minus_vs_stock": [
+          -0.000276182942969605,
+          -0.0002582754030466816,
+          -0.00012188695033077401,
+          -0.00020431853152946822
+        ],
+        "extra_loss_plus_vs_stock": [
+          -0.00026802120468261137,
+          -0.00026082626711287915,
+          -0.0001211048298139783,
+          -0.00020311227771496743
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          0.0033270450700597642,
+          -0.00019741186332655758,
+          -0.00025280693613749516
+        ],
+        "mean_mz_plus": [
+          0.003207629215727814,
+          -0.00023406660105129706,
+          -0.0002447981863806792
+        ],
+        "extra_loss_minus_vs_stock": [
+          1.7907539922923377e-05,
+          0.0001363884527159076,
+          -8.24315811986942e-05
+        ],
+        "extra_loss_plus_vs_stock": [
+          7.194937569732218e-06,
+          0.00013972143729890085,
+          -8.200744790098913e-05
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.00025280693613749516,
+      "max_abs_17_to_257_mz_delta": 0.0028768262705957115,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "worst_reported_17_point_extra_neighbor_loss",
+      "candidate_id": "vendor_5lobe_2000us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9856491496438494,
+          0.9876769927076997,
+          0.9877183082784763,
+          0.9876041165479235
+        ],
+        "mean_mz_plus": [
+          0.9856753199435514,
+          0.9876809718261386,
+          0.9877121047376927,
+          0.9875956054096482
+        ],
+        "extra_loss_minus_vs_stock": [
+          -0.00906193329735172,
+          -0.007744823751219321,
+          -0.00784716273260655,
+          -0.008068209519389913
+        ],
+        "extra_loss_plus_vs_stock": [
+          -0.008929887452379437,
+          -0.007720715181669058,
+          -0.007846193256975553,
+          -0.008056499563212749
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          0.0020278430638502876,
+          4.131557077657888e-05,
+          -0.00011419173055282617
+        ],
+        "mean_mz_plus": [
+          0.002005651882587167,
+          3.113291155409925e-05,
+          -0.0001164993280444726
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.0013171095461324,
+          -0.00010233898138722886,
+          -0.0002210467867833632
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.0012091722707103791,
+          -0.00012547807530649546,
+          -0.0002103063062371957
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.0002210467867833632,
+      "max_abs_17_to_257_mz_delta": 0.0019549669040740403,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "worst_reported_17_point_extra_neighbor_loss",
+      "candidate_id": "slr_tbw2.60000_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.96334761533315,
+          0.9617749300254448,
+          0.9567291679771067,
+          0.9560926892717695
+        ],
+        "mean_mz_plus": [
+          0.9634831695706896,
+          0.9616966603829225,
+          0.9567042886397186,
+          0.9560877558453859
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.013239601013347646,
+          0.018157238931035602,
+          0.023141977568763017,
+          0.023443217756764057
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.013262262920482382,
+          0.018263596261547055,
+          0.02316162284099854,
+          0.023451350001049587
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          -0.0015726853077052683,
+          -0.005045762048338065,
+          -0.0006364787053372289
+        ],
+        "mean_mz_plus": [
+          -0.0017865091877671269,
+          -0.004992371743203883,
+          -0.0006165327943327137
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.004917637917687956,
+          0.004984738637727415,
+          0.0003012401880010396
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.005001333341064673,
+          0.0048980265794514866,
+          0.0002897271600510454
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.0006364787053372289,
+      "max_abs_17_to_257_mz_delta": 0.007395413725303723,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "worst_reported_17_point_extra_neighbor_loss",
+      "candidate_id": "slr_tbw3.55000_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.8396310644509625,
+          0.8814924181837562,
+          0.8809181587246715,
+          0.8782740837230038
+        ],
+        "mean_mz_plus": [
+          0.8392983538653214,
+          0.8813816515608924,
+          0.8809178233070462,
+          0.8782629837233518
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.13695615189553523,
+          0.09843975077272415,
+          0.09895298682119824,
+          0.1012618233055298
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.1374470786258506,
+          0.09857860508357708,
+          0.09894808817367096,
+          0.10127612212308368
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          0.04186135373279376,
+          -0.0005742594590847361,
+          -0.002644075001667745
+        ],
+        "mean_mz_plus": [
+          0.042083297695571065,
+          -0.0004638282538462768,
+          -0.0026548395836943905
+        ],
+        "extra_loss_minus_vs_stock": [
+          -0.03851640112281107,
+          0.0005132360484740861,
+          0.0023088364843315556
+        ],
+        "extra_loss_plus_vs_stock": [
+          -0.03886847354227352,
+          0.0003694830900938806,
+          0.0023280339494127222
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.0026548395836943905,
+      "max_abs_17_to_257_mz_delta": 0.0389646298580304,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": false
+    },
+    {
+      "condition_name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+      "candidate_id": "stock_3lobe_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9918437983074274,
+          0.9907670201239577,
+          0.9912602469523392,
+          0.9913746013504633
+        ],
+        "mean_mz_plus": [
+          0.99202992405965,
+          0.9908952157063473,
+          0.991304634397804,
+          0.9913820362592324
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          -0.0010767781834697399,
+          0.0004932268283814878,
+          0.00011435439812412795
+        ],
+        "mean_mz_plus": [
+          -0.0011347083533026492,
+          0.00040941869145671994,
+          7.740186142835004e-05
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.00011435439812412795,
+      "max_abs_17_to_257_mz_delta": 0.0006478878004175792,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+      "candidate_id": "current_paired_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9920867192270455,
+          0.9905490753048215,
+          0.9911812750238912,
+          0.9914397437232122
+        ],
+        "mean_mz_plus": [
+          0.9922635085371423,
+          0.9906834054470322,
+          0.9912349626227774,
+          0.9914490608775614
+        ],
+        "extra_loss_minus_vs_stock": [
+          -0.0002429209196180837,
+          0.00021794481913617325,
+          7.897192844796841e-05,
+          -6.514237274890533e-05
+        ],
+        "extra_loss_plus_vs_stock": [
+          -0.00023358447749233235,
+          0.0002118102593151594,
+          6.967177502659183e-05,
+          -6.702461832897022e-05
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          -0.0015376439222239968,
+          0.0006321997190696926,
+          0.0002584686993210017
+        ],
+        "mean_mz_plus": [
+          -0.001580103090110141,
+          0.0005515571757452875,
+          0.0002140982547839121
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.00046086573875425696,
+          -0.00013897289068820484,
+          -0.00014411430119687374
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.00044539473680749175,
+          -0.00014213848428856757,
+          -0.00013669639335556205
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.0002584686993210017,
+      "max_abs_17_to_257_mz_delta": 0.0008144476595809413,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+      "candidate_id": "vendor_5lobe_2000us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9902740503155705,
+          0.9946950862663543,
+          0.995278531182595,
+          0.995520520332728
+        ],
+        "mean_mz_plus": [
+          0.9903072698446723,
+          0.9946639241764438,
+          0.9952515272552697,
+          0.9955027635667214
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.0015697479918569401,
+          -0.003928066142396602,
+          -0.004018284230255853,
+          -0.004145918982264685
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.001722654214977637,
+          -0.0037687084700964713,
+          -0.003946892857465634,
+          -0.004120727307489025
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          0.004421035950783803,
+          0.0005834449162407385,
+          0.00024198915013295963
+        ],
+        "mean_mz_plus": [
+          0.004356654331771459,
+          0.0005876030788258824,
+          0.0002512363114517413
+        ],
+        "extra_loss_minus_vs_stock": [
+          -0.0054978141342535425,
+          -9.021808785925067e-05,
+          -0.00012763475200883168
+        ],
+        "extra_loss_plus_vs_stock": [
+          -0.005491362685074108,
+          -0.00017818438736916242,
+          -0.00017383445002339126
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.0002512363114517413,
+      "max_abs_17_to_257_mz_delta": 0.005246470017157501,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    },
+    {
+      "condition_name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+      "candidate_id": "slr_tbw2.60000_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.9823514938055146,
+          0.9727959522599856,
+          0.9768291879570958,
+          0.9751005027943938
+        ],
+        "mean_mz_plus": [
+          0.9827793768418891,
+          0.9725368599736189,
+          0.9767039915029476,
+          0.9750904868702891
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.009492304501912852,
+          0.017971067863972068,
+          0.014431058995243329,
+          0.01627409855606954
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.009250547217760863,
+          0.01835835573272837,
+          0.014600642894856408,
+          0.016291549388943283
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          -0.009555541545528956,
+          0.004033235697110227,
+          -0.0017286851627020816
+        ],
+        "mean_mz_plus": [
+          -0.010242516868270157,
+          0.004167131529328683,
+          -0.0016135046326585245
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.008478763362059216,
+          -0.003540008868728739,
+          0.0018430395608262096
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.009107808514967508,
+          -0.0037577128378719626,
+          0.0016909064940868745
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.0018430395608262096,
+      "max_abs_17_to_257_mz_delta": 0.007688889971599999,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": false
+    },
+    {
+      "condition_name": "nominal_etl32_non_cpmg_b1_1_t2_200ms",
+      "candidate_id": "slr_tbw3.55000_1332us",
+      "points_per_band": [
+        17,
+        65,
+        129,
+        257
+      ],
+      "curves": {
+        "mean_mz_minus": [
+          0.8822059856701383,
+          0.9188008147613634,
+          0.9318304607600313,
+          0.9315930228864948
+        ],
+        "mean_mz_plus": [
+          0.8839434537562307,
+          0.9163613392040048,
+          0.9297885774789989,
+          0.9296424478358009
+        ],
+        "extra_loss_minus_vs_stock": [
+          0.10963781263728911,
+          0.07196620536259424,
+          0.059429786192307876,
+          0.05978157846396848
+        ],
+        "extra_loss_plus_vs_stock": [
+          0.10808647030341922,
+          0.07453387650234256,
+          0.06151605691880513,
+          0.061739588423431524
+        ]
+      },
+      "adjacent_grid_deltas": {
+        "mean_mz_minus": [
+          0.036594829091225134,
+          0.01302964599866785,
+          -0.0002374378735364724
+        ],
+        "mean_mz_plus": [
+          0.03241788544777402,
+          0.013427238274994147,
+          -0.00014612964319804522
+        ],
+        "extra_loss_minus_vs_stock": [
+          -0.037671607274694874,
+          -0.012536419170286361,
+          0.00035179227166060034
+        ],
+        "extra_loss_plus_vs_stock": [
+          -0.03355259380107667,
+          -0.013017819583537427,
+          0.00022353150462639526
+        ]
+      },
+      "max_abs_129_to_257_delta": 0.00035179227166060034,
+      "max_abs_17_to_257_mz_delta": 0.04938703721635651,
+      "high_grid_converged_to_0.001_mean_mz_or_loss": true
+    }
+  ],
+  "limitations": [
+    "Two neighbor bands are simulated separately as spatial samples in one mapped single-slice train; there is no simultaneous multi-slice RF-history or slice-stack propagation.",
+    "The 2 ms vendor candidate uses its source-valid 12 ms ESP, while stock and short candidates use 11 ms; differences include the schedule/T2 effect.",
+    "RF waveforms use each candidate's independently area-normalized real-AM model calibration; hardware transmit gain and actual flip angle are unmeasured.",
+    "Generic T1/T2, no measured B0/B1 maps, CHESS, diffusion attenuation, motion, or scanner RF-chain response."
+  ]
+}

@@ -23,3 +23,15 @@ runs/
 *_view/
 *_sim/
 tmp/
+# migration 2026-12: vendor manuals (on Drive) and data formats
+scanner/MR-only Manuals/
+*.npz
+*.npy
+*.[mM][rR][dD]
+*.img
+*.nii
+*.nii.gz
+*.dcm
+*.[iI][mM][aA]
+*.[sS][uU][rR]
+.env

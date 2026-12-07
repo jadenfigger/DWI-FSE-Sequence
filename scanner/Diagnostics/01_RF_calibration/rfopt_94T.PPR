@@ -1,0 +1,22 @@
+:PPL C:\Diagnostics\Sequences\rfopt.ppl
+:SAMPLE_PERIOD sample_period, 1000, 14, "10.0 KHz 100 µs"
+:DSP_ROUTINE dsp
+:GRADIENT_STRENGTH grad_var, 4, 25447, 25447, 25910, 25925
+:OBSERVE_FREQUENCY "1H 9.4T", 30253882.0, MHz, kHz, Hz, rx1MHz
+:DISCARD no_discard, 0
+:OBLIQUE_ORIENTATION 0
+:X_ANGLE r_angle_var, 0
+:Y_ANGLE p_angle_var, 0
+:Z_ANGLE s_angle_var, 0
+:PHASE_ORIENTATION phase_var, 0
+:NO_ECHOES no_echoes, 2
+:NO_SAMPLES no_samples, 64
+:NO_AVERAGES no_averages, 2
+:PHASE_CYCLE phase_cycle, 1
+:VAR rfnum, 1
+:VAR obs_mod_level, 1
+:VAR rfcal, 594
+:SWZ 1
+:SLICE_THICKNESS grad_amp, -1931, 1
+:VAR tramp, 1000
+:VAR tr, 1000

@@ -1,0 +1,12 @@
+{
+  "selected_rf_branch": "stock",
+  "selected_chess_branch": "rect710_mul256",
+  "selection_is_provisional_not_measured": true,
+  "core_ppr_count": 42,
+  "core_seconds_source_flow_with_allowances": 2840.2,
+  "core_seconds_conservative_with_allowances": 3737.4,
+  "contingency_acquisition_cap_seconds": 600,
+  "hard_ceiling_seconds": 4500,
+  "conservative_plus_full_contingency_seconds": 4337.4,
+  "calibration_vendor_protocols_not_defined": true
+}

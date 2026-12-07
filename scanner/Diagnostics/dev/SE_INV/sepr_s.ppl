@@ -1,0 +1,485 @@
+/*************************************************************************
+
+
+		SEPR_S.PPL
+
+Author:     MR Solutions Ltd
+Date:       11 November 2011
+Version:    2.01 For EVO / MR6000 systems
+
+This sequence is compatible with the clinical software (ver 2.2 or above) and will also run
+within the normal research environment (ver 6.0 or above).
+
+Spin echo slice profile program.
+The read gradient is applied along the slice direction. Thus the
+profile obtained is the slice selection profile of the object. The loop structure is
+is just an average structure with posibility to phase cycle.  The FOV and offset
+keywords are missing so that SCAN will only expect one data set per profile. The user
+selects the number of slices required in a multi slice scan and the selected slice
+number will display the slice profile of that particular slice. Only one profile
+is acquired even though n slices are specified in PARSETUP.
+The slice refocussing is done after the 180 deg pulse.
+The user has the option to extend or decrease this compensation in time. The
+read preparation pulse is placed symmetrically between the two RF pulses.
+The user may switch on a report for min TE and min TR if the values selected for
+TE and TR are less than these mimima the minimum values are used by default.
+This sequence has variable ramp times from a minimum of 100 us to a max of 1000 usec
+Please ensure the value selected matches the gradient hardware of the system. The slice
+compensation time is included before the 180 deg pulse to balance out the same time
+executed after the 180 deg pulse for slice refocussing.
+Spectral width allowed is : 1k to 400k.
+
+
+  HARDWARE:    To run on systems with 3040 gradient control and 3031 RF control.
+
+*************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd.seq" pf1
+#use RF1 "c:\smis\seqlib\gs_240Hz.seq" pf7
+#use RF1 "c:\smis\seqlib\presata.seq" pf8
+#use RF1 "c:\smis\seqlib\presatd.seq" pf9
+#use RF1 "c:\smis\seqlib\opt90_a.seq" pf10
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+/* Slice separation is centre to centre NOT slice gap.*/
+
+/* PARAMLIST
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT  "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+SPECTRAL_WIDTH 1000, 400000, 25000, sample_period ;
+GRADIENT_STRENGTH grad_var;
+NO_SAMPLES 64, 512, 256, no_samples ;
+DISCARD 0, 10, 4, no_discard ;
+
+OBLIQUE_ORIENTATION 0, 3, 0, phase_var, r_angle_var, p_angle_var, s_angle_var;
+SLICE_THICKNESS 32767, 1070, gs_var ;
+SLICE_SEPARATION -6000, 6000, 1070, slice_offset ;
+EDITTEXT " FOV = ","mm","%d",5,500,300,1,fovread;
+
+EDITTEXT " No. of Slices     "," ","%d",1,16,16,1,no_slices;
+EDITTEXT "Slice Interleave   "," ","%d",1,3,2,1,slice_interleave;
+EDITTEXT "Slice Number       "," ","%d",1,16,8,1,slice_number;
+EDITTEXT "Slice Frequency    ","Hz ","%i",-32767,32767,0,1,slice_off_freq;
+
+EDITTEXT "RF Pulse Shape =    ","(1-9)","%d",1,9,5,1,rfnum;
+SCROLLBAR "Obs Mod. power level  ","(0 = off)","%u",0,1,1,0.25,obs_mod_level;
+SCROLLBAR "RF Calibration value ","%","%.2f",0,2047,256,20.48,rfcal ;
+SCROLLBAR "90 Scale Factor ","rfcal","%.2f",1,180,90,90,alpha;
+SCROLLBAR "180 Scale Factor ","rfcal","%.2f",0,300,200,100,p180_scale ;
+
+EDITTEXT " Repetition time","ms","%d",1,2000,600,1,tr;
+EDITTEXT " Echo time","ms","%d",1,200,40,1,te;
+
+SCROLLBAR " Report Min TE and Tr times ?  ","(Yes = 1)","%d",0,1,0,1,report_on;
+EDITTEXT " Ramp time (multiple of 5 only)","us","%d",100,1000,1000,1,tramp;
+EDITTEXT "Rephase lobe duration","us","%d",200,2000,1500,1,tref;
+EDITTEXT "180  FID crusher gradient","us","%d",10,10000,1000,1,tcrush;
+
+NO_AVERAGES 1, 10000, 1, no_averages ;
+PHASE_CYCLE 1, 1, 1, phase_cycle ;
+SCROLLBAR "Read gradient compensation  ","DAC UNITS","%d",-2000,2000,0,1,gr_comp_scale ;
+SCROLLBAR "Slice grad. compensation time  ","usec","%d",-500,2000,0,1,t_gs_comp ;
+SCROLLBAR "Slice gradient              ","off/on","%u",0,1,1,1,gs_on ;
+SCROLLBAR "Read  gradient              ","off/on","%u",0,1,1,1,gr_on ;
+DSP_ROUTINE "c:\smis\dsp" ;
+DATA_TYPE 0x13;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+#include "offst_15.pph"
+#include "m3040_15.pph"
+#include "m3031_15.pph"
+
+main(){
+int  grad_list, fovread, completed_av;
+common int slice_number;
+
+#define read_prep_mat 10
+
+
+/* The newshape macro is used now used to assign each pulse to an index number. For example
+'5' refers to the 5lobe_sinc_1500Hz, the default. The user only has to select an index number
+to select any one of the six following pulses. The arguments after each  frame  name are the
+pulse length (in usecs) and the pulse width (in Hz) which are written to the arrays 'rf_length'
+and 'rf_bwdth' respectively. The macro MR3031_RFSTART is now equivalent to the old MR3031_setup
+command but uses an index index number instead of a frame label and is also more efficient in
+terms of 3020 memory */
+
+NEWSHAPE_MAC(1, pf1,"3lobe_sinc_3kHz" , 1332, 3000)
+NEWSHAPE_MAC(2, pf1,"3lobe_sinc_1500Hz" , 2664, 1500)
+NEWSHAPE_MAC(3, pf1,"3lobe_sinc_750Hz" , 5328, 750)
+NEWSHAPE_MAC(4, pf1,"5lobe_sinc_3kHz" , 2000, 3000)
+NEWSHAPE_MAC(5, pf1,"5lobe_sinc_1500Hz" , 4000, 1500)
+NEWSHAPE_MAC(6, pf1,"5lobe_sinc_750Hz" , 8000, 750)
+NEWSHAPE_MAC(7, pf7,"gauss_240Hz" , 7500, 240)
+NEWSHAPE_MAC(8, pf8,"5sinc_7_5cos_6ms" , 6000, 1500)
+NEWSHAPE_MAC(9, pf9,"13sinc_18cos_6ms_gw" , 6000, 3770)
+NEWSHAPE_MAC(10, pf10,"ord90_1500Hz" , 3500, 1500)
+
+/* The phase resolution is defined in variable.cpp (phase_res)
+ The phase increment is set=1 .*/
+
+discard(no_discard);
+phase_increment(1);
+
+/* The gradient strengths returned from PARSETUP from the FOV and
+SLICE THICKNESS keywords are negative: gs_var, gr_var and gp_init_var
+Phase encode time (tref) is set to half the acq time */
+
+tacq = sample_period;
+tacq = (tacq * (no_samples + no_discard))/10; /* acquire time in us.*/
+tacq_2 = tacq/2;
+tsel90 = rf_length[rfnum];
+tsel180 = tsel90;
+templ1 = (71L*rf_bwdth[rfnum])/100L; pulse_bwdth = templ1;
+
+/* Rescale gs_var for the  RF pulse selected. PARSETUP calculated
+gs_var based on a 1070 Hz bandwidth   The new rescaled value is then
+gs_var_rescale. This avoids this
+value being rescaled after every complete set of data has been taken. */
+
+templ1 = gs_var;
+templ1 = templ1*pulse_bwdth;
+templ1 = templ1/1070L;
+ret = dacmaxlong + templ1;
+if (ret < 0 ){
+		printf(" Slice thickness too small for pulse selected ");
+		goto end;
+		}
+gs_var_rescale = templ1;
+
+/*    GR_COMP is the amplitude of the read preparation pulse. gr_var is not
+calculated by PARSETUP in this program. So it has to be calculated below. This
+calculation is complicated to allow for overflows ie > 32767. The basic
+calculation is as follows :
+Grad required in ppl units = (spectral width/FOV)* (dacmax/gmax) */
+
+templ1 = scale( 10,10000, sample_period);	/* This is the bandwidth/100*/
+templ2 = grad_var[0];
+templ1 = dacmaxlong*templ1*100L/(templ2*fovread);
+
+if ( (templ1- dacmaxlong) > 0 ) {
+		printf(" FOV too small \n");
+		goto end;
+	}
+gr_var = - templ1;
+templ1 = tacq_2 +(tramp/2);
+templ2 = tref+tramp;
+templ3 = templ1 * gr_var;
+templ3 = templ3/templ2;
+ret = dacmaxlong +templ3;
+if (ret < 0 ) {
+	printf(" FOV too small in read direction");
+	goto end;
+	}
+gr_comp = templ3;
+
+
+BASEMATRIX(0, 0 ,0)  /* Calcluate Base matrix */
+delay(caldelay,us);  /* Matrix calculation delay of 100 us */
+
+/* macro call to avoid initial glitch from 3031 board */
+
+	MR3031_DEGLITCH
+	MR3040_DEGLITCH
+
+ /* Create gradient lists we will be using for the slice, read and phase
+    profiles. The phase profile will also be used for the
+    crusher pulse on the phase and slice after acquisition */
+
+
+clock = tramp/5 ;/* 100 usec is the min tramp which sets the clock
+			 to 10 ie 20*100ns = 2usec */
+MR3040_Clock(clock);
+
+MR3040_SetListAddress(0);
+grad_list = MR3040_InitList();
+POSPULSE_HOLD()
+
+
+
+
+
+/* Now use the offset macros to calculate
+the offsets in terms of frequency and phase increments.
+They work as follows:-
+1.READOFF returns the value of the read offset in Hz to
+read_freq_long and a 16 bit conversion to fov_read_freq plus kHz_new2 and Hz_new2
+2.PHASEOFF returns the number of phase increments to be added to the
+receiver phase each time a new line of k space is acquired. This is
+passed back to the variable fov_phase_deg.
+3. SLICEOFF returns the value of the slice offset in Hz to the variable
+slice_freq_long and a 16 bit conversion to fov_slice_freq plus kHz_new and Hz_new */
+
+	SELECTSLICE( current_slice )
+	READOFF(fov_read_off,sample_period,scale_read_off,read_freq_long,fov_read_freq,kHz_new2,Hz_new2)
+	PHASEOFF(fov_phase_off,phase_res,scale_phase_off,fov_phase_deg)
+	SLICEOFF(fov_slice_off,pulse_bwdth,scale_slice_off,slice_freq_long,fov_slice_freq,kHz_new,Hz_new)
+
+
+/************ RF RECEIVE PHASE INCREMENT*******************
+************ TO ACHIEVE OFFSET IN PHASE ENCODE DIRECTION ****
+
+The phase of the receiver is incremented by fov_phase_deg
+on each phase encode view.This increment only takes place in the
+phase encode loop. This has the effect of a psuedo frequency shift
+in the phase encode direction. The image is then offset by the
+corresponding amount in the phase encode direction.
+fov_phase_deg =  the number of phase_increments required.
+The phase_res is used to evaluate the number of increments for a 360
+deg phase shift. If the receiver phase exceeds 360 deg then it is
+set to the remainder after division of 360 deg via the % function
+
+***********************************************************/
+
+
+
+
+
+
+
+
+sync(); /* Synchronise to 100kHz.*/
+
+starttimer();   /* Start pc timer for time of overheads eg matrix calcs.*/
+time = 0;   /* Initial overhead time */
+
+completed_av = 0;
+averages_loop:
+
+/* Calculate delays for accurate echo time. Place result in te_ms and te_us
+for the ms and us components respectively. These two values are executed before
+and after the phase encode pulse so that this gradient pulse is centred wrt 90 and
+180 RF pulses.The value for trmin is held in templ2. In this sequence the slice refocussing
+is done after the 180 pulse. So the calculation for TEMIN contains an extra term (t_refocus)
+the refocussing time. This time is executed before the 180 deg pulse to balance
+out the same delay executed after the 180 deg pulse for slice refocussing.
+t_gs_comp is the extra time for slice compensation */
+
+t_refocus = ((tsel90+tramp)/2) + t_gs_comp;
+t_refocus_2 = t_refocus/2;   /* This is used later for a delay pre and post phase encode*/
+
+/* Check that the t_gs_comp selected does not give a value < 4 to t_refocus_2. Otherwise
+an infinite delay will be executed if it is passed over to delay function. (This is
+unlikely  but is included just as a safety precaution */
+if (t_refocus_2 < 4) {
+	printf(" The slice compensation time selected is too\n negative. Please increase\n");
+	t_refocus = 8;
+	t_refocus_2 = 4;
+	}
+
+textra = (tsel90/2) + 2*tramp;	/* extra delay to make up to te after 180 deg pulse.*/
+templ1    = (tsel90/2) + (4*tramp) + tacq_2 + (tsel180/2) + tcrush +  t_refocus;  /* This is (minimum TE)/2*/
+/* Now report the minimum value of TE and halt the program if the TE selected is less than the
+minimum TE allowed. This minimun value is rounded up or down to the nearest millisecond  with the
+micro second to millisecond conversion macro */
+
+if (report_on == 1) {
+		US_TO_MS(templ1*2, ret)
+		printf(" Min TE = %d ms \n ", ret);
+		}
+templ3 = te;  /* templ3 is then multipied by 500 to convert to usecs and divide by 2.*/
+templ3 = (templ3*500l) - templ1;   /* If temin has been rounded down set templ3 = 0*/
+if (templ3 < 0 && templ3 > -500 ) templ3 =0;
+if (templ3 < 0 ) {
+		US_TO_MS(templ3*2, ret)
+		printf(" TE is too short by %d ms\n", - ret);
+		goto end;
+	}
+
+/* Now calulate make up time to te and put result in te_ms, te_us */
+templ1    = (tsel90/2) + (4*tramp) + tref + (tsel180/2) + tcrush + t_refocus;
+templ3 = te;  /* templ3 is then multipied by 500 to convert to usecs and divide by 2.*/
+templ3 = (templ3*500l) - templ1;   /* Overhead time to make up to te (pre-180)*/
+
+templ3=templ3/2;   /* The te extension is halfed so that half the delay is executed*/
+te_ms=templ3/1000;  /* Prior to the phase encode pulse and half post phase encode pulse*/
+templ1  = 1000*te_ms;
+te_us=templ3 - templ1;
+
+/* now calculate make up time to te after 180 pulse */
+templ1    = (tsel90/2) + (4*tramp) + tacq_2 + (tsel180/2) + tcrush + t_refocus;  /* This is (minimum TE)/2*/
+templ3 = te;  /* templ3 is then multipied by 500 to convert to usecs and divide by 2.*/
+templ3 = (templ3*500l) - templ1;   /* Overhead time to make up to te (pre-180)*/
+te_ms_2 = templ3/1000;
+templ1 = 1000*te_ms_2;
+te_us_2 = templ3 - templ1;
+
+
+/* Calculations supporting real-time adjustments. Check for overflow */
+MR3040_SelectMatrix( calc_mat ); /* Select unused matrix during calcs */
+
+templ3 = gr_comp + gr_comp_scale;
+gr_comp_s = templ3;
+if (templ3 + dacmaxlong < 0) {
+	printf("Reduce Read compensation\n");
+	gr_comp_s = -dacmax;
+    }
+
+/* Calculate the matrices for this phase-encode step.
+ Only the phase-encoding and refocus matrices needs to
+be rescaled, but recalculate all matrices for real time updates
+of angulations */
+
+CREATE_MATRIX( ss_mat, gs_on*gs_var_rescale, 0 ,0)
+delay( caldelay, us );
+CREATE_MATRIX(aq_mat, gr_on*gr_var,0 ,0)
+delay( caldelay, us );
+CREATE_MATRIX(read_prep_mat, gr_on*gr_comp_s, 0, 0)
+delay( caldelay, us);
+
+
+/* Set up receive frequency buffer and select the frequency for the current slice.*/
+
+	frequency_buffer(1);
+	frequency(MHz, kHz+kHz_new2, Hz+Hz_new2, rx1MHz);
+	offset_frequency(fov_read_freq+rec_freq);
+
+	frequency_buffer(0);
+	frequency(MHz, kHz+khz_new, Hz+hz_new, rx1MHz);
+	offset_frequency(fov_slice_freq);
+	reset_frequency();
+
+/* Set phase according to PHASE_CYCLE keyword and acquisition number */
+
+ret = scale(90,1000, phase_res); /* if phase_inc =225 then ret will = 400
+			transmitter phase of 90 is alternated but 180 remains at zero  */
+phase_90 = aqphase(completed_av,phase_cycle)*ret + deg_90;
+phase_180 = 0;
+
+/* Set pulse multipliers acccording to the rf calibration value  */
+
+p90_mul = scale(rfcal,alpha,90);
+p180_mul = scale(rfcal,p180_scale,100);
+if (p90_mul > 2047) p90_mul = 2047;
+if(p180_mul > 2047) p180_mul = 2047;
+
+/* Set Obs Mod for Narrowband*/
+
+rf_on = 0;
+if(obs_mod_level > 0) rf_on = 4;
+
+
+hostrequest();
+resync();
+
+/********** SEQUENCE STARTS HERE **********/
+
+
+phase(phase_90);     /* set transmitter phase for 90 deg pulse.*/
+MR3040_SetList( grad_list, CHANNEL_S );
+MR3040_SelectMatrix( ss_mat );
+
+/* The next section calculates the delay times required in ms (tr_ms) and micro
+secs (tr_us) allowing for the duration of the experiment and any overhead times
+so that tr is a true repetition time. The actual delays are executed just
+before the start of the sequence so that the overhead of the following calculations
+are also taken into account. */
+templ1 = te*1000L + tsel90/2L + 2L*tramp + tacq_2 + tfilter + 4000;
+trmin = templ1/1000L;
+templ3=tr*1000L;
+
+if (report_on == 1)
+	{
+	printf(" Min TR = %d ms \n ", trmin);
+	}
+
+if(tr > trmin){
+	templ3=templ3 - templ1;
+	tr_us=templ3;
+
+	tr_ms = tr - trmin;
+	if( tr_us < 4) tr_us = 4;
+	}
+if (tr_ms > 0) {
+	time = gettimer();
+	delay(tr_ms, ms);
+	delay(tr_us,us);
+}
+else {
+	if( tr_us < 4) tr_us = 4;
+	time = gettimer();
+	delay(tr_us, us);
+}
+
+/*printf("tr=%d, tr_ms=%d, tr_us=%d\n", tr, tr_ms, tr_us);*/
+
+MR3040_Start(CHANNEL_S);
+MR3031_RFSTART(rfnum,tsel90,p90_mul,tramp,rf_on)
+MR3040_CONTINUE(CHANNEL_S);
+delay(tramp,us);
+
+ /* Start phase-encoding and read dephase */
+
+MR3040_SelectMatrix( read_prep_mat );
+if( te_ms > 0) delay( te_ms,ms);      /*  1st Half Extra delay(ms) to make up to TE*/
+if( te_us > 4) delay( te_us,us);      /* 1st Half Extra delay(us) to make up to TE*/
+delay(t_refocus_2,us);      /* This makes up for refocus delay after the 180 pulse*/
+MR3040_Setlist( grad_list, CHANNEL_S);
+MR3040_Start( CHANNEL_S);
+delay( tramp,us);
+delay(tref,us);
+MR3040_Continue( CHANNEL_S);
+delay(tramp,us);
+if( te_ms > 0) delay( te_ms,ms);      /*  2nd Half Extra delay(ms) to make up to TE*/
+if( te_us > 4) delay( te_us,us);      /* 2nd Half Extra delay(us) to make up to TE*/
+phase(phase_180);  /* set transmitter phase for 180 deg pulse*/
+ret = t_refocus_2 - 29;	/* The '29' is the time to set transmitter phase in usecs*/
+delay(ret,us);  /* This makes up for the refocus delay  after the 180 pulse*/
+
+/* Reassign slice list to channel s and select ss matrix then output 180 deg
+pulse with selection gradient and refocussing lobe (after 180 deg pulse Also
+reassign read list to channel R */
+MR3040_SelectMatrix( ss_mat );
+MR3040_SetList( grad_list, CHANNEL_S );
+ret = t_refocus ;
+MR3040_Start(CHANNEL_S);
+MR3031_RFSTART(rfnum,tsel180,p180_mul,tramp+tcrush,rf_on)
+delay(ret,us);
+delay(tcrush,us);
+MR3040_CONTINUE(CHANNEL_S);
+delay(tramp,us);
+
+if( te_ms_2 > 0) delay( te_ms_2,ms);
+if( te_us_2 > 4) delay( te_us_2,us);
+delay(textra,us);    /* extra delay to make up to te.*/
+
+/* reset receive frequency for acquisition */
+frequency_buffer(1);
+reset_frequency();
+
+ /* Select  acquisition matrix and do it */
+
+MR3040_SelectMatrix( aq_mat );
+MR3040_Setlist(grad_list,CHANNEL_S);
+MR3040_Start(CHANNEL_S);
+delay(tramp,us);
+acquire( sample_period, no_samples );
+MR3040_Continue(CHANNEL_S);
+delay(tramp,us);
+
+starttimer(); /* time overheads ie matrix calculations etc */
+
+completed_av=completed_av+1;
+if(completed_av < no_averages)
+goto averages_loop;
+
+end:
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+
+	26 Aug  98  SR - PPH and SEQ file updates
+	10 Sept 98  AF - new opt RF pulses and assymetric RF pulses added.
+					 stdcn_15 removed
+	21 April 99 SR - Tref added to paramlist
+	Sept 2008 PJD -\\ comments and obs. mod. eliminated, TE and TR timings checked,
+			frequency offset range increased, RF bandwidths checked, clock
+			variable range checked. This sequence is still untidy, but appears to
+			work correctly now.
+
+***************************************************************************/

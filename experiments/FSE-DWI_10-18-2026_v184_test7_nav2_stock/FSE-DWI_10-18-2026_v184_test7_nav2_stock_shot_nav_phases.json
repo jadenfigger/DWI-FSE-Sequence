@@ -1,0 +1,168 @@
+[
+  {
+    "Mode": "constant+linear",
+    "ReferenceShot": 3,
+    "MinimumSNR": 3.0,
+    "MinimumCoherence": 0.65,
+    "Estimates": [
+      {
+        "shot": 0,
+        "constant_rad": 0.05964561462098231,
+        "linear_rad_per_voxel": 0.0009604221150238465,
+        "navigator_snr": 295.3100166301902,
+        "coherence": 0.9999208037970427,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 1,
+        "constant_rad": 0.12253913971474918,
+        "linear_rad_per_voxel": 0.00027361786106464627,
+        "navigator_snr": 267.26142414306145,
+        "coherence": 0.9999693094298763,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 2,
+        "constant_rad": 0.12762754156976913,
+        "linear_rad_per_voxel": 0.0007269758651800765,
+        "navigator_snr": 328.0551497427648,
+        "coherence": 0.9999731233862248,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 3,
+        "constant_rad": 0.0,
+        "linear_rad_per_voxel": 0.0,
+        "navigator_snr": 424.67832985186374,
+        "coherence": 0.9999999999999999,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 4,
+        "constant_rad": 0.12057273244557506,
+        "linear_rad_per_voxel": 0.0004529948036137347,
+        "navigator_snr": 356.62577264114225,
+        "coherence": 0.999973510781073,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 5,
+        "constant_rad": -0.01782688338509067,
+        "linear_rad_per_voxel": 0.001984551971792045,
+        "navigator_snr": 330.9905093651875,
+        "coherence": 0.9999510862624941,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 6,
+        "constant_rad": 0.06879707961967917,
+        "linear_rad_per_voxel": 0.0006826798852799565,
+        "navigator_snr": 380.82874246264385,
+        "coherence": 0.9999754285075322,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 7,
+        "constant_rad": 0.08536975909213695,
+        "linear_rad_per_voxel": 0.0004814155054879612,
+        "navigator_snr": 321.07136449909336,
+        "coherence": 0.9999713596388186,
+        "applied": true,
+        "disposition": "applied"
+      }
+    ],
+    "Units": "constant_rad; linear_rad_per_voxel at x-(samples-1)/2",
+    "Experiment": 1,
+    "Slice": 1
+  },
+  {
+    "Mode": "constant+linear",
+    "ReferenceShot": 2,
+    "MinimumSNR": 3.0,
+    "MinimumCoherence": 0.65,
+    "Estimates": [
+      {
+        "shot": 0,
+        "constant_rad": 0.11988776315585448,
+        "linear_rad_per_voxel": 0.0002560652150108838,
+        "navigator_snr": 339.35580387979843,
+        "coherence": 0.9999328730623216,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 1,
+        "constant_rad": 0.05288555746809474,
+        "linear_rad_per_voxel": 0.001263172167965443,
+        "navigator_snr": 309.37303964253795,
+        "coherence": 0.9999808163362649,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 2,
+        "constant_rad": 0.0,
+        "linear_rad_per_voxel": 0.0,
+        "navigator_snr": 432.53906173433575,
+        "coherence": 1.0,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 3,
+        "constant_rad": 0.07709844495904117,
+        "linear_rad_per_voxel": 0.0006356863510629166,
+        "navigator_snr": 300.66434443632954,
+        "coherence": 0.9998807976685774,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 4,
+        "constant_rad": 0.09669285326732248,
+        "linear_rad_per_voxel": 3.3631301248887554e-05,
+        "navigator_snr": 326.1564094272199,
+        "coherence": 0.9999888651479009,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 5,
+        "constant_rad": 0.049811049385197495,
+        "linear_rad_per_voxel": 0.0002808138526323802,
+        "navigator_snr": 330.8669217853583,
+        "coherence": 0.9999481527569365,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 6,
+        "constant_rad": 0.10255364394549445,
+        "linear_rad_per_voxel": 0.000795082019699426,
+        "navigator_snr": 348.33261186014323,
+        "coherence": 0.9999835148912918,
+        "applied": true,
+        "disposition": "applied"
+      },
+      {
+        "shot": 7,
+        "constant_rad": -0.012874724438825638,
+        "linear_rad_per_voxel": -0.00028321058743759287,
+        "navigator_snr": 375.1078995352475,
+        "coherence": 0.9999952962154374,
+        "applied": true,
+        "disposition": "applied"
+      }
+    ],
+    "Units": "constant_rad; linear_rad_per_voxel at x-(samples-1)/2",
+    "Experiment": 2,
+    "Slice": 1
+  }
+]

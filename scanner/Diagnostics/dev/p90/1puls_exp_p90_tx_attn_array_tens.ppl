@@ -1,0 +1,222 @@
+/************************************************************************
+       1puls.ppl     		                                        
+
+Author:     MR Solutions Ltd
+Date:       01 June 2009
+Version:    2.0 For MR6000 systems
+
+    Single hard pulse and acquire, with phase cycling.              
+	Receive frequency control available.				
+	Possibility to select the value of tramp to set the clock       
+	in order to avoid MR3040 D.C. offset error (minimum set 	
+	for the clock is 2usec per point). 				
+                                                                       
+       Hardware Compatibility : Runs on systems with MR 3020 pp,       
+                                the r.f. channel on a MR 3031          
+				 and the gradient channels on an  MR 3040.                               
+                                                                       
+************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd.seq" pf1
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+/* PARAMLIST
+SPECTRAL_WIDTH 									1000, 400000, 50000, 					sample_period 			;
+DSP_ROUTINE "c:\smis\dsp" ;
+OBSERVE_FREQUENCY "1H", 						-25000000, 25000000, 0, 				MHz, kHz, Hz, rx1MHz 	;
+EDITTEXT "Receive Frequency  ","Hz ",			"%i",-32767,32767,0,1,					rec_freq 				;
+DISCARD 										0,10,0,									no_discard 				;
+NO_SAMPLES 										64, 30000, 256, 						no_samples 				;
+NO_AVERAGES 									1, 10000, 1, 							no_averages 			;
+EXPERIMENT_ARRAY 								1, 10000, 10, 							no_experiments 			;
+PHASE_CYCLE 									1, 4, 1, 								phase_cycle 			;
+EDITTEXT  "Ring down delay    ","us ",			"%d",11,3000,70,1,						trdd					;
+EDITTEXT  "90 degree pulse    ","us ",			"%d",10,10000,1000,1,					p90 					;
+EDITTEXT  "Ramp time (multiple of 5 only)",		"us","%d",100,1000,1000,1,				tramp 					;
+SCROLLBAR "Obs. Mod. Level ","(0 = off)",		"%u",0,1,1,0.25,						obs_mod_level 			;
+SCROLLBAR "90 pulse amplitude ","%  ",			"%.2f",0,2047,1024,20.47,				p90_amp 				;
+EDITTEXT  "Repetition time    ","ms ",			"%d",10,32767,1000,1,					tr 						;
+EDITTEXT  "Experiment delay   ","ms ",			"%d",0,32767,10,1,						exp_delay 				;
+SCROLLBAR "Tx attenuation starting value",		"dB  ","%.1f",-459,0,-459,10,			tx_attn_Fst				;
+SCROLLBAR "Tx attenuation end value","dB  		","%.1f",-459,0,-459,10,				tx_attn_Lst				;
+END
+*/
+
+#include "c:\smis\include\stdfn_15.pph"
+#include "c:\smis\include\var_15.pph"
+#include "c:\smis\include\m3040_15.pph"
+#include "c:\smis\include\m3031_15.pph"
+
+void reset_phase();
+void streamon();
+void systemout(int eightbit);
+
+main(){
+
+const texec1 26;        /* execution time of statements between end of rf pulse and acquisition in us.*/
+
+/* Declare ints and common ints not in var_15.pph.*/
+
+int trdd, tradd, trddextend, completed_av, trextend;
+common int p90, p90_amp;
+int temp;
+int completed_ex, no_experiments;
+common int exp_delay;
+common int pts_mask;
+/* 20201120 variables added */
+int tx_attn_Curr, tx_attn_Fst, tx_attn_Lst, no_attn_steps;
+common int test_var;
+
+
+/* Test that experimental parameters are allowed.*/
+	\\reset_phase();
+	
+        if (phase_cycle == 2){
+                if ((no_averages & 1) != 0){
+                printf("\nNo. Averages is not a multiple of 2");
+                goto end; }
+        }
+        if (phase_cycle == 4){
+                if ((no_averages & 3) != 0){
+                printf("\nNo. Averages is not a multiple of 4");
+                goto end; }
+        }
+
+/* Calculate delay for accurate relaxation time (in ms).*/
+
+        tacq=scale(no_samples+no_discard,sample_period,10000); /* in ms.*/
+        tradd = tacq + 2; 					/* add 2 ms for acquire and looping to execute.*/
+        trddextend = trdd - texec1 - 33; 	/* Ring down delay in us. texec1 is the empirically determined duration of the commands following the 
+											end of the RF pulse but preceding the acquisition command. The 33us is the empirically determined delay
+											between the acquisition command and the start of the acquisition. PJD 26/9/2008*/
+		
+		if(trddextend<4){
+        printf("\nRing down delay time %d us too short",-(trddextend-4));
+        goto end; }
+	
+/* 20201123 Tx attenuation steps check and output */
+/* 20230215 Modded to give increments of 10 (i.e. 1 dB) */
+	
+	no_attn_steps = ( Tx_attn_Lst - Tx_attn_Fst + 10 ) / 10;
+	
+	printf("\nMinimum Tx attenuator value: %d", Tx_attn_Fst);
+	printf("\nMaximum Tx attenuator value: %d", Tx_attn_Lst);
+	printf("\nNo. Tx attn steps: %d\n", no_attn_steps);
+
+/* Initialisation*/
+	
+	streamon();
+	
+        phase_increment(400);   /* 90 degree steps.*/
+        discard(no_discard);    /* If necessary discard points using digital filters.*/
+
+	MR3031_DEGLITCH /* macro call to remove initial glitch from MR3031*/
+
+/* The base matrix calculates nominal gradient strengths*/
+
+	BASEMATRIX( 0,0,0 )  /* Calcluate Base matrix */
+	delay(caldelay,us);  /* Matrix calculation delay of 100 us */
+
+	MR3040_DEGLITCH
+
+/*  Synchronise to 100 kHz.*/
+        sync();
+		
+/* 20201123 Set initial Tx attenuator value */
+	tx_attn_Curr = tx_attn_Fst;
+
+/* ********** MAIN ACQUISITION LOOP ***********/
+
+ 	completed_ex = 0;
+ 	experiments_loop:
+		
+        completed_av = 0;
+        averages_loop:
+
+/* Update instrument parameters.*/
+
+        hostrequest();
+
+	systemout(pts_mask);
+	
+/* 20201120 set Tx attenuator */
+	
+	SetObsModGain(tx_attn_Curr);
+	printf("\nCurrent transmit attenuation: %d ddB", tx_attn_Curr);
+
+rf_on = 0 ;
+if ( obs_mod_level > 0 ) rf_on = 4 ;
+
+/* Set up frequency buffers.*/
+
+        frequency_buffer(1); 
+        frequency(MHz, kHz, Hz, rx1MHz);
+        offset_frequency(rec_freq);
+        
+        frequency_buffer(0);
+        frequency(MHz, kHz, Hz, rx1MHz);
+
+/* Set tr interactively.*/
+
+        trextend = tr-tradd;
+        if(trextend<0){
+        printf("\nRelaxation time %d ms too short",-trextend);
+        goto end; }
+
+/* Set phase according to phase cycle.*/
+
+        phase(aqphase(completed_av,phase_cycle));
+
+/* Relaxation delay.*/
+
+        delay (trextend,ms);
+
+/* Synchronise sequence to adc.*/
+
+        resync();
+
+	clock=tramp/5; 		/* 100usec is the min tramp which set the clock to 20 i.e.
+				   20*100ns=2usec(This is the chosen minimum setting of 
+				   the clock */
+	MR3040_Clock(clock);
+
+
+	MR3031_HARDPULSE(tramp,p90,p90_amp,rf_on)
+		/*starttimer();*/
+        frequency_buffer(1);
+        reset_frequency();
+
+        delay (trddextend,us);
+		/*temp=gettimer();
+		printf("%d", temp);*/
+        acquire(sample_period, no_samples);
+
+        completed_av=completed_av+1;
+        if(completed_av < no_averages)
+        goto averages_loop;
+		
+		if (exp_delay>0) delay (exp_delay,ms);
+		
+        completed_ex=completed_ex+1;
+	/*20201123 Increment tx attn counter */
+	/*20230215 changed increment from 1 to 10 */
+		tx_attn_Curr = tx_attn_Curr + 10;
+		/*printf("\nCurrent attenuation: %d", tx_attn_Curr);*/
+        if(completed_ex < no_experiments)
+        goto experiments_loop;
+		
+end:
+
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+						
+	26 Aug  98  SR - PPH and SEQ file updates
+	Sept 2008 PJD - // comments and obs. mod. eliminated, TE and TR timings checked,
+			frequency offset range increased, RF bandwidths checked, clock
+			variable range checked.
+	Nov 2020 Incrementing Tx attenuator with experiments in order to semi-automate p90
+			search.
+***************************************************************************/

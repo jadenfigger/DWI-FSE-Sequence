@@ -1,0 +1,89 @@
+{
+  "scope": "Dense midpoint quadrature on the nominal 1-mm slice; first imaging train with source-mapped timing, not scanner qualification.",
+  "conditions": {
+    "candidate_ids": [
+      "stock_3lobe_1332us",
+      "current_paired_1332us",
+      "vendor_5lobe_2000us",
+      "slr_tbw2.60000_1332us"
+    ],
+    "etl": [
+      8,
+      16,
+      32
+    ],
+    "phcor0": 200,
+    "initial_excitation_phase_deg": 0.0,
+    "b1_scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "b0_hz": 0,
+    "t1_s": 3.0,
+    "t2_s": [
+      0.08,
+      0.2
+    ],
+    "phase_voxel_points": 8,
+    "z_interval_mm": [
+      -0.5,
+      0.5
+    ],
+    "quadrature": "equally spaced midpoint grid",
+    "grid_sizes_attempted": [
+      1024,
+      2048,
+      4096
+    ],
+    "selected_grid_n": 4096,
+    "timing": {
+      "stock_current_pair_slr_short": "rfnum1 / 1332 us / ESP 11 ms",
+      "vendor_five_lobe": "rfnum4 / 2000 us / ESP 12 ms"
+    },
+    "mapped_protocol": "actual PPL/PPR source schedules via map_events, shot 2 first imaging train, phase encoding retained, gradient latency 60 us"
+  },
+  "convergence": {
+    "from_n": 2048,
+    "to_n": 4096,
+    "relative_threshold": 0.01,
+    "absolute_threshold": 1e-05,
+    "maximum_absolute_change": 3.4343875447324923e-06,
+    "maximum_relative_change": 0.0012542877766908097,
+    "checks_requiring_finer_grid": []
+  },
+  "summaries": [
+    {
+      "id": "stock_3lobe_1332us",
+      "label": "Stock three-lobe",
+      "cases": 18,
+      "minimum_late_ratio": 1.0,
+      "median_late_ratio": 1.0,
+      "maximum_late_ratio": 1.0
+    },
+    {
+      "id": "current_paired_1332us",
+      "label": "Current research pair",
+      "cases": 18,
+      "minimum_late_ratio": 0.9774814642913198,
+      "median_late_ratio": 1.0025278105552697,
+      "maximum_late_ratio": 1.0388177483793548
+    },
+    {
+      "id": "vendor_5lobe_2000us",
+      "label": "Vendor five-lobe",
+      "cases": 18,
+      "minimum_late_ratio": 0.15181292191355641,
+      "median_late_ratio": 1.0319022569414413,
+      "maximum_late_ratio": 2.5956171136572523
+    },
+    {
+      "id": "slr_tbw2.60000_1332us",
+      "label": "Basic SLR TBW 2.6",
+      "cases": 18,
+      "minimum_late_ratio": 0.3604551924081758,
+      "median_late_ratio": 1.0039280862711113,
+      "maximum_late_ratio": 1.1952769928701603
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "scope": "Independent direct EventBloch verification of the frozen replacement pair's isolated-neighbor Mz result. Each band starts from equilibrium and is propagated separately through one mapped train; this is not simultaneous multi-slice cross-talk.",
+  "input_hashes": {
+    "candidate_pair_npz": "2603034c31b9d80537052fb2d6752d176c68e005d1fd72acedbbadd78933d326",
+    "stock_rf_library": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "ppl": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+    "ppr": "caa3169959d3146ab796b63ed5b73e3fd27cd2f27378403b82ec12f75fa55891"
+  },
+  "candidate_hash_expected": "2603034c31b9d80537052fb2d6752d176c68e005d1fd72acedbbadd78933d326",
+  "method": {
+    "simulator": "dwfse.ppl.bloch.EventBloch, direct per-sample Bloch integration on mapped PPL events",
+    "candidate_application": "Pad each 666-sample pair vector with two zeros to match the 668-sample stock event frame; replace only in-memory gated RF amplitudes using the same event multiplier and stock-calibrated transmit gain.",
+    "gradient_and_phase_sign": "Use unmodified PPL/PPR-derived ledger gradients and RF phases with 60-us gradient latency; z enters EventBloch's actual signed Gs*z+df term and free-precession phase. phcor0=200 non-CPMG, B1=1, df=0.",
+    "calibration": "Shared PPR rfcal and stock 90-degree signed-area calibration; not a measured scanner transmit calibration.",
+    "neighbor_bands_mm": [
+      [
+        -3.3,
+        -2.3
+      ],
+      [
+        2.3,
+        3.3
+      ]
+    ],
+    "position_samples_each_band": 65,
+    "phase_encode_y_points": 8,
+    "relaxation_s": {
+      "t1": 3.0,
+      "t2": 0.2
+    },
+    "state_sample": "M and Mz at the center of the final acquired ADC window of the first imaging train.",
+    "checks": [
+      "RF t_go/dwell/multiplier/phase unchanged",
+      "ADC event timing/phase unchanged",
+      "all three mapped gradient events bit-identical",
+      "candidate signed areas equal stock"
+    ]
+  },
+  "conditions": [
+    {
+      "etl": 8,
+      "phase_reference_phcor0": 200,
+      "b1_scale": 1.0,
+      "t1_s": 3.0,
+      "t2_s": 0.2,
+      "z_bands_mm": [
+        [
+          -3.3,
+          -2.3
+        ],
+        [
+          2.3,
+          3.3
+        ]
+      ],
+      "y_grid_points": 8,
+      "y_voxel_width_mm": 0.2734375,
+      "rf_selection_gradient_hz_per_mm_from_mapping": 2128.672963652455,
+      "rf_midpoint_frequency_offsets_hz": {
+        "minus_band_min_max": [
+          4895.947816400647,
+          7024.620780053102
+        ],
+        "plus_band_min_max": [
+          -7024.620780053102,
+          -4895.947816400647
+        ]
+      },
+      "stock": {
+        "center_-2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9975838875339732,
+          "mean_one_minus_mz_at_final_adc_center": 0.0024161124660266736,
+          "min_mz": 0.9779347271664709,
+          "max_mz": 0.9992809911818935
+        },
+        "center_+2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9976139929022758,
+          "mean_one_minus_mz_at_final_adc_center": 0.0023860070977242843,
+          "min_mz": 0.9833151080058642,
+          "max_mz": 0.9992269306098801
+        }
+      },
+      "candidate": {
+        "center_-2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9976008441837527,
+          "mean_one_minus_mz_at_final_adc_center": 0.0023991558162474317,
+          "min_mz": 0.976273237515754,
+          "max_mz": 0.9992857692726906
+        },
+        "center_+2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9976448143987402,
+          "mean_one_minus_mz_at_final_adc_center": 0.0023551856012597075,
+          "min_mz": 0.9818339949203494,
+          "max_mz": 0.9992411047522634
+        }
+      },
+      "candidate_minus_stock_one_minus_mz": {
+        "center_-2.8_mm": -1.695664977924196e-05,
+        "center_+2.8_mm": -3.08214964645768e-05
+      },
+      "rf_pulse_count": 9,
+      "adc_count": 8,
+      "last_adc_event": "ADC8",
+      "eventbloch_stats": {
+        "stock_gradient_changes_inside_rf": 0,
+        "candidate_gradient_changes_inside_rf": 0
+      }
+    },
+    {
+      "etl": 32,
+      "phase_reference_phcor0": 200,
+      "b1_scale": 1.0,
+      "t1_s": 3.0,
+      "t2_s": 0.2,
+      "z_bands_mm": [
+        [
+          -3.3,
+          -2.3
+        ],
+        [
+          2.3,
+          3.3
+        ]
+      ],
+      "y_grid_points": 8,
+      "y_voxel_width_mm": 0.2734375,
+      "rf_selection_gradient_hz_per_mm_from_mapping": 2128.672963652455,
+      "rf_midpoint_frequency_offsets_hz": {
+        "minus_band_min_max": [
+          4895.947816400647,
+          7024.620780053102
+        ],
+        "plus_band_min_max": [
+          -7024.620780053102,
+          -4895.947816400647
+        ]
+      },
+      "stock": {
+        "center_-2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9907433667068657,
+          "mean_one_minus_mz_at_final_adc_center": 0.00925663329313424,
+          "min_mz": 0.7963051714533982,
+          "max_mz": 0.9973507422038038
+        },
+        "center_+2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9908718011210911,
+          "mean_one_minus_mz_at_final_adc_center": 0.009128198878909088,
+          "min_mz": 0.809584775399329,
+          "max_mz": 0.9973136775741506
+        }
+      },
+      "candidate": {
+        "center_-2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9904972242538091,
+          "mean_one_minus_mz_at_final_adc_center": 0.009502775746190942,
+          "min_mz": 0.7798527560349673,
+          "max_mz": 0.997356115896559
+        },
+        "center_+2.8_mm": {
+          "z_samples": 65,
+          "mean_mz_at_final_adc_center": 0.9906320272064503,
+          "mean_one_minus_mz_at_final_adc_center": 0.009367972793549619,
+          "min_mz": 0.7934976875717116,
+          "max_mz": 0.9973250066805642
+        }
+      },
+      "candidate_minus_stock_one_minus_mz": {
+        "center_-2.8_mm": 0.0002461424530567028,
+        "center_+2.8_mm": 0.0002397739146405304
+      },
+      "rf_pulse_count": 33,
+      "adc_count": 32,
+      "last_adc_event": "ADC32",
+      "eventbloch_stats": {
+        "stock_gradient_changes_inside_rf": 0,
+        "candidate_gradient_changes_inside_rf": 0
+      }
+    }
+  ],
+  "limitations": [
+    "Each band is simulated independently from equilibrium. Navigator and previous-slice histories are excluded.",
+    "No simultaneous three-slice evolution or scanner cross-talk path is included.",
+    "A large ratio of 1-Mz can be inflated by stock values near zero; absolute pair-minus-stock difference and Mz are included."
+  ]
+}

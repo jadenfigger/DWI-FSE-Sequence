@@ -1,0 +1,36 @@
+:PPL C:\Diagnostics\Sequences\pre_adj_pjd_2.ppl
+:VAR_ARRAY rfdels, 64, 10
+, 100, 500, 1000, 10000, 19, 22, 25, 28
+, 32, 36, 41, 47, 53, 60, 68, 78
+, 88, 100, 114, 130, 147, 168, 190, 216
+, 246, 280, 318, 361, 411, 467, 531, 603
+, 686, 779, 886, 1007, 1144, 1301, 1479, 1681
+, 1910, 2172, 2468, 2806, 3189, 3625, 4121, 4684
+, 5324, 6052, 6879, 7819, 8887, 10102, 11483, 13052
+, 14836, 16864, 19169, 21789, 24767, 28152, 32000
+:SAMPLE_PERIOD sample_period, 1000, 14, "10.0 KHz 100 µs"
+:DSP_ROUTINE dsp
+:OBSERVE_FREQUENCY "1H 7T", 27929100.0, MHz, kHz, Hz, rx1MHz
+:VAR rec_freq, 0
+:DISCARD no_discard, 2
+:OBLIQUE_ORIENTATION 0
+:X_ANGLE r_angle_var, 0
+:Y_ANGLE p_angle_var, 0
+:Z_ANGLE s_angle_var, 0
+:PHASE_ORIENTATION phase_var, 0
+:GRADIENT_STRENGTH grad_var, 4, 25447, 25447, 25910, 25925
+:VAR tramp, 500
+:VAR grad_amp, 16384
+:VAR gx_on, 0
+:VAR gy_on, 0
+:VAR gz_on, 0
+:VAR tplat, 40
+:NO_ECHOES no_experiments, 4
+:NO_SAMPLES no_samples, 1024
+:NO_AVERAGES no_averages, 10000
+:PHASE_CYCLE phase_cycle, 1
+:VAR trdd, 70
+:VAR p90, 40
+:VAR obs_mod_level, 1
+:VAR p90_amp, 161
+:VAR tr, 500

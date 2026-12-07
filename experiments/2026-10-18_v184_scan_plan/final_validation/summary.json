@@ -1,0 +1,616 @@
+{
+  "scope": "complete actual-PPL source traversal; no vendor or scanner qualification",
+  "status_counts": {
+    "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS": 100
+  },
+  "protocols": [
+    {
+      "id": "02_stock_E8",
+      "ppr_sha256": "8e47e6b2052ae1e4d8941cefd62351d76e52fa3ecc6a6767e0dd78bad49a9a8f",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "02_stock_E16",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "03_pair_E8",
+      "ppr_sha256": "ce0942fbe05d8f8d01d12dd93c4cd8eb08a60743fc5bbdbc613f780b3f6a3c0d",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "03_pair_E16",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+0mm_ph0_stock",
+      "ppr_sha256": "b795d91df3eee77ec376c3593e03134133080462f94bb980b24eddde927c8426",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+0mm_ph0_newrf",
+      "ppr_sha256": "59430f2bdd0a6d30413e8a7f67194035b3ae9a3529dbfe1b09685faa6845fc79",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+0mm_ph1_stock",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+0mm_ph1_newrf",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+1.2mm_ph0_stock",
+      "ppr_sha256": "787b253ffe495347a6c65eb86c711cd180408ec679a3d54c64266e61d309eaed",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+1.2mm_ph0_newrf",
+      "ppr_sha256": "2e187214fab837e95b8c26859d53dcb621b83ff2ae3cb17b39702cb73deeb74e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+1.2mm_ph1_stock",
+      "ppr_sha256": "40bcdb43ae9cc48b4958aa7de244053967e1b1e7d942053f6157891a4c6afc0e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+1.2mm_ph1_newrf",
+      "ppr_sha256": "43d8062b19062254ec1898f5c1ed93dc519d992fd43facce78371daf7e4cb120",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-1.2mm_ph0_stock",
+      "ppr_sha256": "fb5fb90c2fde84f07b34c4b0fe62ee83518af88a34b7665efd466b8bc44ab3a1",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-1.2mm_ph0_newrf",
+      "ppr_sha256": "db97f96ab407c00021f5c04309954a1449695bbc508236aab05a4b2cd36eacaa",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-1.2mm_ph1_stock",
+      "ppr_sha256": "ff1311fa8b030a6165cb797a58e7e7696939f22d8f22c0a49c2413b4bd0da988",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-1.2mm_ph1_newrf",
+      "ppr_sha256": "0b5ca72e595d96cc6ec5a5d070ce68d421de243716b81477a9ba6ea5fb66dd9f",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+2.8mm_ph0_stock",
+      "ppr_sha256": "0d52a6b48a98e6327d4e31fb08d838664c53120c071550ab201dda30d83f3711",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+2.8mm_ph0_newrf",
+      "ppr_sha256": "31eae2e3419aeba690a82a3d286d63996c3c63355e1e5730694df9f012a70129",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+2.8mm_ph1_stock",
+      "ppr_sha256": "dff7b7844b202d5d50bcfd4132d9e5feb747edb74a4941b08371121fc04dfb7a",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_+2.8mm_ph1_newrf",
+      "ppr_sha256": "b12f872ecc5f3b337d31f407a8d77e24925acbbc46077e2e7daaa994c3e10875",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-2.8mm_ph0_stock",
+      "ppr_sha256": "1d994c963420e44955feceb764b5fc7b32ecf0384ab1acb7af6214c0d2a7a1d5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-2.8mm_ph0_newrf",
+      "ppr_sha256": "5c807a3bde9fb5c92bbd49b09cec4f069afd66d54c545e19026bae442b431d5d",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-2.8mm_ph1_stock",
+      "ppr_sha256": "c43c0a578785f5cc3381c63e3707ebd34a0f0a3f259f0b289662149758cd64fe",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_phase_-2.8mm_ph1_newrf",
+      "ppr_sha256": "2bc9e13007b3a126c398f454521fbf635d8f5cfaae12a8df9eaa3d461d45c726",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_highb_+2.8mm_stock",
+      "ppr_sha256": "6f6f64ba000c651f88c1f688f77f008cf33ec6b1db2a76833b53a84f3f9c8e79",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_highb_+2.8mm_newrf",
+      "ppr_sha256": "34030e9a44dc5b3df700d08a8815df33d7deba1dd186564404293907216d9a0b",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_highb_-2.8mm_stock",
+      "ppr_sha256": "39c6af15b3a8eb93a0404460d9d1efa643d8f9ea3c65cabf51ab0751b4c090b6",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T4_highb_-2.8mm_newrf",
+      "ppr_sha256": "38d63d9b035e397413e6410096c5b67e50f97a5341c4238a82ae572f221af593",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_single_-2.8mm_stock",
+      "ppr_sha256": "c43c0a578785f5cc3381c63e3707ebd34a0f0a3f259f0b289662149758cd64fe",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_single_-2.8mm_newrf",
+      "ppr_sha256": "2bc9e13007b3a126c398f454521fbf635d8f5cfaae12a8df9eaa3d461d45c726",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_single_+0mm_stock",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_single_+0mm_newrf",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_single_+2.8mm_stock",
+      "ppr_sha256": "dff7b7844b202d5d50bcfd4132d9e5feb747edb74a4941b08371121fc04dfb7a",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_single_+2.8mm_newrf",
+      "ppr_sha256": "b12f872ecc5f3b337d31f407a8d77e24925acbbc46077e2e7daaa994c3e10875",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_stack_outer28_stock",
+      "ppr_sha256": "22f5b0cb55cceacd05f54eaa86c57661d5c886a644e3cc2d94adaa598c3001f0",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_stack_outer28_newrf",
+      "ppr_sha256": "dbd090492d4373f5157b303c61afd77f32f63bc655a2b77b5b6cfa9ed9106e06",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_stack_inner12_stock",
+      "ppr_sha256": "f2c5f3dac8ca13600294320e9452916572ed771f4b5ea09b3283044f4f66806a",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_stack_inner12_newrf",
+      "ppr_sha256": "98ff0e2fc7475c0db191f6e467b3853de2659e1464c072168f013739a22a0eb4",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_stack_inner10_stock",
+      "ppr_sha256": "4f18a9bf4e4c82be9bfacf0fcea188f26af2b9610b68e132831a3fbe3cf062c7",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T5_stack_inner10_newrf",
+      "ppr_sha256": "83a5b9a2c20b5134ef6113563e09195964517a853091f0a2d986b9a8a3e5495b",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_off_stock",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_off_newrf",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_rect710_mul256_stock",
+      "ppr_sha256": "33f18ffb6ccd77924b59227ceffb006b37cf7f52b7159dcb58868f8fec6af1a5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_rect710_mul256_newrf",
+      "ppr_sha256": "a224a638f5e1d69f9bdb96a7e1c0f0c038076564b036f196a196a3b356306733",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_gauss7ms_mul51_stock",
+      "ppr_sha256": "d1a7b9b2c8361a9f2c37df833e1bda669b05e266c2f29f0d65e731011f4d40c9",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_gauss7ms_mul51_newrf",
+      "ppr_sha256": "ef475a484e85e9a9cf0918ff87bb621eb16c59790aef08793dab283ac42fb0f2",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_off_extra_stock",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T6_CHESS_off_extra_newrf",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav0_stock",
+      "ppr_sha256": "bca9014c337f5043d0ee761b9391b687f249045a5300c3eff208dad8e6c55b50",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav0_newrf",
+      "ppr_sha256": "7462b796acf756599be85588b4543279808e3f986de9f8a0e9ab92d645a754d6",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav1_stock",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav1_newrf",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav2_stock",
+      "ppr_sha256": "983832158dfa0f0fc43b892a8450c902e12abecae8be7c6fc32030c7fc4badb9",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav2_newrf",
+      "ppr_sha256": "71d1648498dff1f5af37593e64a493b8e7a88e1f86c564b961a42e29d1a95926",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav2_wide_lowhigh_stock",
+      "ppr_sha256": "346a8528aadda75c8ea36b8a8b14cea68cf18291f32457893f34a741ebc317f4",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T7_nav2_wide_lowhigh_newrf",
+      "ppr_sha256": "f74798de187bfa6abb8f6fe3a9aef343f49b5b451391e3175515692df3450103",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_tune_combined_stock",
+      "ppr_sha256": "3c1f58aac7528ca7bf3722cad5d7335cd22c6180d6924fa3b00398d096a78a32",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_tune_combined_newrf",
+      "ppr_sha256": "82f03aab496b349a4cf596859c5cc0e882218673fde5285ee3bd7507e15c5d4d",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_control_b100_x30_d4_stock",
+      "ppr_sha256": "f9571f319e5524e9cf494cab5471c2cab36fe86228911c1201a2693e363c36c5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_control_b100_x30_d4_newrf",
+      "ppr_sha256": "43fd443977f01a9b695ab135aa2b7f7641857085b1a7759d7164cd00c6e5fd55",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_control_b300_y35_d4_stock",
+      "ppr_sha256": "4ed90b6a0b92afdb52b20ff8b4d131339ef5c65641381ecbb329f13724ab5c74",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_control_b300_y35_d4_newrf",
+      "ppr_sha256": "afbcb293ddbd940352756855b1bc19f28ec3a7a459ce9048a12a1a0dd2f81db1",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_control_b600_z35_d5_stock",
+      "ppr_sha256": "1b490d6f65e89bf31a642a03b793c1653c9fdff0bb42840d91546e5abefd563d",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T8_TE_control_b600_z35_d5_newrf",
+      "ppr_sha256": "2e758dbd21932fba43dce7c430ffdbc22a123b5ee95149d408f8c6a44ee73526",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T9_directional_60_stock",
+      "ppr_sha256": "129bd13687aca5abb1866c74c8603e813eb23e70b0e6484ce50f272b326e9494",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T9_directional_60_newrf",
+      "ppr_sha256": "036f6a76b08b0bdd6a2cd8ecce22399d2f642d15ea86df9c86af76db534a46a2",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_off_stock",
+      "ppr_sha256": "9733f432ffb0e15db23a636a578b4538c8643e271d77e1d1a396b205bb45ae1f",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_off_newrf",
+      "ppr_sha256": "f5a28490375d530a45cefda1f7d326a0dbd5add224b7de1f61b8eb1320b684ae",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_rect710_mul256_stock",
+      "ppr_sha256": "6f5702316b376db8def65bac150de7763eeebd87395978e5d59079b79d9e0f96",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_rect710_mul256_newrf",
+      "ppr_sha256": "f77ef9e0e93d3274eba8e6eb870004bd804a14ae99e735b89c4321377470a82f",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_gauss7ms_mul51_stock",
+      "ppr_sha256": "915b0c40626dae08b8bfbe694a48f0e1070bd26bc657c540da53dec9c7e76f7c",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_gauss7ms_mul51_newrf",
+      "ppr_sha256": "9b4fe83bbeb3f08921d2fc271ab871873f1fff5b1c17e3699481d03148b8df6c",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_b1000z_off_extra_stock",
+      "ppr_sha256": "eb840a33264c527130af741a19f0167f62dcd00801027f8b29cfe1b511b32702",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T10_ADC_b1000z_off_extra_newrf",
+      "ppr_sha256": "42ce7b615f4c2252369d35180bfb5e732c8a3d65a28ba003a5823d8b6c9042bc",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_control_stock",
+      "ppr_sha256": "660bbd0d64ed9461978cd8053155cad2c780e45845448b0ef5bc042f97b7d898",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_control_newrf",
+      "ppr_sha256": "c7a4e529fba54a0fe46b74288cf712816a03b101deca87b7433634cab42126e4",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_ETL32_stock",
+      "ppr_sha256": "b7c6144af9eb698faa9483e1d7eb22a1e7e3f71e73bb53116edc93bb27d079c4",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_ETL32_newrf",
+      "ppr_sha256": "f29734f13ce537421aea130c3b98f217a2701e9e3c6293cd7d5f158fa4dff221",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_TE60_stock",
+      "ppr_sha256": "a761fabd20a137807f6e66e5859b181154e01741d2de2e2c03e7781d462b1dca",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_TE60_newrf",
+      "ppr_sha256": "d201be0d116ebcf57bb3e34e165581ecf089400e41967f3a6a57d7ce95ce9a7b",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_TR1000_stock",
+      "ppr_sha256": "f4b5832a6b7828fea5314279a73956daea613543100f625aa52bb408049fa82e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_TR1000_newrf",
+      "ppr_sha256": "5e84a5b7821ea2e4981ae3411a0bf27d0db8ca4a1c4f2a029ba37a83d4ff61bf",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_narrowgap02_at1mm_stock",
+      "ppr_sha256": "8f3ad3e13932a3d91b7cc7f72c6a682bd1742025e6671845e225d3925dd981ec",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_narrowgap02_at1mm_newrf",
+      "ppr_sha256": "050964ac1b82a3e5e1f88df999e0c0876e496639cf3413d39d6f3816bbbb614b",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_thin08_gap02_stock",
+      "ppr_sha256": "ad06c110bcd151b3d4bf9298f550e269fa88a8b7f98be8f35c7f1e17f02f56fc",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T11_thin08_gap02_newrf",
+      "ppr_sha256": "79725c3268816e82c2aea96315eaeffbcbd4c32e9887c6ab792fa7696140891b",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T12_combined_thin08_zero_gap_c-08_stock",
+      "ppr_sha256": "c2c0d34b5ae4f35e93c4597258c2533253c41ec10cba04879c3e02f8536001c8",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T12_combined_thin08_zero_gap_c-08_newrf",
+      "ppr_sha256": "e0efa0b60f5c55dcf823c05f6b094e424be5b325129253c299546fb643c7a82d",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_selected_reference_stock",
+      "ppr_sha256": "de564eba0adf907526516f1fb7b704317f616d604d600660cc2b491e512c1df5",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_selected_reference_newrf",
+      "ppr_sha256": "55588af902bdae27bdc3fa5f0ef492bd119eefa93efb541e2d76019115a3301e",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_ADC_closing_stock",
+      "ppr_sha256": "9a73d29389210e92f98a87616933a6adb6a49a6c3a4cd202ea1eeefdf48130d4",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_ADC_closing_newrf",
+      "ppr_sha256": "538cc0f21f9974955a3c6fd64a03f7e72d27eed9bada7e0738f05f4836f2ccc2",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_-3.6_ph0_stock",
+      "ppr_sha256": "ab49d7127c521873266a2296ed3bd68853ef793d6930579329691c37d2768843",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_-3.6_ph0_newrf",
+      "ppr_sha256": "d9607eb2ec48a64efe645d4e146542d1fccebc5f44a718ef18b127c2ada98553",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_-3.6_ph1_stock",
+      "ppr_sha256": "ee84143f40d68d2432826e3f6941bd6f63888a68e40b759ff3cabb88602981a1",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_-3.6_ph1_newrf",
+      "ppr_sha256": "783550bddfdc0a410cf7d1c72579b470cdbc62a5497d4b46bbe755908807dc24",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_+3.6_ph0_stock",
+      "ppr_sha256": "698f0fc7d6cce426b53a6b4ebfaaab88181a9da148cbdc4e6343565918b3c168",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_+3.6_ph0_newrf",
+      "ppr_sha256": "d284a41be7015ad4f0e93fd105048e6e16137e212f317e8e18f8cdd3dbc47bf2",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_+3.6_ph1_stock",
+      "ppr_sha256": "5d6051a510a591875870f4f977d7ec1983810921555968e5702d359b492ec1a1",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    },
+    {
+      "id": "T13_optional_boundary_+3.6_ph1_newrf",
+      "ppr_sha256": "7e9c2e2fdd833e446519adb92048280bc1bf6566a70e57848cd1ac9cb1722ae4",
+      "status": "CONTROL_FLOW_PASS_PLAYBACK_WARNINGS"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "original": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+      "frozen_copy": "frozen_inputs/scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+      "sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db"
+    },
+    {
+      "original": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppl",
+      "frozen_copy": "frozen_inputs/scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84_newrf.ppl",
+      "sha256": "cb97fb4ff16aaf7e0263209ce41dde54852c77bd1badd423baff4a0c09abd5cb"
+    },
+    {
+      "original": "scanner/rf/v184_exc90.seq",
+      "frozen_copy": "frozen_inputs/scanner/rf/v184_exc90.seq",
+      "sha256": "0ca5fe27142f82c00c7357e1527912486aec2d082909259ae39e6599297d9a29"
+    },
+    {
+      "original": "scanner/rf/v184_ref180.seq",
+      "frozen_copy": "frozen_inputs/scanner/rf/v184_ref180.seq",
+      "sha256": "7353073a6b886e9df238ef2f0dc9591dd3f1b7b93857e4ca311143939fc6f8bb"
+    },
+    {
+      "original": "scanner/utilities/19lobsinb.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/19lobsinb.seq",
+      "sha256": "3ba81bab1eecc3854ea9fb4eddfbbc6b6494fc635877b1e800081c856fc45b45"
+    },
+    {
+      "original": "scanner/utilities/9lobsinb.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/9lobsinb.seq",
+      "sha256": "ece93936d5ea4cde463ed900a1657d33e9d7baebb431fa1e4e7541536a0f1403"
+    },
+    {
+      "original": "scanner/utilities/asym.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/asym.seq",
+      "sha256": "f64933e944bb3455c999d85dc2c8b6c559fe24d4ab519314ae777d1b1ba941b5"
+    },
+    {
+      "original": "scanner/utilities/g3040_15.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/g3040_15.seq",
+      "sha256": "9cd5cec17bbd3131d1c90a647b3b84ed9934be9884dfc47c8d9b7607f3006c6b"
+    },
+    {
+      "original": "scanner/utilities/gs_240hz.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/gs_240hz.seq",
+      "sha256": "bc38fcd811b584765eb614042116d3d7fa3579bc79d20cf422b6feb1c1d916ef"
+    },
+    {
+      "original": "scanner/utilities/hypsec.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/hypsec.seq",
+      "sha256": "47685cc6357fc2f00a0e50b2d1da2f8ef370c63d7537db4f1a1aef72809f3aa8"
+    },
+    {
+      "original": "scanner/utilities/m3031_15.pph",
+      "frozen_copy": "frozen_inputs/scanner/utilities/m3031_15.pph",
+      "sha256": "af9949a7e29f106f8c6c4008cc5e2185b1ff07b12bf3556ffdad9210cefa107c"
+    },
+    {
+      "original": "scanner/utilities/m3040_15.pph",
+      "frozen_copy": "frozen_inputs/scanner/utilities/m3040_15.pph",
+      "sha256": "ab47aeb80141f71841a2d8ac600a19b4c3dd9f4a2af56ee8cb807c85d250fc9d"
+    },
+    {
+      "original": "scanner/utilities/offst_20.pph",
+      "frozen_copy": "frozen_inputs/scanner/utilities/offst_20.pph",
+      "sha256": "22229bf45bc167ff330cc33cd2c77cf640ff74463870693c0bd530ac19580516"
+    },
+    {
+      "original": "scanner/utilities/opt90_a.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/opt90_a.seq",
+      "sha256": "4766149124c15b9e65b740b0b9dd1fe4793a2e5954e82747ebfce9bb96e08444"
+    },
+    {
+      "original": "scanner/utilities/opt90_as.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/opt90_as.seq",
+      "sha256": "6119f50a71f181de22a9b55d2d9a1f511c5602413aa173e1e4b6e45dd817fdff"
+    },
+    {
+      "original": "scanner/utilities/presat.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/presat.seq",
+      "sha256": "5c50bb224910527572dca3ac2f160cf4d29d000922a9b0958f82d99224335134"
+    },
+    {
+      "original": "scanner/utilities/rfchess.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/rfchess.seq",
+      "sha256": "2e436f1eb025c447994f3a8996c7004dad7ca911dcbee9d343c612bf027ba28b"
+    },
+    {
+      "original": "scanner/utilities/rfstd44.seq",
+      "frozen_copy": "frozen_inputs/scanner/utilities/rfstd44.seq",
+      "sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29"
+    },
+    {
+      "original": "scanner/utilities/stdfn_15.pph",
+      "frozen_copy": "frozen_inputs/scanner/utilities/stdfn_15.pph",
+      "sha256": "6f3eb7bb49eeb04f5538388b38a352be09fb327cd2d1277d67dbf82900d9faa3"
+    },
+    {
+      "original": "scanner/utilities/tstex_15.pph",
+      "frozen_copy": "frozen_inputs/scanner/utilities/tstex_15.pph",
+      "sha256": "3d64239f42684fcce6d3a3e77134a9cc1aaf6a4139e514470a4777c9be1300af"
+    },
+    {
+      "original": "scanner/utilities/var_20.pph",
+      "frozen_copy": "frozen_inputs/scanner/utilities/var_20.pph",
+      "sha256": "d133e9caeb36851383f3498050bebe8c4ac6910654d3e5fd5e7d531e7cc53ceb"
+    }
+  ],
+  "all_exact_ppr_and_source_hashes_match": true
+}

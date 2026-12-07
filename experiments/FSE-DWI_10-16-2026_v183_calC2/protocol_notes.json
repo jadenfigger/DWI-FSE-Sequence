@@ -1,0 +1,33 @@
+{
+  "tag": "C2",
+  "tier": "1C",
+  "purpose": "Double-angle B1 map, high angle: alpha 120 (else identical to C1)",
+  "offsets": [
+    -1120,
+    0,
+    1120
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": 0,
+    "alpha": 120,
+    "slice_interleave": 1,
+    "tr": 10000,
+    "no_disacq": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calC2",
+  "ppr": "FSE-DWI_10-16-2026_v183_calC2/FSE-DWI_10-16-2026_v183_calC2.ppr",
+  "ppr_sha256": "1b6810017f4d56d0ac5c2b05f825ab10c43520ff6fc8b6c2d18cc0e1a7d52b8b",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 10000,
+  "dummies": 1,
+  "nominal_duration_s": 180.0,
+  "slice_offsets_mm": [
+    -2.8,
+    0.0,
+    2.8
+  ]
+}

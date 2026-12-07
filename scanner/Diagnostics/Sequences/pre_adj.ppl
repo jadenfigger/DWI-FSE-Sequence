@@ -1,0 +1,265 @@
+/************************************************************************
+       	PRE_ADJ.PPL
+
+Author:     MR Solutions Ltd
+Date:       01 June 2009
+Version:    2.0 For MR6000 systems
+
+
+       Gradient pulse followed by a single hard pulse and
+       acquisition, with phase cycling. Switching on and off
+       the gradient it is possible to underline the presence
+       of eddy currents along each direction of the space.
+ 	Receive frequency control available.
+
+       Hardware Compatibility : Runs on systems with MR 3020 pp
+                                and MR 3040 gradients
+
+
+************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd.seq" pf1
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+
+/* PARAMLIST
+VAR_ARRAY "Grad - Fid","0.1ms","%.1f",1,32000,1,rfdels, 10, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 20000;
+
+SPECTRAL_WIDTH 1000, 400000, 10000, sample_period ;
+DSP_ROUTINE "c:\smis\dsp" ;
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT "Receive Frequency  ","Hz","%i",-32767,32767,0,1,rec_freq;
+DISCARD 0,10,0,no_discard;
+OBLIQUE_ORIENTATION 0, 3, 0, phase_var, r_angle_var,p_angle_var, s_angle_var;
+GRADIENT_STRENGTH grad_var;
+EDITTEXT "Ramp time (multiple of 5 only)","us","%d",100,1000,1000,1,tramp;
+EDITTEXT "Gradient amplitude  ","DAC UNITS","%d",-32767,32767,0,1,grad_amp ;
+SCROLLBAR "Gradient X ","off/on","%u",0,1,0,1,gx_on;
+SCROLLBAR "Gradient Y ","off/on","%u",0,1,0,1,gy_on ;
+SCROLLBAR "Gradient Z ","off/on","%u",0,1,0,1,gz_on ;
+EDITTEXT  "Grad pulse length    ","ms","%u",1,100,10,1,tplat;
+NO_ECHOES 1,10,10,1, no_experiments;
+NO_SAMPLES 64, 4096, 2048, no_samples ;
+NO_AVERAGES 1, 10000, 1, no_averages ;
+PHASE_CYCLE 1, 4, 1, phase_cycle ;
+EDITTEXT  "Ring down delay    ","us","%u",11,3000,70,1,trdd;
+EDITTEXT  "90 degree pulse    ","us","%d",10,10000,100,1,p90 ;
+SCROLLBAR "Obs. Mod. Level ","(0 = off)","%u",0,1,1,0.25,obs_mod_level;
+SCROLLBAR "90 pulse amplitude ","%","%.2f",0,2047,1024,20.47,p90_amp;
+EDITTEXT  "Repetition time    ","ms","%u",10,32767,1000,1,tr ;
+END
+*/
+
+#include "c:\smis\include\stdfn_15.pph"
+#include "c:\smis\include\var_15.pph"
+#include "c:\smis\include\m3040_15.pph"
+#include "c:\smis\include\m3031_15.pph"
+
+void systemout(int eightbit);
+
+main(){
+
+const texec1 26;        /* execution time of statements between end of rf pulse and acquisition in us.*/
+
+/* Declare ints and common ints.*/
+
+int rfdels[20];
+long rf_long[20];
+
+int grad_list_1, grad_list_2, grad_list_3, cnt;
+int tradd, trddextend, trdd, trextend, temp;
+int completed_ex, completed_av, no_experiments;
+common int gx_on, gy_on, gz_on, tplat;
+common int p90, p90_amp;
+common int pts_mask;
+
+#define grad_mat 20
+
+
+/* Calculate Base matrix setting the value of the gradients all equal to the minimum : grad_var[0] */
+	BASEMATRIX( subj_angle_z, subj_angle_y, subj_angle_x )
+	delay(caldelay,us);
+
+/* macro call to avoid initial glitch from 3031 board */
+
+	MR3031_DEGLITCH
+
+/* macro call to ouput zeros to 3040 board  */
+
+	MR3040_DEGLITCH
+
+
+/* Test that experimental parameters are allowed.*/
+
+        if (phase_cycle == 2){
+                if ((no_averages & 1) != 0){
+                printf("\nNo. Averages is not a multiple of 2");
+                goto end; }
+	        }
+        if (phase_cycle == 4){
+                if ((no_averages & 3) != 0){
+                printf("\nNo. Averages is not a multiple of 4");
+                goto end; }
+        	}
+
+/* Calculate delay for accurate relaxation time (in ms).*/
+
+	tacq=scale(no_samples+no_discard,sample_period,10000);   /* in ms.*/
+
+        tradd = tacq + 1; /* add 1 ms for acquire and looping to execute.*/
+		trddextend = trdd - texec1 - 33; 	/* Ring down delay in us. texec1 is the empirically determined duration of the commands following the
+											end of the RF pulse but preceding the acquisition command. The 33us is the empirically determined delay
+											between the acquisition command and the start of the acquisition. PJD 26/9/2008*/
+
+		if(trddextend<4){
+        printf("\nRing down delay time %d us too short",-(trddextend-4));
+        goto end; }
+
+
+/* Convert rf delays in array rfdels from ints to longs*/
+
+        cnt=0;
+	do{
+	templ1 = rfdels[cnt];
+	rf_long[cnt] = templ1*100L;
+	cnt=cnt+1;
+	}until(cnt>19);
+
+
+
+/* Initialisation*/
+
+	MR3040_SetListAddress(0);
+	grad_list_1 = MR3040_InitList();
+	POSPULSE_HOLD()
+
+	grad_list_2 = MR3040_InitList();
+	POSPULSE_HOLD()
+
+	grad_list_3 = MR3040_InitList();
+	POSPULSE_HOLD()
+
+        phase_increment(400);   /* 90 degree steps.*/
+        discard(no_discard);    /* If necessary discard points using digital filters.*/
+
+
+
+/*  Synchronise to 100 kHz.*/
+
+        sync();
+
+/*********** MAIN ACQUISITION LOOP ***********/
+
+ 	completed_ex = 0;
+ 	experiments_loop:
+
+        completed_av = 0;
+        averages_loop:
+
+/* For narrow band systems the observe modulator level can be 0 or 4 ie on or off
+full control is provided in the instrument panel 0db to - 40db . So if the RF is on
+set the observe modulator level to 4 */
+
+	rf_on = 0 ;
+	if ( obs_mod_level > 0 ) rf_on = 4 ;
+
+/* Update instrument parameters.*/
+
+        hostrequest();
+
+	systemout(pts_mask);
+
+	MR3040_SelectMatrix( calc_mat ); /* Select unused matrix during calcs */
+
+	CREATE_MATRIX( grad_mat, gz_on*grad_amp, gy_on*grad_amp, gx_on*grad_amp )
+	delay( 100, us );
+
+/* Set up frequency buffers.*/
+
+        frequency_buffer(1);
+        frequency(MHz, kHz, Hz, rx1MHz);
+        offset_frequency(rec_freq);
+
+        frequency_buffer(0);
+        frequency(MHz, kHz, Hz, rx1MHz);
+
+/* Set tr interactively.*/
+
+        trextend = tr-tradd;
+        if(trextend<0){
+        printf("\nRelaxation time %d ms too short",-trextend);
+        goto end; }
+
+/* Set phase according to phase cycle.*/
+
+        phase(aqphase(completed_av,phase_cycle));
+
+/* Relaxation delay.*/
+
+        delay (trextend,ms);
+
+/* Synchronise sequence to adc.*/
+
+        resync();
+	clock = tramp/5 ;/* 100 usec is the min tramp which sets the clock
+			 to 20 ie 20*100ns = 2usec (This is the chosen minimum
+				setting of the clock  */
+	MR3040_Clock(clock);
+
+
+
+ 	MR3040_SetList( grad_list_1, CHANNEL_R );
+ 	MR3040_SetList( grad_list_2, CHANNEL_S );
+	MR3040_SetList( grad_list_3, CHANNEL_P );
+	MR3040_SelectMatrix( grad_mat );
+
+ 	MR3040_Start(CHANNEL_S);
+ 	MR3040_Start(CHANNEL_R);
+ 	MR3040_Start(CHANNEL_P);
+ 	delay(tramp,us);
+ 	delay(tplat,ms);
+ 	MR3040_Continue(CHANNEL_S);
+ 	MR3040_Continue(CHANNEL_R);
+ 	MR3040_Continue(CHANNEL_P);
+ 	delay(tramp,us);
+
+	if ( rf_long[completed_ex] < 3000 ) {
+		ret = rf_long[completed_ex];
+		delay(ret,us);
+	}
+	else {
+	templ2 = rf_long[completed_ex]/1000L;
+	ret = templ2;
+	delay(ret,ms);
+	}
+
+	MR3031_HARDPULSE(tramp,p90,p90_amp,rf_on)
+
+        frequency_buffer(1);
+        reset_frequency();
+        delay (trddextend,us);
+        acquire(sample_period, no_samples);
+
+
+        completed_av=completed_av+1;
+        if(completed_av < no_averages)
+        goto averages_loop;
+
+        completed_ex=completed_ex+1;
+        if(completed_ex < no_experiments)
+        goto experiments_loop;
+
+end:
+
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+
+	26 Aug  98  SR - PPH and SEQ file updates
+	Sept 2008 PJD - // comments and obs. mod. eliminated, TE and TR timings checked,
+			frequency offset range increased, clock
+			variable range checked.
+
+***************************************************************************/

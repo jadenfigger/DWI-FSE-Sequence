@@ -1,0 +1,74 @@
+{
+  "status": "Research RF pair; scanner qualification pending",
+  "method": "Real-AM finite-rotation source-train least squares; independent implementation with separately benchmarked SLR and stock seeds",
+  "duration_us": 1332,
+  "dwell_us": 2,
+  "samples": 666,
+  "etls": [
+    8,
+    16,
+    32
+  ],
+  "objective_initial": 1.2150778760986716,
+  "objective_final": 1.1080950435560002,
+  "nfev": 13,
+  "residual_calls": 128,
+  "training_b1": [
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2
+  ],
+  "training_b0_hz": [
+    0
+  ],
+  "phase_settings": [
+    0,
+    200
+  ],
+  "design_grid_points": 192,
+  "validation_required_at_export_grid": 666,
+  "stopband_model_range_mm": [
+    -4,
+    4
+  ],
+  "neighbor_bands_mm": [
+    [
+      -3.3,
+      -2.3
+    ],
+    [
+      2.3,
+      3.3
+    ]
+  ],
+  "perturbation_basis": "cos-squared-envelope, area-preserving, 5 cosines and 3 sines per pulse",
+  "snr_penalty_target_relative_to_stock": 0.98,
+  "snr_penalty_is_not_a_guaranteed_constraint": true,
+  "t1_s": 3.0,
+  "t2_s": 0.2,
+  "limits": [
+    "Affine RF matrices include exact per-dwell rotation followed by relaxation, matching EventBloch",
+    "Single first imaging train from equilibrium; no navigator-history or adjacent-slice propagation",
+    "Training B1 and all three ETLs inform selection; not held-out validation",
+    "B0, B1 interpolation and source-grid agreement checked by separate validator"
+  ],
+  "seed_path": "docs\\v184\\pair_research\\stock_pair_seed.npz",
+  "seed_sha256": "c34ce50d336a24c8c2a6ff519ad0c020b4d84b4a51197bb2ef452fcba6f36235",
+  "excitation": {
+    "signed_area": 307705,
+    "peak_dac": 2039,
+    "energy": 654426671.0,
+    "relative_stock_energy": 0.9874333942474738
+  },
+  "refocusing": {
+    "signed_area": 307705,
+    "peak_dac": 2040,
+    "energy": 663047015.0,
+    "relative_stock_energy": 1.0004402228391234
+  },
+  "selected_initialization": "stock waveform in both roles",
+  "selection": "Smooth stock-initialized joint AM pair with explicit full +/-4 mm stopband and neighbor-Mz penalties. Earlier SLR and unwindowed train candidates rejected. Stock remains default pending scanner qualification.",
+  "designer_sha256": "3c939c19d61a3bb657d273851e04451824f31a0cacf444befd39bb2d03306301"
+}

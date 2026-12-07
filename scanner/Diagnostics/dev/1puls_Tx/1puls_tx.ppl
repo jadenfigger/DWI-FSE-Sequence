@@ -1,0 +1,212 @@
+/************************************************************************
+       1puls_acquire_gate.ppl
+
+	Author:     MR Solutions Ltd (RG)
+	Date:       22 November 2017
+	Version:    2.03 For EVO/MR6000 systems
+
+    Single hard pulse and acquire, pulse finishes acquire still runs, with phase cycling.
+	Tx1 gate enabled
+	Receive frequency control available.				
+	With experiment loop
+
+************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd.seq" pf1
+#use GRAD "c:\smis\seqlib\g3040_15.seq" grad
+
+/* PARAMLIST
+SPECTRAL_WIDTH 1000, 400000, 50000, sample_period ;
+DSP_ROUTINE "c:\smis\dsp" ;
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+DISCARD 0,1000,0,no_discard;
+NO_SAMPLES 64, 32767, 256, no_samples ;
+NO_AVERAGES 1, 10000, 1, no_averages ;
+PHASE_CYCLE 1, 4, 1, phase_cycle ;
+SCROLLBAR "Obs. Mod. Level ","(0 = off)","%u",0,1,1,0.25,obs_mod_level;
+EDITTEXT  "90 degree pulse    ","us ","%d",10,10000,1000,1,p90 ;
+SCROLLBAR "90 pulse amplitude ","%  ","%.2f",0,2047,1024,20.47,p90_amp;
+EDITTEXT  "Repetition time    ","ms ","%d",10,32767,1000,1,tr ;
+EXPERIMENT_ARRAY 1,1000,100,no_experiments;
+RECEIVER_MASK 1,15,1, receiver_sel;
+DATA_TYPE 0x13;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+#include "m3040_15.pph"
+#include "m3031_15.pph"
+
+void systemout (int eightbit);
+
+
+main(){
+
+	const texec1 26;        /* execution time of statements between end of rf pulse and acquisition in us.*/
+
+	/* Declare ints and common ints not in var_15.pph.*/
+
+	int tradd, trddextend, completed_av, trextend;
+	common int p90, p90_amp, trdd, deadtime;
+	int temp;
+	int receiver_sel;
+	int no_experiments, completed_ex;
+	long tacql;
+	
+	common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask;
+
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+
+	/* Test that experimental parameters are allowed.*/
+
+	if (phase_cycle == 2){
+			if ((no_averages & 1) != 0){
+			printf("\nNo. Averages is not a multiple of 2");
+			goto end; }
+	}
+	if (phase_cycle == 4){
+			if ((no_averages & 3) != 0){
+			printf("\nNo. Averages is not a multiple of 4");
+			goto end; }
+	}
+	
+	temp = acqpad(sample_period)+404+113+p90*10-29;
+	temp = temp/sample_period;
+	if ((temp>no_discard)&&(no_experiments==1))
+		printf("Recommended min value of no_discard is %d\n", temp);
+/* Calculate delay for accurate relaxation time (in ms).*/
+
+	trdd = 0;
+
+	\\tacq=scale(no_samples+no_discard,sample_period,10000); /* in ms.*/
+	\\printf("tacq(before)=%d ms\n", tacq);
+	tacql = (IntToLong(no_samples)+IntToLong(no_discard))*IntToLong(sample_period)/10L; // us
+	tacql = tacql+ acqpad(sample_period)/10; // total duration of the acq gate
+	tacq = (tacql+500)/1000; // rough ms value of the above; TODO: round up
+	
+	\\printf("tacql=%ld us\n", tacql);
+	\\printf("tacq=%d ms\n", tacq);
+	
+	deadtime = 0;
+		
+/* Initialisation*/
+
+	phase_increment(400);   /* 90 degree steps.*/
+	discard(no_discard);    /* If necessary discard points using digital filters.*/
+
+	MR3031_DEGLITCH /* macro call to remove initial glitch from MR3031*/
+
+/*  Synchronise to 100 kHz.*/
+    sync();
+
+/* ********** MAIN ACQUISITION LOOP ***********/
+    completed_ex = 0;
+experiment_loop:
+
+	completed_av = 0;
+averages_loop:
+
+/* Update instrument parameters.*/
+
+	hostrequest();
+	
+	starttimer();
+		rf_on = 0 ;
+		if ( obs_mod_level > 0 ) rf_on = 4 ;
+
+		systemout(pts_mask);
+		
+		/* Set up frequency buffers.*/
+
+		frequency_buffer(1); 
+		frequency(MHz, kHz, Hz, rx1MHz);
+		offset_frequency(rec_freq);
+		
+		frequency_buffer(0);
+		frequency(MHz, kHz, Hz, rx1MHz);
+
+		/* Set tr interactively.*/
+
+		trextend = tr-tacq;
+		if(trextend<0)
+		{
+			printf("\nRelaxation time %d ms too short",-trextend);
+			goto end; 
+		}
+
+		/* Set phase according to phase cycle.*/
+
+		phase(aqphase(completed_av,phase_cycle));
+
+
+		// Synchronise sequence to adc
+
+		resync();
+		clock=20; 		// minimum
+		\\ret = (no_samples+no_discard)*sample_period-3;
+		ret = (1801+no_discard)*sample_period-3; // HARD CODED for no_samples = 31800, no_discard=0!!!!
+		
+		\\templ1 = gettimer(); // 4062
+		
+	waittimer(5000);  // 500 us
+	
+	\\printf("gettimer(xxx)=%ld\n", templ1);
+		
+	if (use_pdd>0)
+		userout(pdd_tx_mask);
+	
+	initiate(sample_period);
+	starttimer();
+	MR3031_setup(pf1,"rf_analog_on",0,0,0,p90_amp);
+	rfampon(0);
+	delay(warmup, us);
+	rfon(rf_on);
+	MR3031_go();
+	/* acquire(sample_period, no_samples); */
+	temp = p90-3;
+	delay(temp, us);
+	rfoff();
+	MR3031_setup(pf1,"rf_off",0,0,0,0);
+	MR3031_go();
+	waittimer(ret); // 1500 ticks
+	delay(75,ms);
+    complete();
+
+	frequency_buffer(1);
+	reset_frequency();
+
+	// Relaxation delay
+	delay (trextend,ms);
+	
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+	
+	completed_av=completed_av+1;
+	if(completed_av < no_averages)
+		goto averages_loop;
+
+    completed_ex=completed_ex+1;
+    if(completed_ex < no_experiments)
+		goto experiment_loop;
+		
+end:
+
+
+}
+
+/***************************************************************************
+						MODIFICATION  HISTORY
+						
+	26 Aug  98  SR - PPH and SEQ file updates
+	Sept 2008 PJD - // comments and obs. mod. eliminated, TE and TR timings checked,
+			frequency offset range increased, RF bandwidths checked, clock
+			variable range checked.
+	25 March 2010 RG - simultaneous Tx and acquisition
+	28 September 2011 RG - simlified 
+    14 May 2013 RG - acquire replaced with initiate - complete to allow for dead time measurements
+	22 November 2017 RG - PTS mask added	
+	
+***************************************************************************/

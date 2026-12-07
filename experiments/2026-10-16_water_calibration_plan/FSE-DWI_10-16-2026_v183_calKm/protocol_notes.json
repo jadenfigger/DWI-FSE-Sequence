@@ -1,0 +1,31 @@
+{
+  "tag": "Km",
+  "tier": "2B",
+  "purpose": "Alternation sweep: K0 with phcor0 -40 (-9 deg on the first 180)",
+  "offsets": [
+    -480,
+    0,
+    480
+  ],
+  "phmode": 0,
+  "phcal": 0,
+  "edits": {
+    "p180_scale": 200,
+    "phcor0": -40,
+    "alpha": 90,
+    "slice_interleave": 1
+  },
+  "stem": "FSE-DWI_10-16-2026_v183_calKm",
+  "ppr": "FSE-DWI_10-16-2026_v183_calKm/FSE-DWI_10-16-2026_v183_calKm.ppr",
+  "ppr_sha256": "1c933e3e69df3289c08e31895c5211f72eec5691d6912a9d12a41091685f0ba8",
+  "raw_views": 136,
+  "views_per_segment": 8,
+  "tr_ms": 2000,
+  "dummies": 4,
+  "nominal_duration_s": 42.0,
+  "slice_offsets_mm": [
+    -1.2,
+    0.0,
+    1.2
+  ]
+}

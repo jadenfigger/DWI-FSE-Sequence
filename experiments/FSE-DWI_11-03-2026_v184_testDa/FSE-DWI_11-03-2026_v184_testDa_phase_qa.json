@@ -1,0 +1,22 @@
+[
+ {
+  "Experiment": 1,
+  "Slice": 1,
+  "B0": true,
+  "GEF_uncorrected": 0.04171074135148269,
+  "GEF_echo_phase": 0.035332360784917936,
+  "ImageShotApplied": true,
+  "ImageShotResidualSD_deg": 5.265512481164974,
+  "GEF_final": 0.027808729748104492
+ },
+ {
+  "Experiment": 2,
+  "Slice": 1,
+  "B0": false,
+  "GEF_uncorrected": NaN,
+  "GEF_echo_phase": NaN,
+  "ImageShotApplied": false,
+  "ImageShotResidualSD_deg": 73.05694231296458,
+  "GEF_final": NaN
+ }
+]

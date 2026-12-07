@@ -32,6 +32,34 @@ def apply_echo_phase(k_img, phase, etl):
     return k_img * np.exp(-1j * phase[echo])[:, None]
 
 
+def volume_echo_phase(k_img, k_ref, etl, noise_sigma, snr_min=5.0):
+    """Residual per-echo phase of one volume against a reference, from its own imaging echoes.
+
+    Both inputs are imaging rows in acquisition order (shot-major, ETL echoes per
+    shot) after the b0 echo phase. Per row, c = sum_x k conj(k_ref); each shot's
+    echo-1 phase (k-space centre) is removed as that shot's constant, and the
+    result is summed over shots per echo. Centric order puts half the shots at
+    -ky and half at +ky with the same echo, so a real diffusion attenuation adds
+    conjugate phases that cancel in the sum, leaving the phase common to the echo.
+
+    This is the diffusion-gradient-dependent CPMG phase of 3 Nov testE: up to
+    ~90 deg on echo 2 for +y-heavy Delta15 rows, the same sign at -ky and +ky (not
+    a ky shift), absent at b0. The b0-pooled navigator phase cannot see it.
+
+    Echoes whose sum is below snr_min x its noise hold the last reliable value.
+    Returns (phase rad relative to echo 1, per-echo SNR).
+    """
+    c = np.sum(k_img * np.conj(k_ref), axis=1).reshape(-1, etl)
+    s = (c * np.exp(-1j * np.angle(c[:, :1]))).sum(0)
+    noise = noise_sigma * np.sqrt((np.linalg.norm(k_ref, axis=1) ** 2).reshape(-1, etl).sum(0))
+    snr = np.abs(s) / np.maximum(noise, 1e-30)
+    phase = np.angle(s * np.conj(s[0]))
+    for e in range(1, etl):
+        if snr[e] < snr_min:
+            phase[e] = phase[e - 1]
+    return phase, snr
+
+
 # --- support and ghost metric -------------------------------------------------
 
 def _otsu(v):

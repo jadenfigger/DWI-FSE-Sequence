@@ -1,0 +1,31 @@
+{
+  "scope": "event-model and static-source checks; not vendor compilation or scanner qualification",
+  "inputs": {
+    "ppl_sha256": "d4f910fbb9ca355c34f1f8c9bd582c4e98c6fc1ec19987361400bfd4d9ffef90",
+    "ppr_sha256": "caa3169959d3146ab796b63ed5b73e3fd27cd2f27378403b82ec12f75fa55891",
+    "baseline_ppl_sha256": "591163d14d8bbd73ede352eceb51117a16568aae3c62b570046b657da499b29e"
+  },
+  "tests": {
+    "run": 8,
+    "failures": 0,
+    "output": "test_big_delta_row_matches_legacy_scalar_fallback (test_v184.V184EventTests.test_big_delta_row_matches_legacy_scalar_fallback) ... ok\ntest_invalid_delta_row_is_rejected_before_rf_or_adc (test_v184.V184EventTests.test_invalid_delta_row_is_rejected_before_rf_or_adc) ... ok\ntest_multirow_tables_play_distinct_b_directions_and_delta_values (test_v184.V184EventTests.test_multirow_tables_play_distinct_b_directions_and_delta_values) ... ok\ntest_nav_mode_two_has_nine_lines_and_nav_zero_one_keep_eight (test_v184.V184EventTests.test_nav_mode_two_has_nine_lines_and_nav_zero_one_keep_eight) ... ok\ntest_phase_disabled_matches_v183_played_events (test_v184.V184EventTests.test_phase_disabled_matches_v183_played_events) ... ok\ntest_phase_trim_changes_only_first_refocusing_phase (test_v184.V184EventTests.test_phase_trim_changes_only_first_refocusing_phase) ... ok\ntest_timing_tables_retain_512_rows_and_optional_row_delta (test_v184.V184EventTests.test_timing_tables_retain_512_rows_and_optional_row_delta) ... ok\ntest_unsigned_delta_values_survive_int16_storage (test_v184.V184EventTests.test_unsigned_delta_values_survive_int16_storage) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 6.705s\n\nOK\n"
+  },
+  "static": {
+    "pass": true,
+    "checks": {
+      "all_jump_targets_defined": true,
+      "forward_gotos_below_historical_limit": true,
+      "warning_signatures_subset_of_v18": true,
+      "conditional_bodies_within_v18_margin": true,
+      "estimated_image_within_relative_budget": true,
+      "no_added_long_string_literals": true,
+      "no_added_macro_calls_in_slash_comments": true,
+      "no_added_function_macro_definitions": true
+    },
+    "estimated_image_bytes": 56214,
+    "relative_image_limit_bytes": 56664,
+    "code_nodes": 13241
+  },
+  "failures": [],
+  "pass": true
+}

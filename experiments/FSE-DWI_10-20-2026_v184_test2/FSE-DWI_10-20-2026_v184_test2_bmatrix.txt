@@ -1,0 +1,2 @@
+# logical x=read, y=phase, z=slice; s/mm^2; columns bxx byy bzz bxy bxz byz
+40.308166 5084.9255 874.766333 -452.729523 -187.777066 2109.05705

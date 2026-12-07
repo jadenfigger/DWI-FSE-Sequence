@@ -257,7 +257,7 @@ def legacy_image(raw, etl, order, mode, phase=True):
 def archived_checks():
     import nibabel as nib
     recon.save_images_mode = None
-    recon.nav_report = False
+    recon.nav_print = 'off'
     results, scans = {}, {}
     for letter, tag in (("A", "v181"), ("C", "v18"), ("B", "v1911"), ("D", "v191"), ("E", "v181")):
         folder = ROOT / f"experiments/FSE-DWI_10-10-2026_{tag}_test{letter}"

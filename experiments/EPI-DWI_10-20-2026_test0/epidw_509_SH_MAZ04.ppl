@@ -1,0 +1,3376 @@
+/************************************************************************************************************************************************************************
+Name:       EPIDW.PPL (Multi-shot Spin Echo Diffusion-Weighted EPI sequence with fat suppression)
+			ISOTROPIC DIFFUSION version + 3 echo navigator
+Author:     MR Solutions Ltd (Ruslan Garipov)
+
+Date:       12 April 2018
+Version:    2.27 EVO systems
+
+Features:
+			a) Multi-angle oblique facility BUT NO READ OR PHASE OFFSETS (X axis) ALLOWED.
+			   The slice and read offsets for piloting are functional but no phase offsets should be used.
+			b) RF calibration for Autocal routine within Clinical software
+			c) Patient orientation
+			d) 32-bit frequency offsets
+			e) Gradient spoiling option
+			f) RF spoiling
+			g) Nyquist ghost correction 2
+			h) Pre sample delay for manual adjustment of zero order ghosting
+			i) FOV can be equal in both directions or *2 smaller in the blip direction for higher resolution ( FOV ASPECT RATIO = 2 in this case).
+			   If this is used this must be taken account of in the reconstruction (Dimension 1, Sampling ratio = 2XOver).
+			j) Phase Encode gradient maybe blipped or continuous
+			k) The initial slice selection is in the Y direction and the refocussing slice selection is in the z direction.
+			   Thus only spins which have seen both pulses will be excited. The purpose of this is to avoid fold over in the y direction when small FOV's are used. ???????????????????????????????????????????????????
+			l) Discarded acquisitions
+			m) Slice separation is centre to centre
+			n) CHESS fat suppression
+			o) Partial k-space
+			p) Partial FLYBACK option - note only works with blipped PE gradients
+			r) Multi-shot option
+			q) Single echo mode (when no shots = no views)
+			r) Presaturation blocks
+			s) CEST
+
+Ramp time conditions:
+			NO_SAMPLES must be calculated and set equal to: [no_pts_switch + 2*no_pts_ramp]*no_switches
+			The ramp time, number of samples and sample period selected must obey the following condition: [no_samples*sample_period*50]/tramp to be a complete integer.
+				e.g. no_samples = 64 , sample_period= 10 usec tramp = 600 gives	64*10*50/600 = 53.33333 which is not allowed.
+													   a ramp time of 500 gives	64*10*50/500 = 64 and is allowed.
+			The reason for the condition is because the variable plateau time of the switched gradient is achieved by waiting an integer number	of clock cycles.
+			So if the above is not met, a timing error occurs.
+
+Diffusion notes:
+			When unipolar gradient is selected, the lobe is sm_delta_ms (little delta), and the gap between the beginning of
+			the first and of the second is big delta.
+			When bipolar gradient is selected, the first lobe is sm_delta1_ms, the second is sm_delta_ms (excluding one ramp).
+			Big delta is used to check the timing and will add a gap between the gradient and the 180 pulse if necessary.
+Other:
+			If TE=0, minimum possible TE is used with us precision
+**************************************************************************************************************************************************************************/
+
+#use RF1 "c:\smis\seqlib\RFstd42.seq" pf1
+#use RF1 "c:\smis\seqlib\opt90_a.seq" pf7
+#use RF1 "c:\smis\seqlib\hypsec.seq" pf14
+
+#use GRAD "c:\smis\seqlib\g3040_15_fb.seq" grad
+#use GRAD "c:\smis\seqlib\degauss_1.seq" grad1
+
+// Slice separation is centre to centre
+
+/* PARAMLIST
+OBSERVE_FREQUENCY "1H", -600000000, 600000000, 0, MHz, kHz, Hz, rx1MHz ;
+EDITTEXT  "Receive Frequency  ","Hz ","%i",-32767,32767,0,1,rec_freq;
+SPECTRAL_WIDTH 10000,400000,200000, sample_period;
+NO_SAMPLES 64, 131072, 16896, no_samples;
+DISCARD 0, 10, 0, no_discard ;
+NO_AVERAGES 1, 10000, 1, no_averages ;
+VIEW_BLOCK  1, 512, 1, view_block;
+PHASE_CYCLE 1, 2, 1, phase_cycle ;
+
+NO_VIEWS 1,512,1, no_views;
+VIEWS_PER_SEGMENT 1,512,64, views_per_seg;
+SCROLLBAR "Freq (under/over)sampling ","under/none/over","%d",-1,1,0,1,oversample;
+EDITTEXT  "Number of points/echo","multiple of 2 only","%d", 16, 512, 64, 1, no_pts_switch;
+EDITTEXT  "Number of switches","multiple of 2 only ","%d", 1, 512, 64, 1, no_switches;
+EXPERIMENT_ARRAY 1,32767,4,no_experiments;
+
+
+SCROLLBAR "Slab selection ON","1=yes","%d",0,1,0,1,slab_on;
+EDITTEXT  "Slab thickness ","mm","%d", 1, 500, 20, 1, slab_thickness;
+EDITTEXT  "Slab offset ","mm","%d", -30000, 30000, 0, 1, slab_offset;
+
+EDITTEXT "Patient X angle", "degrees", "%.1f", -1800, 1800, 0, 10,  subj_angle_x;
+EDITTEXT "Patient Y angle", "degrees", "%.1f",   -900,    900, 0, 10,  subj_angle_y;
+EDITTEXT "Patient Z angle", "degrees", "%.1f", -1800, 1800, 0, 10,  subj_angle_z;
+
+GRADIENT_STRENGTH grad_var;
+BATCH_SLICES 0, 1, 1, batch_slices;
+BATCH_INTERLEAVE 0, 5, 1, batch_interleave;
+SLICE_THICKNESS 32767, 1070, gs_var;
+SLICE_SEPARATION -6000, 6000, 1070, slice_offset;
+NO_SLICES   1,   40,  1,   no_slices;
+SLICE_BLOCK 1, 1000, 1, slice_block;
+SLICE_INTERLEAVE 1, 3, 2, slice_interleave;
+FOV 32767,32767,2.5e-4, gr_var, gp_init_var;
+MULTI_ORIENTATION 0,3,0, phase_var, r_angle_var, p_angle_var, s_angle_var;
+FOV_READ_OFF -32000, 32000, 0, 4000, fov_read_off;
+FOV_PHASE_OFF -32000,32000,0,4000,fov_phase_off;
+FOV_SLICE_OFF -32000,32000,0,400,fov_slice_off;
+EDITTEXT "FOV Aspect Ratio ","1 or 2","%d", 1, 2, 1, 1, aspect_ratio;
+EDITTEXT "FOV factor * 8","","%d",4,16,8,1,FOVf;
+EDITTEXT "Ramp time","us, multiple of 10 only","%d",50,1000,500,1,tramp;
+EDITTEXT "Rephase lobe duration","us","%d",200,2000,1500,1,tref;
+
+EDITTEXT  "RF pulse shape","1-8","%d",1,8,2,1,rfnum;
+SCROLLBAR "Obs. Mod. Level ","(0 = off)","%u",0,1,1,0.25,obs_mod_level;
+SCROLLBAR "RF Calibration value ","%","%.2f",0,2047,256,20.48,rfcal ;
+EDITTEXT  "Flip angle ","deg","%d",1,180,90,1,alpha;
+SCROLLBAR "180 Scale Factor ","rfcal","%.2f",0,300,200,100,p180_scale ;
+SCROLLBAR "RF Spoil         ","off/on","%u",0,0,0,0,rfsp_on ;
+
+EDITTEXT  "Repetition time ","ms","%d",13,32767,2000,1,tr;
+EDITTEXT  "Echo time ","ms (0=minimum echo time)","%d",0,200,0,1,te;
+EDITTEXT  "Echo time extra","us","%d",0,999,0,1,te_gradient_echo_extra_us;
+SCROLLBAR "Echo asymmetry  ","%","%d",0,100,0,1,asymm;
+SCROLLBAR "Report min TE, TR, Delta, b?","(Yes = 1)","%d",0,1,0,1,report_on;
+
+EDITTEXT  "180 Crusher time (b=0)","us","%d",0,10000,2000,1,tcrush;
+EDITTEXT  "180 Crusher time (b>0)","us","%d",0,10000,2000,1,diff_tcrush;
+
+SCROLLBAR "Blipped or Continuous","0=Continuous,1=Blipped","%d",0,1,0,1,blip_on;
+SCROLLBAR "Slice refocus adjustment","DAC units","%d",-2000, 2000, 0, 1, gs_comp_scale;
+SCROLLBAR "Read dephase adjustment","DAC units","%d",-5000, 5000, 0, 1, gr_comp_scale;
+SCROLLBAR "Global blip dephase adjustment","DAC units","%d",-10000, 10000, 0, 1, gp_comp_scale;
+VAR_ARRAY "Multishot dephase adjustment","DAC units","%d",-1000, 1000, 1, gp_comp_ms, 20;
+
+SCROLLBAR "Slice select gradient ON","1=yes","%d",-1,1,1,1,gs_on;
+SCROLLBAR "Read gradient ON","1=yes","%d",-1,1,1,1,gr_on;
+SCROLLBAR "Phase-encode gradient ON","1=yes","%d",-1,1,1,1,gp_on;
+
+SCROLLBAR "Number of Discarded Acquisitions "," ","%d",0,20,0,1,no_disaqu;
+
+SCROLLBAR "Master diffusion switch OFF/ON","0=OFF, 1=ON","%u",0,1,1,1,diff_on;
+SCROLLBAR "Unipolar or bipolar DW gradients","0=unipolar, 1=bipolar","%u",0,1,1,1,bp_diff_on;
+EDITTEXT "Little delta (bipolar only)","us","%d",200,32700,6000,1,sm_delta1;
+EDITTEXT "Little delta","us","%d",200,32767,5000,1,sm_delta;
+EDITTEXT "Big delta","us","%d",200,32767,11000,1,big_delta;
+SCROLLBAR "Big delta multiplier","(x1-x10)","%d",1,10,1,1,big_delta_mult;
+
+EDITTEXT "Number of b-values","","%d",1,256,1,1,no_b_steps;
+VAR_ARRAY "b-values array", "s/mm^2","%d",0,8000,1,b_steps_array, 12;
+
+VAR_ARRAY "b-values array (gradient DAC)", "DAC units","%d",0,32767,1,b_grads_array, 12;
+EDITTEXT "Number of directions (NOT APPLICABLE)","","%d",1,1,1,1,no_diff_dir;
+VAR_ARRAY "Directions array", "(1000-normalised)","%d",-1000,1000,1,diff_grad_dir, 36;
+
+EDITTEXT "Diff. ramp time","us, multiple of 10 only","%d",100,5000,500,1,diff_tramp;
+
+SCROLLBAR "Gating  ","on/off","%u",0,1,0,1,gating;
+EDITTEXT  "Post Cardiac Trigger Delay","ms","%d",0,2000,0,1,cardiac_del;
+
+SCROLLBAR "Slice time clustering ","1=Yes","%d",0,1,0,1,slice_clustering_on;
+
+SCROLLBAR "Gradient spoiler       ","off/on","%u",0,1,0,1,grad_spoil_on ;
+EDITTEXT  "Gradient spoiler amplitude (Max)  ","DAC UNITS ","%d",-32767,32767,0,1,grad_spoil_amp ;
+SCROLLBAR "Gradient spoiler option","0=pre/1=post sequence","%u",0,1,1,1,grad_spoil_post;
+
+SCROLLBAR "Pre_sample delay ","100ns","%d",1,2000,20,1,psd;
+
+SCROLLBAR "Nyquist navigator","0=OFF,1=ON","%d",0,1,0,1,nav_on;
+EDITTEXT  "Number of navigators"," ","%u",1,67,1,1,no_navs;
+VAR_ARRAY "Navigator array", "indices","%u",0,1,1,nav_ind, 67;
+
+SCROLLBAR "Fat Sat pulse","off/on","%u",0,1,1,1,chess_on;
+SCROLLBAR "Fat Sat RF calibration value","%","%.2f",0,2047,256,20.48,chess_mul;
+EDITTEXT  "Fat Sat freq offset","Hz","%d",-32000,32000,0,1,chem_shift_freq;
+EDITTEXT  "Fat Sat pulse duration","us","%u",100,5000,4500,1,t_chess;
+EDITTEXT  "Fat Sat crusher duration","us","%u",100,30000,3000,1,tcrush_chess;
+EDITTEXT  "Fat Sat crusher amplitude","DAC units","%d",-32767,32767,0,1,gs_chess_amp;
+SCROLLBAR "Fat Sat crusher option","0=after RF/1=before and after RF","%u",0,1,0,1,balanced_chess_crush;
+
+SCROLLBAR "CEST pulses  ","off/on","%u",0,1,0,1,mtc_on ;
+SCROLLBAR "CEST pulses CW/Gaussian","CW/Gaussian","%u",0,1,0,1,mtc_gaussian;
+SCROLLBAR "CEST rf calibration value","%","%.2f",0,2047,256,20.48,mtc_mul;
+EDITTEXT  "Number of CEST pulses  "," ","%i",1,200,1,1,no_cest_pulses;
+EDITTEXT  "CEST pulse duration    ","ms","%u",2,32000,2,1,tselmtc_ms;
+EDITTEXT  "CEST Crusher Duration","us","%d",10,10000,1000,1,mtc_tcrush;
+EDITTEXT  "CEST Crusher Amplitude","DAC UNITS","%d",0,32767,0,1,mtc_gr_amp;
+EDITTEXT  "CEST pulse offset frequency (when exp=1)","Hz ","%i",-32767,32767,0,1,mtc_freq;
+EDITTEXT  "CEST pulse initial offset","Hz","%i",-32767,32767,0,1,mtc_freq_max;
+EDITTEXT  "CEST pulse offset step (when exp>1)","Hz","%i",-32767,32767,0,1,mtc_freq_step;
+EDITTEXT  "Inter-CEST pulse delay  ","ms","%d",2,5000,10,1,inter_cest_delay;
+EDITTEXT  "Post-CEST pulse delay  ","ms","%d",0,100,10,1,post_cest_delay;
+SCROLLBAR "CEST use array","no/yes","%u",0,1,0,1,mtc_array_on;
+VAR_ARRAY "CEST offset frequencies", "Hz","%d",-32767,32767,1,mtc_freq_array, 200, 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0;
+
+EDITTEXT  "Missing K-space lines","","%u",0,256,0,1,kernel_offset;
+EDITTEXT  "Flyback plateau duration","us (0=no plateau)","%u",0,1024,0,1,tfbplat;
+SCROLLBAR "Flyback ramp time","0=1.5*tramp, 1=2*tramp (not implemented)","%d",0,1,0,1,tramb_fb_scale;
+EDITTEXT  "Blip gradient correction","DAC","%d",-4096,4095,0,1,blip_cor;
+EDITTEXT  "Flyback start shot","","%d",0,256,0,1,start_blip_fb;
+EDITTEXT  "No of flyback shots","","%d",0,256,0,1,no_shots_fb;
+
+SCROLLBAR "Gradient echo mode","off/on","%u",0,1,0,1,gradient_echo;
+
+SCROLLBAR "Pre-sat Blocks Master  ", "off/on","%u",0,1,0,1,sat_on;
+VAR_ARRAY "Pre-sat Block & Pulse  ", "off/on","%u",0,1,1,PB_on, 6, 0,0,0,0,0,0;
+VAR_ARRAY "Pre-sat Block Offset   ", "mm","%d",-300,300,1,PB_offset, 6, 0,0,0,0,0,0;
+
+VAR_ARRAY "Pre-sat Block Thickness", "mm","%d",0,300,1,PB_thk, 6, 30,30,30,30,30,30;
+EDITTEXT  "Pre-sat Crusher Duration","us","%d",10,10000,1000,1,sat_tcrush;
+EDITTEXT  "Pre-sat Crusher Amplitude","DAC UNITS","%d",-32767,32767,0,1,sat_gr_amp;
+EDITTEXT  "Pre-sat RF pulse shape","","%u",9,13,12,1,rfnum_sat;
+SCROLLBAR "Pre-sat RF calibration value","%","%.2f",0,2047,256,20.48,p_sat_mul ;
+EDITTEXT  "Pre-sat blocks extra delay", "us", "%d", 10,32767,10000,1, inter_PB_delay;
+EDITTEXT  "Number of PBs", "(for validation only)", "%d", 0,6,0,1, no_PB;
+
+SCROLLBAR "Acquisition train","off/on","%u",0,1,0,1,acqtrain;
+EDITTEXT  "Bipolar lobe amplitude (not used - both lobes same amps)", "DAC", "%d", -20000,20000,0,1, bp_gr_amp;
+EDITTEXT  "Psd shift (split acq only)", "", "%d", 0,100,0,1, psd_shift;
+
+SCROLLBAR "Ramp samples (validation only)","","%u",0,20,0,1,ramp_samples;
+
+EDITTEXT  "RF pulse delay", "us", "%d", 6,94,23,1, rfdelay;
+EDITTEXT  "RF gate delay", "us", "%d", 23,100,60,1, rfgate_delay;
+
+EDITTEXT "tx1","us","%d",10,32000,6000,1,tx1;
+EDITTEXT "tx2","us","%d",10,32000,6000,1,tx2;
+EDITTEXT "ty1","us","%d",10,32000,6000,1,ty1;
+EDITTEXT "ty2","us","%d",10,32000,6000,1,ty2;
+EDITTEXT "tz1","us","%d",10,32000,6000,1,tz1;
+EDITTEXT "tz2","us","%d",10,32000,6000,1,tz2;
+
+EDITTEXT "gdx","DAC","%d",-32768,32767,0,1,gdx;
+EDITTEXT "gdy","DAC","%d",-32768,32767,0,1,gdy;
+EDITTEXT "gdz","DAC","%d",-32768,32767,0,1,gdz;
+
+EDITTEXT "gror","DAC","%d",-32768,32767,0,1,gror;
+
+EDITTEXT "Frequency step","Hz","%d",-32768,32767,0,1,freq_step;
+SCROLLBAR "Short blip","off/on","%u",0,1,0,1,short_blip;
+VAR_ARRAY "Correction factors (R and P)", "1/1000th","%d",-1000,1000,1,kspace_corr_factors, 6, 0,0,0,0,0,0;
+VAR_ARRAY "FOV scale factors (0,1,2 (R) not used, 3,4,5 (P))", "1/1000th","%d",-1000,1000,1,fov_scale_factors, 6, 0,0,0,0,0,0;
+EDITTEXT "delta4","us","%d",10,32000,6000,1,sm_delta14;
+EDITTEXT "Diff scale","%","%u",100,200,100,1,diff_grad_scale;
+SCROLLBAR "Phase shift","off/on","%u",0,1,0,1,phase_shift_on;
+
+SCROLLBAR "Read interleave","off/on","%u",0,1,0,1,read_interleave_on;
+EDITTEXT "Experiment delay","ms","%u",0,32700,0,1,experiment_delay;
+
+DSP_ROUTINE "dspe8";
+DATA_TYPE 0x15;
+RECEIVER_MASK 1,65535,1,rec_sel;
+END
+*/
+
+
+#define MAO
+#define MAX_SLICE 64
+#define MAX_SHOTS 20
+#define MAX_BVALS 256
+#define MAX_DIRECTIONS 12
+#define MAX_DIRECTIONSX3 1024
+
+// The following key will make it a FULL FLYBACK sequence (for partial FLYBACK, it must be undefined, although may work = untested)
+// must be undefined for single echo
+\\#define FLYBACK
+// The following key will make it a gradient echo EPI sequence with the shortest TE (and TE/TR calculation will be wrong)
+// option always available, no key needed
+\\#define GRADECHO
+\\#define SINRAMP
+// partial flyback is not currently used - line below should be commented out
+\\#define PFLYBACK
+#define MULTIPRESAT
+#define VALIDATOR
+\\#define ECCORR
+#define ECCORR1
+#define ECCORR2
+
+// By default the pe blip (in flyback mode) is the same duration as flyback rewind. This key will
+// make it equal to the two ramps at the end of flyback gradient - for dual polarity epi
+#define SHORTBLIP
+#define PDD
+
+// The following key will make this sequence to use externally dialed in amplitudes and durations for the DW gradients
+// gdx, gdy, gdz
+// tx1, tx2, ty1, ty2, tz1, tz2
+\\#define ISODW
+\\#define MNAV
+\\#define EPI3NAV
+\\#define FREQDRIFTCORR_FMRI
+\\#define FREQDRIFTCORR_DTI
+
+\\#define GRADPREDISTORTION
+\\#define PETEST
+\\#define TRSE // twice refocused spin echo
+
+#define MTC
+
+// use last page
+#define SPAGE 6
+#define put_gp_amp(ind,val) 	pw(val, ind, SPAGE)
+#define get_gp_amp(ind) 		pr(ind, SPAGE)
+
+#define epi_mat	20
+#define epi_mat_sec 276
+#define diff_mat 21
+#define diff_mat_sec 277
+#define diff_mat_neg 22
+#define blank_mat 23
+#define diff_mat_1 24
+#define mnav_mat 25
+#define mnav_mat_sec 281
+#define blank_mat_sec 29
+#define presat_mat 42
+#define presat_mat_sec 298
+#define epi3nav_mat 43
+#define spoil_mat 44
+#define mtc_mat 45
+
+#ifndef SINRAMP
+	#define RAMP_0_MAX "0_max"
+	#define RAMP_MAX_0 "max_0"
+	#define RAMP_0_MIN "0_min"
+	#define RAMP_MIN_0 "min_0"
+
+	#ifdef FLYBACK
+		#define FB_WAVEFORMA "0_mn_sec"
+		#define FB_WAVEFORMB "mn_0_sec"
+	#else
+		#define FB_WAVEFORMA "0_mn_sec"
+		#define FB_WAVEFORMB "mn_0_sec"
+	#endif
+#endif
+
+#ifdef SINRAMP
+	#define RAMP_0_MAX "0_max_sin_2"
+	#define RAMP_MAX_0 "max_0_sin_2"
+	#define RAMP_0_MIN "0_mn_sin_2"
+	#define RAMP_MIN_0 "mn_0_sin_2"
+
+	#ifdef FLYBACK
+		#define FB_WAVEFORMA "0_mn_sin_2_sec"
+		#define FB_WAVEFORMB "mn_0_sin_2_sec"
+	#else
+		#define FB_WAVEFORMA "0_mn_sin_2_sec"
+		#define FB_WAVEFORMB "mn_0_sin_2_sec"
+	#endif
+#endif
+
+#define EPIREAD1(top, clock) MR3040_Output(STARTLOOP,\
+grad.address.RAMP_0_MAX,grad.size.RAMP_0_MAX,\
+grad.waits.RAMP_0_MAX);\
+DELAY(top, clock, RAMP_MAX_0)\
+MR3040_Output( NOLOOP, grad.address.RAMP_MAX_0,\
+			   grad.size.RAMP_MAX_0,\
+			   grad.waits.RAMP_MAX_0);\
+MR3040_Output( NOLOOP, grad.address.RAMP_0_MIN,\
+			   grad.size.RAMP_0_MIN,\
+			   grad.waits.RAMP_0_MIN);\
+DELAY(top, clock, RAMP_MIN_0)\
+MR3040_Output( COUNTLOOP, grad.address.RAMP_MIN_0,\
+			   grad.size.RAMP_MIN_0,\
+			   grad.waits.RAMP_MIN_0);
+
+#ifdef GRADPREDISTORTION
+	#define EPIREAD1PRED(top, clock) MR3040_Output(STARTLOOP,\
+	gpred.address."gpred_pri1",gpred.size."gpred_pri1",	gpred.waits."gpred_pri1");\
+	MR3040_Output(COUNTLOOP, \
+	gpred.address."gpred_pri2",gpred.size."gpred_pri2",	gpred.waits."gpred_pri2");
+#endif
+
+#define FLYBACKREAD(top, bottom, clock) MR3040_Output(STARTLOOP,\
+grad.address.RAMP_0_MAX,grad.size.RAMP_0_MAX,\
+grad.waits.RAMP_0_MAX);\
+DELAY(top, clock, RAMP_MAX_0)\
+MR3040_Output( NOLOOP, grad.address.RAMP_MAX_0,\
+			   grad.size.RAMP_MAX_0,\
+			   grad.waits.RAMP_MAX_0);\
+MR3040_Output( NOLOOP, grad.address.FB_WAVEFORMA,\
+			   grad.size.FB_WAVEFORMA,\
+			   grad.waits.FB_WAVEFORMA);\
+if (bottom>2)\
+DELAY(bottom, clock, FB_WAVEFORMB)\
+MR3040_Output( COUNTLOOP, grad.address.FB_WAVEFORMB,\
+			   grad.size.FB_WAVEFORMB,\
+			   grad.waits.FB_WAVEFORMB);
+
+#define FLYBACKREADPRED(top, bottom, clock) MR3040_Output(STARTLOOP, \
+gpredfb.address."gpred_pri",gpredfb.size."gpred_pri",	gpredfb.waits."gpred_pri"); \
+MR3040_Output(COUNTLOOP, \
+gpredfb.address."gpred_sec",gpredfb.size."gpred_sec",	gpredfb.waits."gpred_sec");
+
+#define SHORTPEBLIP(top, bottom, clock) MR3040_Output(STARTLOOP,\
+						 grad.address.RAMP_0_MAX,\
+						 grad.size.RAMP_0_MAX,\
+						 grad.waits.RAMP_0_MAX);\
+DELAY(top+tramp+bottom, clock, RAMP_MAX_0)\
+MR3040_Output(NOLOOP,    grad.address.FB_WAVEFORMA,\
+						 grad.size.FB_WAVEFORMA,\
+						 grad.waits.FB_WAVEFORMA);\
+MR3040_Output(COUNTLOOP, grad.address.FB_WAVEFORMB,\
+						 grad.size.FB_WAVEFORMB,\
+						 grad.waits.FB_WAVEFORMB);
+/*
+#define SHORTPEBLIP(clock) MR3040_Output(STARTLOOP,\
+grad.address.RAMP_0_MAX,grad.size.RAMP_0_MAX,\
+grad.waits.RAMP_0_MAX);\
+DELAY(top, clock, RAMP_MAX_0)\
+MR3040_Output( NOLOOP, grad.address.RAMP_MAX_0,\
+			   grad.size.RAMP_MAX_0,\
+			   grad.waits.RAMP_MAX_0);\
+DELAY(bottom, clock, FB_WAVEFORMB)\
+MR3040_Output( NOLOOP, grad.address.FB_WAVEFORMA,\
+			   grad.size.FB_WAVEFORMA,\
+			   grad.waits.FB_WAVEFORMA);\
+if (bottom>2)\
+MR3040_Output( COUNTLOOP, grad.address.FB_WAVEFORMB,\
+			   grad.size.FB_WAVEFORMB,\
+			   grad.waits.FB_WAVEFORMB);*/
+
+
+
+
+
+#include "stdfn_15.pph"
+#include "var_epi.pph"
+#include "offst_15_fse.pph"
+#include "m3040_15.pph"
+#include "m3031_15.pph"
+#include "rand_15.pph"
+#include "math.pph"
+
+\\Definitions in addition to var_15.pph
+const ph_0         0;
+const ph_180       800;
+const gy_mat       77;
+
+\\ gradient variables
+int gs_rp, gr_dp, gp_dp, gp_on_store, cch1;
+int gp_var_calc, gp_var_calc_rescale, gp_var_blip, no_pts_recon;
+common int gp_comp_scale, slab_on;
+
+\\ gradient lists
+int slice_list_rp, read_list_dp, phase_list_dp;
+int read_list_epi, phase_list_epi, zero_list, blip_on;
+int slice_list_180;
+int phase_list_epi_short;
+
+\\ offset variables
+int scale_blip_off;
+int fov_blip_freq, slab_offset_freq;
+long blip_freq_long;
+common int slab_offset;
+
+\\ timing variables
+int tplat, tplat_clock;
+long tramp_epil, min_pre, min_post, true_half_te_us;
+common int psd;
+long sample_period_l;
+
+\\ looping variables
+int no_switches, no_switches_2, expt, no_experiments;
+int no_pts_switch;
+
+\\ misc
+int crush_time, grad_amp_spoil, grad_amp_ph, grad_amp_sl_ph,gy_slice, te_extend;
+int aspect_ratio, slab_thickness;
+int sp_grad_ampR, sp_grad_ampP, sp_grad_ampS;
+int temp;
+long min_te;
+
+\\ Flag controlling whether phase-encoding gradients are during on the first experiment.
+int nav_on;
+int disaqu_cnt, no_disaqu;
+
+\\ diffusion variables
+int b_max, no_b_steps, b_inc, max_diff_grad, max_diff_grad_pc;
+int diff_grad, b_step_cnt;
+int diff_list, diff_list2, diff_dir_cnt;
+int diff_slice, diff_read, diff_phase;
+int diff_slice1, diff_read1, diff_phase1; // first lobe of the bipolar gradient
+int diff_tramp, diff_clock;  /* clock time is changed for diffusion ramps*/
+long b_diff_slice, b_diff_read, b_diff_phase;
+long Gmax; \\temporary size of maximum gradient in uT/m
+int sm_delta, big_delta, big_delta_mult;
+long big_delta_min, big_delta_max_4_given_TE, big_deltaL;
+
+\\ Gating extra variables: no_acq_RR is the number of acquisitions per RR interval.
+\\ This can be slices or frames, depending on the variable "frames_slices".
+common int slice_clustering_on;
+long space_pre, space_post, extra_te, extra_te2, extra_delta;
+long extra_te_us, extra_te2_us;
+long extra_delta_us, extra_delta2_us;
+int no_diff_dir;
+
+long rec_sel;
+int FOVf, gp_cnt;
+int gr_var_fb;  // flyback (Read) amplitude
+int tramp_fb;	// flyback tramp
+
+\\ Fat-sat variables
+int chess_list, chess_list_neg;
+common int tcrush_chess, t_chess, gs_chess_amp, chem_shift_freq, chess_on;
+common int chess_mul;
+int dw_sch;
+common int tfbplat;
+common int blip_cor;
+
+int kernel_offset, no_switches_eff;
+int b_grads_array[MAX_BVALS];	// DAC values
+int b_steps_array[MAX_BVALS];	// b-values - not currently used
+void acquire32(int sample_period, long no_points);
+
+\\  Multishot extras
+int gp_var_mu_cor, line_time, delay_line ;
+int gp_comp_ms[MAX_SHOTS], psd_ms[MAX_SHOTS];
+common int psd2;
+int tramb_fb_scale;
+int slice_batch_start;
+int start_blip_fb, no_shots_fb;
+// fb_start_shot 0 - start with flyback, do fb_no_shots flyback shots, then normal EPI
+int cnt;
+#ifdef PFLYBACK
+long sample_time_l;
+#endif
+int no_switches_total; // total number when doing partial flyback
+
+int diff_comp;
+common int gradient_echo;
+common int gr_var_1;
+int issingleecho;
+
+	/* Pre-saturation blocks variables */
+#define MAX_PRESAT_BLOCKS 6
+int PB_on[MAX_PRESAT_BLOCKS], PB_offset[MAX_PRESAT_BLOCKS], PB_thk[MAX_PRESAT_BLOCKS];
+int PB_channel[MAX_PRESAT_BLOCKS] = {CHANNEL_P, CHANNEL_P, CHANNEL_R, CHANNEL_R, CHANNEL_S, CHANNEL_S}; /* head, feet, left, right, front, back */
+int PB_freq[MAX_PRESAT_BLOCKS], PB_kHz[MAX_PRESAT_BLOCKS], PB_Hz[MAX_PRESAT_BLOCKS], PB_gs_sat[MAX_PRESAT_BLOCKS];
+int PB_index, sat_offset, no_PB;
+int fov_phase_off_sat, fov_read_off_sat, im_FOV;
+common int sat_on, inter_PB_delay, p_sat_mul_1;
+long grad_varl;
+int validate;
+
+int acqtrain; // 0 - acquire whole train as a single acq (previous default), 1 - acquire each echo,
+int no_segments, current_segment;
+int channel1, mat1,	buffer1;
+common int bp_gr_amp;
+int psd1;
+void delay32(long);
+common int diff_on, bp_diff_on;
+int sm_delta1;
+long te_us_long;
+common int psd_shift;
+int diff_grad_dir[MAX_DIRECTIONSX3];
+common int phcor;
+common int diff_tcrush, tcrush1;
+common int ramp_samples;
+
+// Isotropic DWI variables
+#ifdef ISODW
+common int te1, te2, te1_2, te2_2;
+int dwx_list_1, dwy_list_1, dwz_list_1;
+int dwx_list_2, dwy_list_2, dwz_list_2;
+#endif
+
+common int tx1, tx2, ty1, ty2, tz1, tz2;
+common int gdx, gdy, gdz;
+common int gror;
+// Number of samples in motion navigator echo (used to calculate gradient duration only)
+#ifdef MNAV
+common int no_samples_mnav;
+
+common int tnav, tnavr;
+#endif
+common int gd_no_samples;
+common int rfdelay, rfgate_delay;
+long te_delay_gradient_echo;
+common int te_gradient_echo_extra_us;
+int read_list_epi_nav;
+common int tref_s, tref_p, tref_r;
+common int no_samples_epi3nav;
+common int freq_step;
+long tr_extend_us;
+common int short_blip;
+int no_navs;
+int nav_ind[67];
+common int do_nav, diff_on_store, nav_cnt;
+
+#ifdef TRSE
+int diff_list3;
+common int pulse_180_cnt;
+// durations (single ramp included) of the diffusion gradient pulses
+long sm_delta11, sm_delta12, sm_delta13;
+// timing variables surrounding diffusion gradient pulses
+common int dt11, dt12, dt21, dt22, dt23, dt31, dt32;
+long min_ctr;
+long true_quarter_te_us;
+#endif
+common int sm_delta14;
+
+
+// these will shift the middle of the k-space when diff grads are applied
+int kspace_corr_factors[6];
+
+// these will scale the image FOV in Read and Phase direction when diff grads are applied
+// Read direction scales are not used - the first three elements are ignored
+int fov_scale_factors[6];
+int gp_var_blip1;
+common int read_av, gr_on_store, read_interleave_on;
+
+common int balanced_chess_crush;
+common int grad_spoil_post;
+common int diff_grad_scale;
+common int use_pdd, pdd_tx_mask, pdd_rx_mask, pts_mask;
+common int phase_shift_on;
+
+int experiment_delay;
+
+int mtc_list;
+common int mtc_on, no_cest_pulses, inter_cest_delay, post_cest_delay;
+int cest_count, inter_cest_cal, inter_cest_cal_min;
+int mtc_rfnum, mtc_gaussian, mtc_freq_max, mtc_freq_step;
+long tselmtcl;
+common int mtc_amp1, tselmtc_ms, mtc_tcrush, mtc_gr_amp, mtc_freq, mtc_mul;
+
+int mtc_array_on;
+int mtc_freq_array[200];
+int other_channel;
+
+void systemout(int eightbit);
+
+
+//MAZ
+int simulator_check;
+int diff_counter = 0;
+int bval_counter = 0;
+
+int diff_bvecs[36];
+
+
+float fTemp1;
+int sm_delta_ms;
+
+float fTramp;
+float fSm_delta;
+float fBig_delta;
+
+main(){
+
+#ifdef PDD
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+#endif
+
+	// Hardcoded
+	diff_comp = 0;
+
+#ifdef TRSE
+	bp_diff_on = 0;
+	sm_delta11=3000;
+	sm_delta12=5000;
+	sm_delta13=6000;
+
+	dt11 = 0;
+	dt12 = 0;
+	dt21 = 0;
+	dt22 = 0;
+	dt23 = 0;
+	dt31 = 0;
+	dt32 = 0;
+#endif
+
+#ifdef ISODW
+
+#endif
+
+#ifdef EPI3NAV
+
+	#ifdef ISODW
+		printf("Isotropic DW option is not compatible with EPI3 navigators\n");
+		goto end;
+	#endif
+
+	#ifdef MNAV
+		printf("Motion navigator Isotropic DW option is not compatible with EPI3 navigators\n");
+		goto end;
+	#endif
+
+#endif
+
+	no_diff_dir = 1;
+
+	if ((nav_on>0)&&(no_experiments<2))
+	{
+		printf("Navigator needs >1 experiments\n");
+		goto end;
+	}
+	if ((no_experiments-(nav_on*no_navs))<(no_b_steps*no_diff_dir))
+	{
+		printf("Increase no expts to accomodate %d navs and (%dbvals * %ddirs)\n", no_navs, no_b_steps, no_diff_dir);
+		goto end;
+	}
+//	if (((no_experiments/(read_interleave_on+1)-(no_slices*nav_on*no_navs))%(no_b_steps*no_diff_dir))!=0)
+	if (((no_experiments/(read_interleave_on+1)-(nav_on*no_navs))%(no_b_steps*no_diff_dir))!=0)
+	{
+	temp = no_slices*nav_on*no_navs;
+		printf("No expts should be divisible by no of b-steps (%d) * no directions (%d)\n", no_b_steps, no_diff_dir);
+		goto end;
+	}
+
+	if(batch_slices == 0) batch_slices = no_slices;
+	if (no_slices%batch_slices!=0) {
+		printf("No of slices should be an integer number of batch size\n");
+		goto end;
+	}
+
+	// Check if grad_var[0] is less than dacmax
+	if (grad_var[0]<0) grad_varl = 65536L+grad_var[0];
+	else grad_varl = grad_var[0];
+
+
+	if (no_switches%no_views!=0)
+	{
+		printf("Number of switches / Number of views must be an integer \n");
+		goto end;
+	}
+
+	no_switches_total = no_switches+no_shots_fb;
+	if (views_per_seg==0) views_per_seg = no_views;
+	if (no_views%views_per_seg!=0)
+	{
+		printf("Number of views / views per segment must be an integer \n");
+		goto end;
+	}
+
+	no_segments = no_views/views_per_seg;
+	if (no_segments==0)
+	{
+		printf("No of views can not be smaller than echo train length (no segments = 0)\n");
+		goto end;
+	}
+	// For single echo imaging the gradient loops must be disabled. Set the flag here.
+	// TODO: consider re-enabling the loops with just one count
+	issingleecho = (no_segments==no_switches);
+	if (report_on)
+		printf("Single echo = %d\n", issingleecho);
+	// 2 or 16 below is the number of segments for epi. It is irrelevant for single echo.
+	if ((no_segments>MAX_SHOTS)&&(!issingleecho))
+	{
+		printf("gp_comp_ms length is only %d, extra elements will be zeroed!\n", MAX_SHOTS);
+	}
+
+#ifdef PFLYBACK
+	// Create partial flyback array
+	ret = 0;
+	for (no_switches_total)
+	{
+		put_gp_amp(ret,1);
+		ret = ret+1;
+	}
+
+	ret = start_blip_fb;
+	if (no_shots_fb>1)
+	{
+		for (no_shots_fb-1)
+		{
+			put_gp_amp(ret,0);
+			ret = ret+2;
+		}
+	}
+	else if (no_shots_fb!=0)
+	{
+		printf("No of fb shots should be >1\n");
+		goto end;
+	}
+#endif
+
+	if ((acqtrain==1)&&((no_switches_total/no_segments)!=views_per_seg))
+	{
+			printf("views_per_seg should be equal to no_switches_total/no_segments\n");
+			printf(" (no_segments=%d)\n", no_segments);
+			goto end;
+	}
+
+
+	// Single echo should work irrespectively of the flyback selected or not
+
+#ifndef FLYBACK
+	tramp_fb = tramp;
+#else
+	tramp_fb = 2*tramp/2;
+	if (issingleecho)
+	{
+		tramp_fb = 0;
+		tfbplat = 0;
+	}
+#endif
+
+
+	crush_time = 3000; 					\\length in us
+    if (phase_cycle == 2)
+	{
+        if ((no_averages & 1) != 0)
+		{
+            printf("\nNo averages is not a multiple of 2");
+            goto end;
+		}
+    }
+
+\\  ********** SET UP IMAGING PARAMETERS **********
+
+	NEWSHAPE_MAC(1, pf1,"3lobe_sinc_3kHz" , 1332, 3000)
+	NEWSHAPE_MAC(2, pf1,"3lobe_sinc_1500Hz" , 2664, 1500)
+	NEWSHAPE_MAC(3, pf1,"3lobe_sinc_750Hz" , 5328, 750)
+	NEWSHAPE_MAC(4, pf1,"5lobe_sinc_3kHz" , 2000, 3000)
+	NEWSHAPE_MAC(5, pf1,"5lobe_sinc_1500Hz" , 4000, 1500)
+	NEWSHAPE_MAC(6, pf1,"5lobe_sinc_750Hz" , 8000, 750)
+	NEWSHAPE_MAC(7, pf1,"3lobe_sinc_6kHz" , 666, 6000)
+	NEWSHAPE_MAC(8, pf1,"3lobe_sinc_4kHz" , 1000, 4000)
+	NEWSHAPE_MAC(9, pf14,"hypsec_1500Hz" , 10000, 1500)
+	NEWSHAPE_MAC(10, pf14,"hypsec_1875Hz" , 8000, 1875)
+	NEWSHAPE_MAC(11, pf14,"hypsec_3000Hz" , 5000, 3000)
+	NEWSHAPE_MAC(12, pf14,"hypsec_3750Hz" , 4000, 3750)
+	NEWSHAPE_MAC(13, pf14,"hypsec_7500Hz" , 2000, 7500)
+
+
+	warmup = 0;
+
+/* The phase resolution is defined in var_15.pph as phase_res. The phase increment is set to 1 to be used for the offset calculation in the phase encode direction*/
+
+    discard(no_discard);
+    phase_increment(1);
+
+/* RF spoiling setup */
+
+    rf_inc = 0L;
+	rf_sp_angle = 0;
+    deg_90 = scale(90,1000, phase_res);
+    deg_117 = scale(117,1000, phase_res);
+	deg_360 = scale(360, 1000, phase_res);
+    rndcnt = 0;
+
+/* Acquisition cal*/
+
+    sample_period_l = IntToLong(sample_period);
+    tramp_epil = tramp;
+
+	templ1 = (sample_period_l*IntToLong(no_pts_switch))/10;
+    tplat = templ1; /* time to traverse k_space once in read direction */
+    tfilter = acqpad(sample_period)/10;
+	if (report_on)
+	{
+		printf("no_samples correction:\n");
+		printf("tfilter=%d, sample_period=%d, (10*tfilter)/sample_period=%d\n", tfilter,sample_period, (10*tfilter/sample_period));
+	}
+	#ifdef EPI3NAV
+		gd_no_samples = (10*tfilter/sample_period)-1; // empirical for 200kHz bw
+	#else
+		gd_no_samples = (10*tfilter/sample_period);
+	#endif
+    no_switches_2 = no_switches_total/2;
+
+
+	templ1 = IntToLong(10*tramp)/sample_period;	// points per ramp
+	templ2 = IntToLong(10*tramp_fb)/sample_period; // points per flyback ramp
+	templ3 = IntToLong(10*tfbplat)/sample_period;	// points per flyback plateau
+	#ifndef FLYBACK
+		templ4 = IntToLong(no_pts_switch)*IntToLong(no_switches_total) + 2*templ1*IntToLong(no_switches_total);
+	#else
+		templ4 = IntToLong(no_pts_switch)*IntToLong(no_switches)+(2*templ1+2*templ2+templ3)*IntToLong(no_switches);
+	#endif
+	templ4 = templ4/no_segments;
+
+	#ifdef EPI3NAV
+		// Remember to sample the ramps as usual
+		#ifdef FLYBACK
+			// just one lobe
+			no_samples_epi3nav = (2*tramp+tplat)/(sample_period/10);
+		#else
+			// three lobes
+			no_samples_epi3nav = (6*tramp+3*tplat)/(sample_period/10);
+		#endif
+		if (report_on) {
+			printf("no_samples_epi3nav=%d\n", no_samples_epi3nav);
+			printf("gd_no_samples=%d\n", gd_no_samples);
+		}
+		// TODO check when no_segments >1
+		templ4 = templ4+no_samples_epi3nav + gd_no_samples;
+	#endif
+	if ((templ4!=no_samples)&&(acqtrain==0)&&(!issingleecho)) {
+		printf("Wrong number of samples - should be set to %ld\n", templ4);
+		goto end;
+	}
+
+
+
+\\ Define the length of the RF pulse and its associated bandwidth. These values are obtained from the RF arrays defined in mac3031a.pph
+
+    tsel90 = rf_length[rfnum];
+    tsel180 = tsel90;
+	if (gradient_echo)
+		pulse_bwdth = rf_bwdth[rfnum];
+	else
+	{
+		templ1 = (71L*rf_bwdth[rfnum])/100L;
+		pulse_bwdth = templ1;
+	}
+
+	tref_s = 1*tref;
+	// Note: some code in this sequence relies on tref_p <= tref_r <= tref
+#ifdef ISODW
+	tref_p = tref;
+	tref_r = tref;
+#else
+	tref_p = tref;
+	tref_r = tref/1;
+#endif
+
+	/*Pre-sat addon*/
+#ifdef MULTIPRESAT
+    tsel_sat = rf_length[rfnum_sat];
+    sat_pulse_bwdth = rf_bwdth[rfnum_sat];
+#endif
+
+#ifdef MTC
+	tselmtcl = IntToLong(tselmtc_ms)*1000L; // [us]
+    mtc_rfnum = 17;                     //   RF shape for the MTC pulse (hard coded)
+	rwt[mtc_rfnum] = tselmtc_ms*10; 	// 1000 is the number of points in the frame
+#endif
+
+
+    gr_oversample =  3 + oversample;
+	gr_undersample = 3 - oversample;
+
+
+	// TODO: check if this should be no_switches_total
+	no_switches_eff = no_switches+kernel_offset;
+
+	// Calculate the real kernel (temp)
+	temp = no_switches_eff/2-kernel_offset;
+	if (temp<0)
+	{
+		printf("Kernel can not be negative!\n");
+		printf("More than half of the K-space must be acquired\n");
+		goto end;
+	}
+	ret = -temp;
+	if (report_on&&(kernel_offset!=0)) printf("Kernel size for recon is %d\n", temp);
+
+
+\\ Check that the number of experiments has been set correctly:
+
+
+    if (no_experiments < no_b_steps)
+	{
+		printf ("Number of expts must be = no_b_steps\n");
+		printf ("Set the Experiment Array Size to %d \n", no_b_steps);
+		goto end;
+    }
+
+
+	/********** PILOT CALCULATIONS FOLLOW *********/
+
+	// Scale factors defined in PARAMLIST
+
+	scale_read_off = scale(4000, gr_oversample, gr_undersample);
+	scale_phase_off = 4000;
+	scale_blip_off = 4000;
+	scale_slice_off = 400;
+
+	/* gp_var_calc is the initial phase encode value passed from PARSETUP
+	based on an effective phase encode delay of 4 ms.
+	It must be rescaled for the selected ramp time.
+	The value is reassigned to prevent reset by PARSETUP to the initial
+	value during setup */
+
+	/* For multishot gp_init_var will is calcuated for no_segments = number of shots.
+    This needs to be rescaled. First calculate the scaling for the first pre k-space
+	excursion to edge of kspace */
+
+
+	templ1 = ((IntToLong(gp_init_var)*8L)/FOVf)/IntToLong(no_views); // untested
+
+	// if 2.5e-3 in the header then 2500 here
+	// if 2.5e-4 in the header then 250 here
+	// if 2.5e-5 in the header then 25 here, but this does not work for single echo when no_segments = no_switches
+    templ1 = templ1 * 250L;              // templ1 is a temporary long for complicated calculations
+    templ1 = templ1/IntToLong(tref_p+tramp);
+	gp_inc = 2*templ1; // for single echo only
+	templ1 = templ1 * ( no_switches_eff );    // initial calc made for no_view = 1
+
+    ret = dacmaxlong + templ1;
+    if (ret<0)
+	{
+        printf("FOV too small in PE dir");
+        goto end;
+    }
+	gp_init_var_rescale = templ1;
+
+
+#ifndef FLYBACK
+	templ1 = 2*tramp + tplat;
+#else
+	templ1 = 2*tramp + 2*tramp_fb + tfbplat + tplat;
+#endif
+
+
+    if (templ1 > 32768L) {
+        printf("Overflow problem ! max line time = %ld \n",templ1);
+        goto end;
+    }
+    line_time = templ1/no_segments;
+
+
+
+	if (acqtrain==0)
+		tacq = (IntToLong(no_samples+no_discard)*sample_period_l)/10; // Acquisition time in us
+	else
+	{
+		if (!issingleecho)
+			tacq = (templ1*no_switches)/no_segments; // EPI readout time in us, including unused parts (eg flyback)
+		else
+			// TODO: why does it include ramps (templ1)?
+			tacq = templ1; // single echo readout time in us
+	}
+
+
+
+	/*********** THIS CODE WAS PREVIOUSLY AT POSITION ABC above****************/
+
+	/* Area of phase blip, A1 = tramp_fb * gp_var_blip/2
+   Area of dephase pulse, A2 = (tdp + tramp) * gp_init_var_rescale
+   2*A2 = no_switches*A1 */
+
+    if (blip_on == 1) {
+		#ifndef FLYBACK
+			gp_var_blip = 2 * scale(gp_init_var_rescale,tref_p+tramp,(no_switches-1)*tramp);
+		#else
+			templ1 = 2L*IntToLong(gp_init_var_rescale)*IntToLong(tref_p+tramp);
+			#ifdef SHORTBLIP
+				templ2 = IntToLong(no_switches-1);
+				templ3 = IntToLong(tramp_fb+tfbplat);
+				if (short_blip==1)
+					templ3 = IntToLong(tramp_fb);
+				else
+					templ3 = IntToLong(tramp_fb+tfbplat);
+				templ1 = templ1/(templ2*templ3);
+			#else
+				templ1 = templ1/(IntToLong(no_switches-1)*IntToLong(tramp_fb+tfbplat));
+			#endif
+			gp_var_blip = templ1;
+		#endif
+	}
+    if (blip_on == 0) {
+		templ1 = IntToLong(gp_init_var_rescale);
+		templ2 = tref_p+tramp;
+		// tacq is not yet calculated!!!! DONE. Outdated comment
+		templ3 = tacq/2L + IntToLong(tramp);
+		templ1 = (templ1*templ2)/templ3;
+		gp_var_blip = templ1;
+    }
+	// The amplitude of the blip is scaled by the number of shots MS
+    gp_var_blip = gp_var_blip*no_segments;
+
+	/*  Calculate the correction needed to initial kspace excursion needed for each shot. */
+	/*  This equals area of one blip/no_segments */
+
+	/* A1 = area blip as above; A2 = area of dephase as above
+	A3 = area of dephase wanted for second pass = A2-(A1/no_segments)
+	A3 = (tdp+tramp)*(gp_init_var_rescale-gp_var_mu_cor) */
+
+	#ifdef SHORTBLIP
+		if (short_blip==1)
+			ret = tramp_fb;
+		else
+			ret = tramp_fb+tfbplat;
+		gp_var_mu_cor = (scale(gp_var_blip, ret, (tref_p+tramp)))/no_segments;
+	#else
+		gp_var_mu_cor = (scale(gp_var_blip, (tramp_fb+tfbplat), (tref_p+tramp)))/no_segments;
+	#endif
+	if (issingleecho)
+		gp_var_mu_cor = gp_inc;
+
+
+
+
+	// MOTION NAVIGATOR
+	#ifdef MNAV
+		no_samples_mnav = 32; //HARD CODED
+		tnav = scale(tacq,no_samples_mnav, no_samples); // may need tuning for non-single echo sequences
+		tnavr = (tnav-tramp)/2;
+	#endif
+
+	/* gs_var must also be rescaled for the RF pulse selected
+	gs_var was calculated by PARSETUP assuming a 1070Hz bandwidth */
+
+    templ1 = gs_var;
+    templ1 = templ1 * pulse_bwdth;
+    templ1 = templ1/1070L;
+    ret = dacmaxlong + templ1;
+	if (ret < 0)
+	{
+        printf("Slice thickness is too small for selected pulse");
+        goto end;
+    }
+    gs_var_rescale = templ1;
+
+	// Calculate the strength of the initial 90 deg slice sel. grad in Y direction to be 'slab_thickness'
+
+	gy_slice = rf_bwdth[rfnum]/slab_thickness;
+	gy_slice = scale(gy_slice,-32767,grad_var[0]);
+	slab_offset_freq = scale(rf_bwdth[rfnum],slab_offset,slab_thickness);
+
+	// Switched gradient dephasing lobe calculation
+
+    gr_comp = scale(gr_var,tplat/2 + tramp/2,tref_r + tramp); // gr_var always > gr_comp
+    templ2 = gr_undersample;
+	templ3 = gr_oversample;
+	templ4 = (gr_comp*templ2)/templ3;
+	ret = dacmaxlong + templ4;
+	if (ret < 0){
+		printf("FOV too small for read comp\n");
+		goto end;
+	}
+	gr_comp = templ4;
+
+	/* 	Area of read out part of switch lobe, A1 = tplat * dacmax * gr_var
+	Area of dephase pulse, A2 = (tdp + tramp) * dacmax * gr_comp
+	A1 = A2*2, area of switch = area of dephase * 2 */
+
+	/* Slice gradient refocussing lobe calculation There are 2 calculations depending
+	if slab selection is selected */
+
+    templ1 = (tsel90 + tramp)/2;
+    templ2 = tref_s + tramp;
+    if (slab_on == 1 ) templ1 = gy_slice * templ1/templ2;
+    if (slab_on == 0 ) templ1 = gs_var_rescale * templ1/templ2;
+    ret = dacmaxlong + templ1;
+    if (ret < 0)
+	{
+        printf("Slice refocus. lobe is excessive\n");
+        printf("Decrease bw or select longer pulse\n");
+        goto end;
+    }
+    gs_comp = templ1;
+
+
+	/* 100 us is the minimum diff tramp permitted by PARSETUP. */
+
+    diff_clock = diff_tramp/5;
+
+	/* Check that the diff ramp time is an integral number of clock cycles  */
+
+    templ1 = diff_tramp%5;
+
+    if (templ1 > 0 )
+	{
+		printf("Diffusion ramp time must be a multiple of 5us\n");
+		goto end;
+    }
+
+
+/*  Pre-sat calculations */
+#ifdef MULTIPRESAT
+	if (validate==1) goto PB_end;
+	no_PB = 0;
+
+    if (sat_on==1)
+	{
+		PB_index = 0;
+		/* Calculate actual number of Pre-sat blocks used */
+		do {
+			no_PB = no_PB + PB_on[PB_index];
+			if (PB_on[PB_index]>0)
+			{
+				sat_fov_scale = PB_thk[PB_index];
+				sat_offset = PB_offset[PB_index];
+				sat_channel = PB_channel[PB_index];
+
+				templ1 = -32768L*sat_pulse_bwdth;                       \\ Calculate pre-sat gradient strength
+				templ2 = sat_fov_scale*1L;
+				templ2 = templ2*grad_varl;
+				templ4 = templ1/templ2;
+				ret = dacmaxlong + templ4;
+
+				if (ret < 0 )
+				{
+					printf("PB[%d] thk too small!\n", PB_index+1);
+					goto end;
+				}
+				gs_sat = templ4;                                        \\ Scale the gradient strength
+				PB_gs_sat[PB_index] = templ4;
+
+				SELECTSLICE( current_slice )
+				/* Pre-sat block offsets are calculated wrp the isocentre! */
+				/* SLICEOFF is only required if PB offsets are to be calculated wrp current slice
+				SLICEOFF(fov_read_off,sat_pulse_bwdth,scale_read_off,sat_slice_freq_long,fov_sat_slice_freq,kHz_new3,Hz_new3)
+				*/
+				templ1 = 1L*sat_offset*sat_pulse_bwdth;
+				templ2 = 0;
+				sat_slice_freq_long = (templ2 + templ1)/sat_fov_scale;
+				fov_sat_slice_freq = sat_slice_freq_long;
+				kHz_new3 = 0;
+				Hz_new3 = 0;
+				if (sat_slice_freq_long < -32767L | sat_slice_freq_long > 32767L)
+				{
+					fov_sat_slice_freq = sat_slice_freq_long%32767L;
+					kHz_new3 = 32*(sat_slice_freq_long/32767);
+					Hz_new3 = 767*(sat_slice_freq_long/32767);
+				}
+				PB_kHz[PB_index] = kHz_new3;
+				PB_Hz[PB_index] = Hz_new3;
+				PB_freq[PB_index] = fov_sat_slice_freq;
+				if (report_on)
+					printf("Pre-sat block [%d], gs_sat = %d  sat_freq = %d\n",PB_index, gs_sat,fov_sat_slice_freq);
+
+			}
+			PB_index = PB_index +1;
+		} until (PB_index==MAX_PRESAT_BLOCKS);
+
+    }
+#endif
+PB_end:
+	if (report_on)
+		printf("No of PBs = %d\n", no_PB);
+
+
+/* Macro call to avoid initial glitch from 3031 board */
+
+    MR3031_DEGLITCH
+
+    BASEMATRIX( subj_angle_z, subj_angle_y, subj_angle_x )      /* Calculate Base matrix */
+    delay(caldelay,us);                                         /* Matrix calculation delay of 100 us */
+
+/* 3040 deglitch call must be made after base matrix call */
+
+    MR3040_DEGLITCH
+
+/*  Create gradient lists to be used for the slice, read, and phase profiles */
+
+/* 100 us is the minimum tramp permitted by PARSETUP.
+   This sets the argument 'clock' to 20 and the sequencer timebase to 2 us(the argument multiplies the duration of the sequencer master clock timebase by 100 ns units).
+   A tramp of 1 ms sets the argument to 200 and the timebase to 20 us.*/
+
+    clock = tramp/5;
+    MR3040_Clock(clock);
+
+
+/* Check that the platform time is an integral number of clock cycles  */
+
+    templ1 = tplat%(clock/10);
+    if (templ1 > 0 )
+	{
+        printf("The ramp time selected is invalid\n");
+        printf("Refer to ramp time conditions at the \n");
+        printf("start of this PPL file\n");
+        goto end;
+    }
+
+    MR3040_SetListAddress(0);
+
+    zero_list = MR3040_InitList();
+    MR3040_Output( NOLOOP, grad.address."zeros",
+                           grad.size."zeros",
+                           grad.waits."zeros");
+
+    slice_list = MR3040_InitList();
+    POSPULSE_HOLD()
+
+    slice_list_rp = MR3040_InitList();
+    NEGPULSE(tref_s,clock)
+
+	MR3040_Clock(diff_clock);
+	diff_list = MR3040_InitList();
+	if (bp_diff_on)
+	{
+		NEGPULSE_SEC_HOLD()
+	}
+	POSPULSE_HOLD()
+
+	MR3040_Clock(diff_clock);
+	diff_list2 = MR3040_InitList();
+	POSPULSE_HOLD()
+	if (bp_diff_on)
+	{
+		NEGPULSE_SEC_HOLD()
+	}
+
+#ifdef TRSE
+	MR3040_Clock(diff_clock);
+	diff_list3 = MR3040_InitList();
+	NEGPULSE_SEC_HOLD()
+	POSPULSE_HOLD()
+#endif
+
+
+	MR3040_Clock(clock);
+    read_list_dp = MR3040_InitList();
+#ifdef MNAV
+	if (gradient_echo==0)
+	{
+		POSPULSE_SEC(tnavr,clock)
+		NEGPULSE_SEC(tnav,clock)
+	}
+#endif
+    POSPULSE(tref_r,clock)
+
+    phase_list_dp = MR3040_InitList();
+#ifdef MNAV
+	if (gradient_echo==0)
+	{
+		DELAY(tnav+tnavr+4*tramp, clock, "zeros")
+	}
+#endif
+#ifdef EPI3NAV
+#ifdef FLYBACK
+	DELAY(2*tramp+tplat, clock, "zeros")
+#else
+	DELAY(6*tramp+3*tplat, clock, "zeros")
+#endif
+#endif
+	MR3040_Output(NOLOOP,grad.address."0_max",grad.size."0_max",grad.waits."0_max");
+	if (tref_p>0)
+		DELAY(tref_p, clock, "max_0")
+	MR3040_Output( NOLOOP, grad.address."max_0", grad.size."max_0", grad.waits."max_0");
+
+    read_list_epi = MR3040_InitList();
+#ifndef FLYBACK
+	if (issingleecho)
+	{
+		POSPULSE(tplat,clock)
+	}
+	else
+	{
+		MR3040_LoopCount(no_switches_2/no_segments-1);
+	#ifdef GRADPREDISTORTION
+		EPIREAD1PRED(tplat,clock)
+	#else
+		EPIREAD1(tplat,clock)
+	#endif
+	}
+#else
+	if (issingleecho)
+	{
+		POSPULSE(tplat,clock)
+	}
+	else
+	{
+		MR3040_LoopCount(no_switches/no_segments-1);
+#ifdef SHORTBLIP
+	#ifdef GRADPREDISTORTION
+		FLYBACKREADPRED(tplat,tfbplat,clock)
+	#else
+		FLYBACKREAD(tplat,tfbplat,clock)
+	#endif
+
+#else
+	#ifdef GRADPREDISTORTION
+		FLYBACKREADPRED(tplat,tfbplat,clock)
+	#else
+		FLYBACKREAD(tplat,tfbplat,clock)
+	#endif
+#endif
+	}
+#endif
+
+	phase_list_epi_short = MR3040_InitList();
+	DELAY(tramp,clock,"max_0")
+	MR3040_LoopCount(no_switches/no_segments-1);
+	SHORTPEBLIP(tplat,tfbplat,clock)
+
+#ifdef ISODW
+
+	MR3040_clock(diff_clock);
+	dwx_list_1 = MR3040_InitList();
+	NEGPULSE(tx1,diff_clock)
+	POSPULSE(tx2,diff_clock)
+
+	dwy_list_1 = MR3040_InitList();
+	NEGPULSE(ty1,diff_clock)
+	POSPULSE(ty2,diff_clock)
+
+	dwz_list_1 = MR3040_InitList();
+	NEGPULSE(tz1,diff_clock)
+	POSPULSE(tz2,diff_clock)
+
+	MR3040_clock(diff_clock);
+	dwx_list_2 = MR3040_InitList();
+	NEGPULSE(tx2,diff_clock)
+	POSPULSE(tx1,diff_clock)
+
+	dwy_list_2 = MR3040_InitList();
+	NEGPULSE(ty2,diff_clock)
+	POSPULSE(ty1,diff_clock)
+
+	dwz_list_2 = MR3040_InitList();
+	NEGPULSE(tz2,diff_clock)
+	POSPULSE(tz1,diff_clock)
+#endif
+
+    tplat_clock = tplat*10/clock;
+
+
+	phase_list_epi = MR3040_InitList();
+	if (!issingleecho)
+	{
+		if (blip_on == 0)
+		{	// no blips, constant value
+	#ifndef FLYBACK
+			POSPULSE_HOLD()
+	#else
+			NEGPULSE_SEC_HOLD()
+	#endif
+		}
+		if (blip_on ==1 )
+		{	// blips
+			DELAY(tramp,clock,"0_max")
+			if (acqtrain==0)
+				MR3040_LoopCount(no_switches_total/no_segments-2);
+			EPIPHASE(tplat_clock, clock)
+		}
+	}
+	chess_list = MR3040_InitList();
+	POSPULSE(tcrush_chess, clock)
+
+	chess_list_neg = MR3040_InitList();
+	NEGPULSE(tcrush_chess, clock)
+
+    sat_list = MR3040_InitList();
+    POSPULSE_2_HOLD()
+
+#ifdef MTC
+	mtc_list = MR3040_InitList();
+	POSPULSE_HOLD()
+#endif
+
+
+#ifdef EPI3NAV
+	// Navigator enabled waveforms
+	// Not compatible with singleecho or FLYBACK
+	MR3040_Clock(clock);
+	read_list_epi_nav = MR3040_InitList();
+	POSPULSE(tplat, clock)
+#ifndef FLYBACK
+	NEGPULSE(tplat, clock)
+	POSPULSE(tplat, clock)
+#endif
+#endif
+
+
+	// Select Userport to be used for gating
+	if (gating)
+		output(19);
+
+    setsync(0);
+    sync();         // Synchronise to 10MHz(?)
+    starttimer();   // mark time for first acquisition, initiated after each profile
+
+
+	/******************* MAIN ACQUISITION LOOP ************************/
+
+	// Looping structure follows that demanded by SCAN.
+
+	image_av = 0;               		\\counter for averages loop
+averages_loop:													/* Average Loop */
+
+    gp_on_store = gp_on;
+    disaqu_cnt = 0;      	// counter for number of discards
+	diff_on_store = diff_on;
+
+    expt = 0;				// counter for expts loop
+	nav_cnt = 0;
+// Experimental Loop - only used for navigators, dummies, and steps
+experiment_loop:
+
+
+#ifdef FREQDRIFTCORR_FMRI
+// Implement frequency drift correction by applying a new frequency offset every experiment starting from second
+// Note that for DTI it needs to be moved in a more appropriate loop
+	if ((freq_step!=0)&&(expt>0))
+	{
+		// Calculate the current frequency
+		templ1 = (IntToLong(MHz)*1000000L)+(IntToLong(kHz)*1000L)+IntToLong(Hz);
+		// Calculate the new frequency
+		templ1 = templ1 + IntToLong(freq_step);
+		// Derive the MHz, kHz, Hz digits
+		MHz = templ1 / 1000000L;
+		kHz = (templ1 - IntToLong(MHz) * 1000000L) / 1000L;
+		Hz = (templ1 - IntToLong(MHz) * 1000000L - IntToLong(kHz) * 1000L);
+		//printf("Calculated new frequency MHz=%d, kHz=%d, Hz=%d\n", MHz, kHz, Hz);
+	} // 3188 ticks
+#endif
+
+	b_step_cnt = 0;
+b_step_loop:
+
+	\\diff_grad = scale(b_grads_array[b_step_cnt], diff_grad_scale, 100);
+
+	/*templ1 = sm_delta*sm_delta*(big_delta - sm_delta / 3) + (tramp*tramp*tramp) / 30 - sm_delta * tramp*tramp / 6;
+	diff_grad = templ1 / (2 * M_PI) / grad_var[0] * 32768L;  */
+
+	\\starttimer();
+	{
+		big_deltaL = IntToLong(big_delta)*IntToLong(big_delta_mult);
+
+		fTramp = tramp/1e6;
+		fSm_delta = sm_delta/1e6;
+		fBig_delta = big_deltaL/1e6;
+
+		fTemp1 = fSm_delta*fSm_delta*(fBig_delta - fSm_delta / 3);
+		fTemp1 = fTemp1 + (fTramp*fTramp*fTramp) / 30;
+		fTemp1 = fTemp1 - fSm_delta * fTramp*fTramp / 6;
+		fTemp1 = fsqrt(b_steps_array[b_step_cnt] / fTemp1);
+		diff_grad = fTemp1 / (2 * M_PI) / grad_var[0] * 32768L;
+	}
+	// 5207 clocks
+	\\templ1 = gettimer();
+	\\printf("Calc time=%ld\n", UnsignedToLong(templ1));
+
+	\\printf("b=%d, grad = %d\n",b_steps_array[b_step_cnt], diff_grad);
+
+
+    if ((diff_on>0)&&(diff_grad > 30000))
+	{
+		printf("Diffusion gradient amp %dDAC is too high\n", diff_grad);
+		goto end;
+    }
+
+	diff_dir_cnt = b_step_cnt;
+\\directions_loop:
+
+#ifdef FREQDRIFTCORR_DTI
+// Implement frequency drift correction by applying a new frequency offset every experiment starting from second
+// Note that for DTI it needs to be moved in a more appropriate loop
+	if ((freq_step!=0)&&(diff_dir_cnt>0))
+	{
+		// Calculate the current frequency
+		templ1 = (IntToLong(MHz)*1000000L)+(IntToLong(kHz)*1000L)+IntToLong(Hz);
+		// Calculate the new frequency
+		templ1 = templ1 + IntToLong(freq_step);
+		// Derive the MHz, kHz, Hz digits
+		MHz = templ1 / 1000000L;
+		kHz = (templ1 - IntToLong(MHz) * 1000000L) / 1000L;
+		Hz = (templ1 - IntToLong(MHz) * 1000000L - IntToLong(kHz) * 1000L);
+		//printf("Calculated new frequency MHz=%d, kHz=%d, Hz=%d\n", MHz, kHz, Hz);
+	} // 3188 ticks
+#endif
+
+	nav_loop:
+
+	if ((expt == nav_ind[nav_cnt]) && (nav_on == 1)&&(nav_cnt<no_navs)&&(validate==0))
+	{
+		do_nav = 1;
+		gp_on = 0;
+		diff_on = 0;
+		nav_cnt = nav_cnt+1;
+	}
+	else
+	{
+		do_nav = 0;
+		gp_on = gp_on_store;
+		diff_on = diff_on_store;
+	}
+
+
+	// Prevent scan abort for the condition below as validation uses the non-diffusion tcrush only
+	if (diff_tcrush>tcrush)
+	{
+		printf("tcrush (diff) (%dus) can not be longer than tcrush (%dus)", diff_tcrush, tcrush);
+		goto end;
+	}
+	// Set diffusion gradient strengths according to matrix directions, assume matrix is normalized to a value of 1000.
+	tcrush1 = tcrush;
+#ifndef ISODW
+    diff_read  = diff_on*scale( diff_grad, diff_grad_dir[diff_dir_cnt*3],1000) ;
+    diff_phase = diff_on*scale( diff_grad, diff_grad_dir[diff_dir_cnt*3+1],1000) ;
+    diff_slice = diff_on*scale( diff_grad, diff_grad_dir[diff_dir_cnt*3+2],1000) ;
+	if ((diff_read!=0)||(diff_phase!=0)||(diff_slice!=0))
+		tcrush1 = diff_tcrush;
+#else
+	if ((diff_on*gdx!=0)||(diff_on*gdy!=0)||(diff_on*gdz!=0))
+		tcrush1 = diff_tcrush;
+#endif
+
+	diff_read1 = diff_read;
+	diff_phase1 = diff_phase;
+	diff_slice1 = diff_slice;
+
+	\\printf("b=%d, grad = %d, diff_read1=%d, diff_phase1=%d, diff_slice1=%d\n", b_steps_array[b_step_cnt], diff_grad, diff_read1, diff_phase1, diff_slice1);
+
+	hostrequest();
+
+	read_av = 0;
+	gr_on_store = 1; // TODO +1 is hard coded
+readout_interleave_loop:
+
+	if (read_interleave_on>0)
+	{
+		if (read_av==0)
+			gr_on = gr_on_store;
+		else
+			gr_on = -1*gr_on_store;
+	}
+
+	current_slice = 0;          		\\ counter for multislice loop
+	slice_batch_start = 0;
+
+slice_batch_loop:
+
+
+/******************************************************
+* 	GATING CODE - CHECK FOR GATE SIGNAL
+*******************************************************/
+	if ( gating && (slice_clustering_on == 0)) // slice clustering
+	{
+		waittimer(1500);
+		do {
+			noop;
+		} until (input#0!=0); // Check for trigger on User Port pin 6 (MR6000) or pin 10 (EVO)
+		starttimer();
+	}
+/******************************************************
+* 	END OF GATING CODE
+*******************************************************/
+
+
+// Reposition the view loop according to the gating requirements
+    current_view = 0;
+view_loop:
+
+    templ1 = 100-asymm;
+    templ2 = gp_init_var_rescale;
+    gp_var = (templ1*templ2)/100L;      // Allow asymmetry of echo time
+	/// TO BE TESTED
+ 	if (gating) // one slice per gating interval
+	{
+		waittimer(1500);
+		do {
+			noop;
+		} until (input#0!=0); // Check for trigger on User Port pin 6 (MR6000) or pin 10 (EVO)
+		starttimer();
+	}
+
+
+	view_av = 0;
+view_block_loop:
+
+    current_slice = slice_batch_start;               // Counter for multislice loop.
+multislice_loop:
+
+    current_slice = current_slice+1;
+    slice_av = 0;         						 	 // Counter for slice block loop
+
+	// TODO check which is correct
+    no_acq = 0;
+
+	/* RF calibration value converted to 90 and 180 degree multipiers.
+	For the present, it is assumed that the RF calibration was performed on a X lobe sinc ie frame X above */
+
+    p90_mul = scale(rfcal,alpha,90);
+    p180_mul = scale(rfcal,p180_scale,100);
+    if (p90_mul > 2047)
+		p90_mul = 2047;
+    if (p180_mul > 2047)
+		p180_mul = 2047;
+
+	/*
+	Now use the offset macros to calculate the offsets in terms of frequency and phase increments. They work as follows:
+	1.	READOFF returns the value of the read offset in Hz to fov_read_freq
+	2. 	SLICEOFF returns the value of the slice offset in Hz to the variable fov_slice_freq
+
+	Notice that if the cardiac gating selects "frames", then only one slice is acquired hence reset the SELECTSLICE to 1 																	??????????????
+	*/
+
+	BATCHSLICE(current_slice)
+    SLICEOFF(fov_slice_off,pulse_bwdth,scale_slice_off,slice_freq_long,fov_slice_freq,kHz_new,Hz_new)
+	READOFF(fov_read_off,sample_period,scale_read_off,read_freq_long,fov_read_freq,kHz_new2,Hz_new2)
+	PHASEOFF(fov_phase_off,phase_res,scale_phase_off,fov_phase_deg)
+
+	phcor = -(1600L*read_freq_long)/(875L*IntToLong(no_segments));
+	fov_blip_freq = -read_freq_long/IntToLong(no_switches);
+
+	systemout(pts_mask);
+
+    frequency_buffer(0);    					\\ For 90 if slab on
+	frequency(MHz, kHz+kHz_new, Hz+Hz_new, rx1MHz);
+	offset_frequency(-fov_slice_freq+slab_offset_freq);
+	reset_frequency();
+
+	templ3 = fov_read_freq + rec_freq;
+	if (templ3 + dacmaxlong < 0 | templ3 - dacmaxlong > 0) {
+		printf("Reduce receive frequency\n");
+		goto end;
+    }
+	frequency_buffer(1);
+	frequency(MHz, kHz+kHz_new2, Hz+Hz_new2, rx1MHz);
+
+
+#ifdef ECCORR
+	// Empirical difference; for 3T/160 and RRI 150/100 set only
+	temp = scale(32,diff_slice,10000);
+    offset_frequency(fov_read_freq+rec_freq+fov_blip_freq+temp);
+
+#else
+	// TODO: check
+	offset_frequency(fov_read_freq+rec_freq+fov_blip_freq);
+#endif
+
+    frequency_buffer(3);
+    frequency(MHz, kHz+kHz_new, Hz+Hz_new, rx1MHz);
+    offset_frequency(fov_slice_freq);
+
+	if (chess_on)
+	{
+		frequency_buffer(4);
+		frequency(MHz, kHz, Hz, rx1MHz);
+		offset_frequency(chem_shift_freq);
+	}
+
+#ifdef MTC
+    if(mtc_on){
+        frequency_buffer(5);
+        frequency(MHz, kHz, Hz, rx1MHz);
+		if (no_experiments>1)
+		{
+			// TODO: this code does not support navigator array
+			ret = expt-nav_on;
+			if (read_interleave_on)
+				ret = (ret - 1)/2;
+			if (ret<0)
+				ret = 0;
+			if (mtc_array_on==0)
+				mtc_freq = mtc_freq_max + mtc_freq_step*ret;
+			else
+				mtc_freq = mtc_freq_array[ret];
+		}
+		offset_frequency(mtc_freq);
+    }
+#endif
+
+
+slice_block_loop:
+
+	// TE calculations
+	/* (1) Calculate time to make up echo time pre 180. N.B. A gradient pulse length is
+	sm_delta + diff_tramp, i.e. sm_delta is equal to the plateau plus one ramp */
+
+    templ2 = (tacq*(100-asymm))/200L;
+	min_pre = IntToLong(tsel90/2 + tramp*4 + tref_s + tsel180/2 + tcrush1 + 20); // TODO: is 20 still required?
+#ifdef TRSE
+	min_ctr = IntToLong(tsel180 + 2*tramp + 2*tcrush1);
+
+#else
+	min_pre = min_pre + diff_on*IntToLong(sm_delta + diff_tramp);
+	min_pre = min_pre + diff_on*bp_diff_on*IntToLong(sm_delta1 + diff_tramp);
+#endif
+	// 35 us for frequency reset for Rx
+	min_post = IntToLong(tsel180/2 + 3*tramp + tref_r + tcrush1) + templ2 + 30L + IntToLong(psd/10) + 35L;
+
+#ifdef TRSE
+	min_post = min_post +diff_on*IntToLong(sm_delta14 + diff_tramp);
+#else
+	min_post = min_post +diff_on*IntToLong(sm_delta + diff_tramp);
+	min_post = min_post + diff_on*bp_diff_on*IntToLong(sm_delta1 + diff_tramp);
+#endif
+
+
+#ifdef EPI3NAV
+#ifdef FLYBACK
+	min_post = min_post+4*tramp+tplat+tref_p; // min te with asymmetry [us]
+#else
+	min_post = min_post+8*tramp+3*tplat+tref_p; // min te with asymmetry [us]
+#endif
+#endif
+
+	// How about big delta??
+	// Assume the DW gradients are always symmetric around 180 pulse. Then
+
+	//	extra_delta (us) is the time to make up for big_delta, once taken into account the 180 slice gradient and the diffusion gradient.
+
+
+	if (gradient_echo==0)
+	{
+	// just to save memory
+	#ifdef TRSE
+		noop;
+	#else
+		if (te == 0)
+		{ // use minimum echo time if te=0
+			if (min_post > min_pre )
+			{
+				true_half_te_us = min_post;
+			}
+			if (min_pre > min_post )
+			{
+				true_half_te_us = min_pre;
+			}
+			te_us_long = (true_half_te_us)*2L;
+			min_te = te_us_long;
+			templ1 = true_half_te_us - min_pre;
+			templ2 = true_half_te_us - min_post;
+		}
+		else
+		{
+			true_half_te_us = IntToLong(te)*500L;
+			te_us_long = 2L*true_half_te_us;
+
+			templ1 = true_half_te_us - min_pre;
+			templ2 = true_half_te_us - min_post;
+
+			if (min_post >= min_pre) min_te = min_post*2L;
+			if (min_post <  min_pre) min_te = min_pre*2L;
+
+
+
+			if ( (templ2 <= 0) ||  (templ1 <= 0) )
+			{
+				printf("TE is too short, increase to %d ms (=%ld us)\n", min_te/1000L+1, min_te );
+				goto end;
+			}
+
+		}
+		#endif
+	}
+	else
+
+	// Calculate delays for gradient echo time
+	{
+		// Bypass diffusion calculations for gradient echo case
+		diff_on=0;
+		templ2 = (tacq*(100-asymm))/200L;
+		// TODO: tref here should be replaced with the maximum of tref_s, tref_p, and tref_s
+		// for now, assume tref is the largest of the three anyway
+		// 35 us for frequency reset for Rx
+		min_te = IntToLong(tsel90/2 + tramp*3 + tref) + templ2+35; // min te with asymmetry [us]
+		// also when EPI3NAV is used that should be increased by
+#ifdef EPI3NAV
+#ifdef FLYBACK
+		min_te = min_te+4*tramp+tplat+tref_p; // min te with asymmetry [us]
+#else
+		min_te = min_te+8*tramp+3*tplat+tref_p; // min te with asymmetry [us]
+#endif
+#endif
+		if (te == 0)
+		{
+			te_delay_gradient_echo = 0; // use minimum echo time if te=0
+			te_us_long = min_te;
+		}
+		else
+		{
+			te_delay_gradient_echo = (IntToLong(te)*1000L+te_gradient_echo_extra_us-min_te)*10L;
+			if (te_delay_gradient_echo < 0 ) {
+				printf("TE (GE) is too short, increase to %d ms (=%ld us)!\nTry increasing asymmetry?\n", (min_te/1000L+1L), min_te);
+				goto end;
+			}
+			te_us_long = 1000L*IntToLong(te);
+		}
+	}
+	// templ1 is the required time to make up for the first half of TE (pre 180)
+	// templ2 is the required time to make up for the second half of TE (post 180)
+	// Split the timings on us and ms for accurate delays. // No longer needed (RG)
+
+#ifdef TRSE
+	// Se T.G Reese MRM 49:177-182 (2003)
+	// Diffusion gradients fill all available space therefore minimum timings are used always
+	true_half_te_us = IntToLong(te)*500L;
+	true_quarter_te_us = IntToLong(te)*250L;
+	// Let sm_delta14 be a free variable
+	// Below formulae are simplistic and do not include sequence event timings - copied from the above paper:
+	// sm_delta11 + sm_delta12 = sm_delta13 + sm_delta14;
+	// sm_delta12 + sm_delta13 = TE/2
+	// sm_delta11 + sm_delta14 = TE/2 - t(pre);
+
+
+
+	sm_delta11 = true_quarter_te_us - min_pre - diff_tramp;
+
+	// sm_delta12+sm_delta13 = true_half_te_us - min_ctr - (2*diff_tramp);
+	// sm_delta13 = true_half_te_us - min_ctr - (2*diff_tramp) - sm_delta12;
+	sm_delta12 = true_quarter_te_us - (min_ctr/2) - diff_tramp +(sm_delta14-sm_delta11)/2;
+	sm_delta13 = sm_delta12 - sm_delta14 + sm_delta11;
+	dt32 = true_quarter_te_us-min_post-sm_delta14;
+	if (dt32<0) printf("TE is too short!\n");
+	printf("dt32=%d\n",dt32);
+	// sm_delta14 // free variable
+	//min_te =
+	//if (min_ctr<)
+#endif
+#ifndef TRSE
+#ifndef ISODW
+	if (diff_on>0)
+	{
+		// Calculate minimum big_delta. This would assume putting the diffusion gradients straight either side of the 180 and
+		// the extra time for making up to TE before/after the diffusion gradients.
+
+		big_delta_min = sm_delta + IntToLong(diff_tramp + tsel180 + 2*(tramp + tcrush1)) ;	// Minimum big_delta calculation
+
+		// templ1 and templ2 are still assigned to the time to make up for TE pre and post 180 (in us).
+		big_delta_max_4_given_TE = big_delta_min + templ1 + templ2;		// Simplified
+
+//printf("big_delta_min = %ld, tramp = %ld, tcrush1 = %ld,\n",big_delta_min,tramp, tcrush1); //MAZ tcrush1 changes
+
+		// Check that the chosen big_delta is > big_delta_min and < big_delta_max_4_given_TE
+		if ( big_deltaL > big_delta_max_4_given_TE )
+		{			
+			printf("Big delta (%ld) is too big for given TE, max Big delta = %d ms (%ld us)\n", big_deltaL, big_delta_max_4_given_TE/1000L, big_delta_max_4_given_TE);
+			goto end;
+		}
+		if ( big_deltaL < big_delta_min )
+		{
+			printf("Big delta is too small, min Big delta = %d ms (%ld us) - currently %ld\n", big_delta_min/1000L+1, big_delta_min, big_deltaL);
+			goto end;
+		}
+	}
+#endif
+#endif
+
+
+
+// timer = 23288
+/*
+	Calculate where to play the diffusion gradients based on the chosen big_delta. There are several options:
+
+	1. check if there is space to put the diffusion gradients symmetrically around the 180 pulse.
+	2. check if there is enough space to put the first diffusion gradient and the extra delay to make up for big_delta before the 180, hence playing the second diffusion gradient straight after the 180 pulse.
+	3. check if there is enough space to put the first diffusion gradient attached to the 180, leaving a gap between the 180 and the second diffusion gradient.
+*/
+	//	extra_delta (us) is the time to make up for big_delta, once taken into account the 180 slice gradient and the diffusion gradient.
+	extra_delta = diff_on*(big_deltaL - sm_delta - IntToLong(diff_tramp + tsel180 + 2*tramp + 2*tcrush1));
+
+    space_pre = templ1;
+    space_post = templ2;
+
+#ifdef ISODW
+	//te1 = (te/2) - (sinct + (2*rof1) + (2*gss*grate) + (2*gssr*grate) + tpet + tdiff);
+	//te2 = (te/2) - (((sinct+(1.0*at))/2)+rof1+(gss*grate)+(2*gror*grate)+tdiff+tpet);
+	//te2 = te2 - 4*gro*grate - 1.5*tnav;
+	//te1_ms = te1/tp; % Print te1 & te2, they should agree with Varian printout.
+	//te2_ms = te2/tp;
+
+	// Note that tdiff does not include gradient ramps
+	temp = tx1+tx2;
+	// TODO: for ISODW tref_s, tref_p, tref_r shoud be all the same
+	te1 = true_half_te_us - (tsel90/2 + 4*tramp + tref + tsel180/2 + tcrush1 + 20);
+	te1 = te1 - diff_on*(4*diff_tramp + temp);
+	// NB: Assymetry is not yet supported - tacq needs to recalculated
+	te2 = true_half_te_us - (tsel180/2 + 4*tramp + tref + tacq/2 + tcrush1 + 20);
+	te2 = te2 - diff_on*(4*diff_tramp + temp);
+	te2 = te2 - 35; // 35 us for frequency reset for Rx
+	#ifdef MNAV
+	te2 = te2 - (4*tramp + tnavr + tnav);
+	#endif
+
+	extra_te_us 	= te1/2;
+	extra_delta_us 	= te1/2;
+	extra_delta2_us = te2/2;
+	extra_te2_us 	= te2/2;
+
+	// TODO: make it more generic so that the same calculations are used with and without ISODW
+	if (diff_on==0)
+	{
+		extra_te_us = te1; 		// extra_delta_us is not executed when diff_on=0 in ISODW case
+		extra_te2_us = te2; 	// extra_delta2_us is not executed when diff_on=0 in ISODW case
+	}
+
+#else
+    if ( (extra_delta <= 2L*space_pre) && (extra_delta <= 2L*space_post))
+	{
+        extra_te_us = space_pre - extra_delta/2L;
+        extra_te2_us = space_post - extra_delta/2L;
+        extra_delta_us = extra_delta/2L;
+        extra_delta2_us = extra_delta/2L;
+    }
+	else
+	{
+        if ( extra_delta <= space_pre )
+		{
+        	extra_te_us = space_pre - (IntToLong(extra_delta) - 10L) ;
+			extra_te2_us = 10L;
+			extra_delta_us = extra_delta - 10L;
+			extra_delta2_us = 10L;
+        }
+        else
+		{
+            if ( extra_delta <= space_post )
+			{
+                extra_te_us = 10L;
+                extra_te2_us = space_post - (extra_delta/2L - 10L);
+                extra_delta_us = 10L;
+                extra_delta2_us = extra_delta - 10L;
+            }
+        }
+    }
+#endif
+#ifndef TRSE
+	// Check that the us delays are at least 3 us which is a rounded up equivalent of 26ticks
+	if (diff_on>0)
+	{
+		if (extra_delta_us < 3)
+		{
+			printf("Increase TE and Big delta by %ld us\n", (3-extra_delta_us)*2);
+			goto end;
+		}
+		if (extra_delta2_us < 3)
+		{
+			printf("Increase TE by %ld us\n", 3-extra_delta2_us);
+			goto end;
+		}
+	}
+
+
+	// Convert extra_te_us, extra_te2_us, extra_delta_us, extra_delta2_us to ticks to use in delay32() command
+	extra_te_us = 10L*extra_te_us;
+	extra_te2_us = 10L*(extra_te2_us-35);
+	extra_delta_us = 10L*extra_delta_us;
+	extra_delta2_us = 10L*extra_delta2_us;
+#endif
+
+	// Timer = 38826 (-26709)
+	// Timer = 42136 (-23442)
+					   // 25263 diff_on=0, bp_diff_on = 0
+					   // 20651 diff_on=1, bp_diff_on = 0
+					   // 20651 diff_on=1, bp_diff_on = 1
+	// Changed from 32500
+	waittimer(37800);
+	starttimer();
+
+/* b-FACTOR CALCULATIONS */
+/*
+	Calculate b value for this loop
+
+	"b value (diffusion sensitising factor) = gamma*gamma*grad*grad*sm_delta*sm_delta*(big_delta - sm_delta/3)"
+	<== Stejskal and Tanner, J Chem Phys 1965 (43) 288 ~ 292 and Bammar, Eur. J. Radio 2003 (45) 170.
+    MR3040 scales gradients so equal dac values give equal FINAL gradient not equal voltage on scope
+    Max DAC value give grad_var[0] Hz/mm on all axes
+    gamma = 42.58 (gamma = gyromagnetic ratio)
+ */
+
+    templ1 = (((big_deltaL-sm_delta/3L)+ 500L)/1000L*63L+5L)/10L;  \\ ms
+
+	/* small_delta^2 (ms) */
+    templ2 = sm_delta/1000L;  \\templ2 == us.
+    templ2 = templ2*templ2;  \\templ2 == us.
+
+	/* Gr^2 + Gp^2 + Gs^2 */
+    templ3 = (1L*diff_read*grad_var[0]/32767L)*(1L*diff_read*grad_var[0]/32767L); 	\\ Gradient_read^2
+	templ3 = templ3 + ((1L*diff_phase*grad_var[0]/32767L)*(1L*diff_phase*grad_var[0]/32767L));  	\\ Gradient_read^2 + Gradient_phase^2
+    templ3 = (templ3 + ((1L*diff_slice*grad_var[0]/32767L)*(1L*diff_slice*grad_var[0]/32767L))+ 500L)/1000L; 			\\ (Gradient_read^2 + Gradient_phase^2 + Gradient_slice^2 + 500L)/1000L
+
+	templ3 = (templ3 * 63L)/10L;
+    templ4 = ((templ3*templ2/1000L)*templ1)/1000L; \\ maximum b value *1000
+
+	/* Recalculate the b-value considering units of measurements. Final value in s/mm^2.
+    CWK 19-5-05
+	63L/10L is used twice as multiplier because we need it squared in the calculations.
+	Included the unit of b in the printed result (i.e. s/mm^2). */
+    if ((report_on == 1)&&(diff_on==1))
+	{
+        printf("Min Big delta = %ld us, max Big delta = %ld us\n", big_delta_min, big_delta_max_4_given_TE);
+        printf("\nDW grad: X=%d, Y=%d, Z=%d DAC\n",diff_read, diff_phase, diff_slice);
+        printf("\nb-value ~ %ld (s/mm^2);\n", templ4);
+        printf("DW grad array for this b-value:\n X=%ld, Y=%ld, Z=%ld,\n",diff_grad_dir[diff_dir_cnt*3],diff_grad_dir[diff_dir_cnt*3+1],diff_grad_dir[diff_dir_cnt*3+2]);
+
+    }
+    if (report_on == 1)
+	{
+        printf("Minimum TE (%d%% readout asymmetry) = %d ms (=%ld us)\n", asymm, (min_te/1000L+1L), min_te);
+		printf("Echo-echo separation = %d us \n", line_time*no_segments);
+		#ifdef SINRAMP
+				printf("Using sin ramps\n");
+		#endif
+	}
+//	printf("Minimum TE (%d%% readout asymmetry) = %d ms (=%ld us)\n", asymm, (min_te/1000L+1L), min_te);
+
+	/* Minimum TR calculation
+	   tr_min includes additional 10 ms (start/waittimer value) to allow for matrix calculations and overheads. */
+
+	tr_min = diff_comp*(diff_tramp+2*sm_delta);
+	tr_min = tr_min+chess_on*IntToLong(30+t_chess+40+tramp+tramp+tcrush_chess);
+	if ((balanced_chess_crush)&&chess_on)
+		tr_min = tr_min+IntToLong(50+tramp+tramp+tcrush_chess);
+	tr_min = tr_min+IntToLong(tramp+(tsel90/2));
+	tr_min = tr_min+te_us_long;
+
+	/* single pre-sat takes (520us + 3*tramp + tsel_sat + sat_tcrush + 10us) */
+	templ1 = (sat_tcrush + tsel_sat + (3*tramp) + 520 + inter_PB_delay);
+	templ1 = IntToLong(no_PB*sat_on)*templ1;
+	tr_min = tr_min + templ1;
+	// Calculate duration of the acquisition window after the echo centre
+	// templ1 = tacq-(100L-IntToLong(asymm))*tacq/200L;
+	// or when simplified
+	tr_min = tr_min+((100L+IntToLong(asymm))*tacq)/200L;
+	tr_min = tr_min+IntToLong(psd/10); // TODO: check if this is required
+	if (no_segments>1) tr_min = tr_min+(line_time*no_segments)/(no_segments-1);
+	tr_min = tr_min+tfilter;
+	if (blip_on==0) tr_min = tr_min+tramp;
+	tr_min = tr_min+grad_spoil_on*IntToLong(2*tramp+crush_time);
+#ifdef MNAV
+	tr_min = tr_min+10480L; // 10480 us = (40000+27000+37800)/10
+#else
+	tr_min = tr_min+9930L; // 9930 us = (34500+27000+37800)/10
+#endif
+
+
+#ifdef MTC
+	templ1 = (no_cest_pulses*tselmtcl + (no_cest_pulses-1)*IntToLong(inter_cest_delay)*1000L + IntToLong(mtc_tcrush+2*tramp) + IntToLong(post_cest_delay)*1000L);
+	// Calculate the inter-CEST-pulse delay
+    if(mtc_on){
+		// Should remain in us!
+		tr_min = tr_min + templ1;
+        inter_cest_cal_min = 2*tramp + mtc_tcrush + 100;
+		// NOTE: inter_cest_delay is not a repetition time. It is the interval between the end of one pulse and the start of the next.
+        inter_cest_cal = inter_cest_delay - (inter_cest_cal_min/1000L);
+		if ( inter_cest_cal < 1 ) {
+			printf("Inter-CEST delay too short, extend by %d ms\n ", -inter_cest_cal + 1);
+			goto end ;
+        }
+    }
+#endif
+
+	templ1 = tr_min*IntToLong(batch_slices);
+	temp = templ1/1000+1;
+
+	if (report_on == 1) printf("Minimum TR = %d ms\n", temp);
+	templ3 = ((tr*1000L/batch_slices) -tr_min); 			// [us]
+
+	if ( templ3 < 0 ) {
+		printf("TR too short, increase to %d ms\n ", temp );
+		if(batch_slices > 1) printf("or decrease number of slices (batch) to %d\n", ((tr-1)*1000L/tr_min));
+		goto end ;
+	}
+    waittimer(27000); // was incorrect, 26363
+	starttimer();
+
+	// Real time adjustment of slice, read and phase encode compensation gradients
+
+    templ1 = gs_comp;
+    templ1 = templ1 + gs_comp_scale; // Manual override of slice rephase lobe
+    if (templ1 + dacmaxlong < 0)
+	{
+        printf("Reduce slice gradient compensation\n");
+        goto end;
+	}
+    gs_rp = templ1;
+
+    templ1 = gr_comp;
+    templ1 = gr_comp + gr_comp_scale; \\ Manual override of switching dephase lobe
+	#ifdef ECCORR1
+
+		// K-space shifts in readout direction
+		templ1 = templ1 + scale(kspace_corr_factors[0], diff_read, 1000);
+		templ1 = templ1 + scale(kspace_corr_factors[1], diff_phase, 1000);
+		templ1 = templ1 + scale(kspace_corr_factors[2], diff_slice, 1000);
+	#endif
+    if (templ1 + dacmaxlong < 0)
+	{
+        printf("Reduce read gradient compensation\n");
+        goto end;
+	}
+    gr_dp = templ1;
+
+	// Calculate the matrices for this phase-encode step
+	// Phase-encode and refocus matrices only need be rescaled, but recalculate all for real time update of angulations
+	// Ensure phase gradient adjustment does not overflow
+
+	templ1 = gp_init_var_rescale+gp_comp_scale;
+	if (templ1 + dacmaxlong < 0)
+	{
+        printf("Reduce phase gradient compensation\n");
+        goto end;
+	}
+
+	// Gradient spoiling
+    if ( grad_spoil_on == 1)
+	{
+		sp_grad_ampR = 0;
+        rndcnt = rndcnt + 1;
+        sp_grad_ampP = scale(rnd[rndcnt],grad_spoil_amp,2047);
+        rndcnt = rndcnt + 1;
+        sp_grad_ampS = scale(rnd[rndcnt],grad_spoil_amp,2047);
+        rndcnt = rndcnt + 1;
+        if (rndcnt > 128 ) rndcnt = 0;
+    }
+    else
+	{
+        sp_grad_ampR = 0; sp_grad_ampP =0; sp_grad_ampS=0;
+    }
+
+	#ifdef ECCORR
+		// Adjust the read FOV by 1.5% to reduce eddy current effect (very empirical!)
+
+		if (diff_phase!=0) gr_var_1 = scale(gr_var,1000,1015);
+		else gr_var_1 = gr_var;
+
+		gr_var_1 = gr_var;
+
+
+		gr_var_1 = scale(gr_var_1, gr_undersample, gr_oversample);
+		// Also will have to shift the receiver frequency by ~1.14% of 20kHz = 220Hz
+	#else
+		gr_var_1 = scale(gr_var, gr_undersample, gr_oversample);
+	#endif
+
+	#ifdef EPI3NAV
+		gr_var_1 = -gr_var_1;
+	#endif
+
+	#ifdef FLYBACK
+		// Calculate flyback amplitude as gr_var_fb*(tfbplat+tramp_fb) = gr_var*(tplat+tramp)
+		templ1 = IntToLong(gr_var_1)*IntToLong(tplat+tramp);
+		if (!issingleecho)
+		{
+			templ1 = templ1/IntToLong(tfbplat+tramp_fb);
+			if (templ1 + dacmaxlong < 0){
+				printf("Flyback amplitude too high = %ld\n", templ1);
+				goto end;
+			}
+			gr_var_fb = templ1;
+		}
+		else
+			gr_var_fb = 0;
+
+		if (report_on) {
+			printf("Readout amplitude = %d\n", gr_var_1);
+			printf("Flyback amplitude = %d\n", gr_var_fb);
+		}
+	#else
+		if (report_on) {
+			printf("Readout amplitude = %d\n", gr_var_1);
+		}
+
+	#endif
+
+	#ifdef VALIDATOR
+		if (validate==1)
+		{
+			// Duration = tr * (no_segments/views_per_seg) * no_averages/* * no_experiments*/;
+			printf("Duration=%d\n", tr * no_segments *(no_slices/batch_slices) * no_averages * no_experiments);
+			goto end;
+		}
+
+	#endif
+
+	#ifdef ECCORR2
+		templ1 = gp_var_blip;
+		// calculation below assumes that no 32 bit overflow will occur for small blips and fov_scale_factors
+		templ1 = templ1 + (templ1*IntToLong(fov_scale_factors[3])*IntToLong(diff_read))/32768000L;
+		templ1 = templ1 + (templ1*IntToLong(fov_scale_factors[4])*IntToLong(diff_phase))/32768000L;
+		templ1 = templ1 + (templ1*IntToLong(fov_scale_factors[5])*IntToLong(diff_slice))/32768000L;
+		gp_var_blip1 = templ1;
+	#else
+		gp_var_blip1 = gp_var_blip;
+	#endif
+    CREATE_MATRIX(blank_mat,0,0,0)
+    delay(caldelay,us);
+    CREATE_MATRIX(blank_mat_sec,0,0,0)
+    delay(caldelay,us);
+	CREATE_MATRIX(ss_mat,gs_on*gs_var_rescale,0,0)
+    delay(caldelay,us);
+    CREATE_MATRIX(gy_mat,0,gs_on*gy_slice,0)
+    delay(caldelay,us);
+	#ifndef FLYBACK
+		// NON-FLYBACK
+		#ifdef GRADPREDISTORTION
+			CREATE_MATRIX(epi_mat,0,gp_on*(gp_var_blip1+blip_cor),gr_on*gr_var_1*2)
+		#else
+			CREATE_MATRIX(epi_mat,0,gp_on*(gp_var_blip1+blip_cor),gr_on*gr_var_1)
+		#endif
+		delay(caldelay,us);
+	#else
+		// FLYBACK
+		#ifdef GRADPREDISTORTION
+			CREATE_MATRIX(epi_mat,0,0,gr_on*gr_var_1*2)
+		#else
+			CREATE_MATRIX(epi_mat,0,0,gr_on*gr_var_1)
+		#endif
+		delay(caldelay,us);
+		#ifdef GRADPREDISTORTION
+			CREATE_MATRIX(epi_mat_sec,0,-gp_on*(gp_var_blip1+blip_cor),gr_on*gr_var_fb*2)
+		#else
+			CREATE_MATRIX(epi_mat_sec,0,-gp_on*(gp_var_blip1+blip_cor),gr_on*gr_var_fb)
+		#endif
+		delay(caldelay,us);
+	#endif
+
+	#ifdef ISODW
+		// In isotropic diffusion scenario we use the first b-value of zero to null the b-val gradients
+		ret = 1;
+		if (b_grads_array[b_step_cnt]==0) ret = 0;
+		// before 180
+		CREATE_MATRIX(diff_mat, -gdz*ret, gdy*ret, gdx*ret)
+		delay(caldelay,us);
+		// after 180 - Y and Z are inverted
+		CREATE_MATRIX(diff_mat_1, gdz*ret, -gdy*ret, gdx*ret)
+	#else
+		CREATE_MATRIX(diff_mat, -diff_slice, -diff_phase, -diff_read)
+	#endif
+
+
+
+    delay( caldelay, us);
+
+
+	CREATE_MATRIX(diff_mat_sec, -diff_slice1, -diff_phase1, -diff_read1)
+	delay( caldelay, us);
+	// Crusher at the beginning of excitation, but after fat sat
+    CREATE_MATRIX(spoil_mat,sp_grad_ampS,sp_grad_ampP,sp_grad_ampR)
+    delay(caldelay,us);
+	// TODO Phase and Read amplitudes and signs untested - may need optimisation invivo
+	CREATE_MATRIX( chess_mat, -gs_chess_amp, gs_chess_amp, -gs_chess_amp)
+	delay( caldelay, us);
+
+
+#ifdef MTC
+	CREATE_MATRIX( mtc_mat, -mtc_on*mtc_gr_amp, -mtc_on*mtc_gr_amp, -mtc_on*mtc_gr_amp)
+	delay( caldelay, us);
+#endif
+
+	// create pe_mat depending on slab selection on or off
+
+	// TODO: check why there is minus sign before gp_on... and gr_on*gr_dp as there isnt minus in epige sequence
+	// work around 16 element array - to save memory, it is not worth increasing the array size beyond 16 shots as this is only required for single echo
+	ret = 0;
+	current_segment = current_view/views_per_seg;
+	if ((current_segment<MAX_SHOTS)&&(!issingleecho)) ret = gp_comp_ms[current_segment];
+
+	// temp is the amplitude of the phase encoding prephase lobe with additional gradients and corrections
+	temp = gp_var-gp_comp_scale-ret-current_segment*gp_var_mu_cor;
+
+#ifdef ECCORR1
+	// K-space shifts in phase encode direction
+	templ1 = temp + scale(kspace_corr_factors[3], diff_read, 1000);
+	templ1 = templ1 + scale(kspace_corr_factors[4], diff_phase, 1000);
+	templ1 = templ1 + scale(kspace_corr_factors[5], diff_slice, 1000);
+
+    if (templ1 + dacmaxlong < 0)
+	{
+        printf("Reduce phase gradient compensation\n");
+        goto end;
+	}
+	temp = templ1;
+#endif
+	if (phase_shift_on)
+	{
+		// PLACE MRM 57:731-741 2007
+		// Calculate correction term to be added as the area of the blip gradient
+		// Area of the blip gradient
+		templ1 = IntToLong(2*tramp)*IntToLong(gp_var_blip1);
+		// Area of the prephase gradient
+		templ2 = IntToLong(tramp+tref_p)*IntToLong(temp);
+		// New area of the prephase gradient
+		templ2 = templ2 - templ1;
+		templ2 = templ2/(tramp+tref_p);
+		// New amplitude of the prephase gradient
+		temp = templ2;
+	}
+	temp = -gp_on*temp;
+    if (slab_on == 1)
+	{
+		CREATE_MATRIX(pe_mat,0,gs_on*gs_rp+temp,-gr_on*gr_dp)
+		delay(caldelay,us);
+    }
+
+    if (slab_on == 0)
+	{
+
+
+		CREATE_MATRIX(pe_mat, gs_on*gs_rp, temp, -gr_on*gr_dp)
+
+		delay(caldelay,us);
+    }
+
+#ifdef MULTIPRESAT
+    CREATE_MATRIX(presat_mat_sec, sat_on*sat_gr_amp, sat_on*sat_gr_amp, sat_on*sat_gr_amp)
+    delay(caldelay,us);
+#endif
+
+#ifdef EPI3NAV
+	CREATE_MATRIX(epi3nav_mat, 0, temp, -gr_on*gr_var_1)
+	delay(caldelay,us);
+#endif
+
+#ifdef MNAV
+	templ1 = ((tacq+IntToLong(tramp/2))/2-IntToLong(tnavr)+IntToLong(tnav));
+	templ1 = templ1*IntToLong(gr_var_1);
+	templ1 = templ1/(IntToLong(tref_r+tnav))+IntToLong(gror);
+	ret = templ1;
+	CREATE_MATRIX(mnav_mat, 0, temp, -gr_on*ret)
+	delay(caldelay,us);
+	CREATE_MATRIX(mnav_mat_sec, 0, 0, -gr_on*gr_var_1)
+#endif
+
+
+	// Set phase according to PHASE_CYCLE keyword
+    phase_90 = aqphase(no_acq,phase_cycle)*deg_90 + deg_90 ;
+    phase_180 = 0;
+
+
+
+	// 	For narrow band systems the observe modulator level can be 0 or 4 ie on or off full controll is provided in the instrument panel 0db to - 40db .
+	// So if the RF is on set the observe modulator level to 4
+    rf_on = 0 ;
+    if ( obs_mod_level > 0 ) rf_on = 4 ;
+    phase(phase_90);        // set transmitter phase for 90 deg pulse.
+
+	// turn off acquisition if dummy_cycles is on
+
+    if(disaqu_cnt < no_disaqu)
+        Dummy_Cycles(1);
+    else
+        Dummy_Cycles(0);
+
+	// Timer = 37360
+
+    // Calculate the delay for k-space needed for this shot
+	delay_line = 0;
+    if ((no_segments>1)&&(!issingleecho))
+		delay_line = (line_time*current_segment)/(no_segments-1);
+
+#ifdef PFLYBACK
+	sample_time_l = IntToLong(no_samples+no_discard)*IntToLong(sample_period)-3L;
+#endif
+#ifdef MNAV
+	waittimer(40000L); // was 35000; + 4422 with ECCORР2
+#else
+	waittimer(34500L); // was 29500; + 4422 with ECCORР2
+#endif
+
+
+
+    time = hostrequest();
+    resync();
+
+/********** SEQUENCE STARTS HERE **********/
+
+
+#ifdef MTC
+    if(mtc_on){
+		cest_count = 0;								\\ CEST pulse loop counter
+		cest_loop:
+			MR3040_SetList( mtc_list, ALL_CHANNELS );
+			MR3040_SelectMatrix( mtc_mat );
+			frequency_buffer(5);
+			reset_frequency();
+#ifdef PDD
+			if (use_pdd>0)
+				userout(pdd_tx_mask);
+#endif
+			if (mtc_gaussian)
+			{
+				temp_mac = 100 - (22+warmup);
+				delay(temp_mac,us);
+				Set_Board_Multipliers( mtc_mul,0, rbd[mtc_rfnum]);
+				Set3031Address(rad[mtc_rfnum],rbd[mtc_rfnum]+4);
+				Set3031Waits(rwt[mtc_rfnum],rbd[mtc_rfnum]+4);
+				Append_Boards_Ready( rbd[mtc_rfnum]+4 );
+				rfampon(0);
+				delay(warmup,us);
+				rfon(rf_on);
+				MR3031_go();
+				delay(tselmtc_ms, ms);
+				rfon(0);
+			}
+			else
+			{
+				MR3031_setup(pf1,"rf_analog_on",0,0,0,mtc_mul);
+				rfampon(0);
+				delay(warmup,us);
+				rfon(rf_on);
+				MR3031_go();
+				delay(tselmtc_ms, ms);
+				rfoff();
+				MR3031_setup(pf1,"rf_off",0,0,0,0);
+				MR3031_go();
+			}
+			delay(100,us);
+#ifdef PDD
+			if (use_pdd>0)
+				userout(pdd_rx_mask);
+#endif
+			MR3040_Clock(clock);                    \\ Extra 3040 call for 3040 syncronisation
+			MR3040_Start(ALL_CHANNELS);
+			delay(tramp,us);
+			delay(mtc_tcrush,us);
+			MR3040_Continue(ALL_CHANNELS);
+			starttimer();
+				ret = tramp*10;
+				frequency_buffer(0);
+				reset_frequency();
+				cest_count = cest_count + 1;
+			waittimer(ret);
+			if (cest_count < no_cest_pulses) {               \\ CEST pulse loop
+				delay(inter_cest_cal, ms);
+				goto cest_loop;
+			}
+			if (post_cest_delay>0)
+				delay(post_cest_delay, ms);
+        }
+#endif
+
+
+	// Diffusion-compensation lobe
+
+	// Presaturation blocks go first
+#ifdef MULTIPRESAT
+ 	if ((sat_on)&&(no_PB>0))
+	{
+		PB_index = 0;
+		do {
+			if (PB_on[PB_index]==1)
+			{
+				starttimer();
+					sat_channel = PB_channel[PB_index];
+
+					gs_sat = PB_gs_sat[PB_index];
+					CREATE_MATRIX(presat_mat, sat_on*gs_sat, sat_on*gs_sat, sat_on*gs_sat)
+					delay(caldelay,us);
+
+
+					MR3040_SetList( sat_list, sat_channel);
+					MR3040_SelectMatrix( presat_mat );
+					MR3040_Clock(clock);
+					frequency_buffer(5);     \\ need to overwrite the buffer here
+					frequency(MHz, kHz+PB_kHz[PB_index], Hz+PB_Hz[PB_index], rx1MHz);
+					offset_frequency(PB_freq[PB_index]);
+					reset_frequency();
+
+
+				waittimer(5200);
+
+				MR3040_Start(sat_channel);
+
+#ifdef PDD
+				if (use_pdd>0)
+					userout(pdd_tx_mask);
+#endif
+				NEWSHAPE_SETUP(rfnum_sat, p_sat_mul)
+				rfampon(0);
+				rfon(rf_on);
+				MR3031_go();
+				temp_mac = tsel_sat - 3;
+				delay(temp_mac, us);
+				rfon(0);
+
+				MR3040_CONTINUE(sat_channel);
+				delay(tramp,us);
+				delay(sat_tcrush,us);
+				MR3040_CONTINUE(sat_channel);
+#ifdef PDD
+				if (use_pdd>0)
+					userout(pdd_rx_mask);
+#endif
+				starttimer();
+					ret = tramp*10;
+					frequency_buffer(0);
+					reset_frequency();
+				waittimer(ret);
+				delay(inter_PB_delay,us);
+			}
+			PB_index = PB_index+1;
+		} until (PB_index==MAX_PRESAT_BLOCKS);
+    }
+
+	/* single pre-sat takes (520+3*tramp+tsel_sat+sat_tcrush + inter_PB_delay) us */
+
+#endif
+
+
+	// Fat suppression goes second
+	if (chess_on)
+	{
+		// Duration = 30+t_chess+40+2*tramp+tcrush_chess [us]
+		// if balanced, add 50+2*tramp+tcrush_chess [us]
+
+		starttimer();
+			frequency_buffer(4);
+			reset_frequency();
+		waittimer(300);
+		if (balanced_chess_crush)
+		{
+			starttimer();
+				// Calculate crusher parameters
+				MR3040_SetList( chess_list_neg, CHANNEL_S );
+				MR3040_SelectMatrix( chess_mat);
+				MR3040_Clock(clock);
+			waittimer(500);
+
+			MR3040_Start(CHANNEL_S);
+			delay(tramp,us);
+			delay(tcrush_chess,us);
+			delay(tramp,us);
+		}
+#ifdef PDD
+		if (use_pdd>0)
+			userout(pdd_tx_mask);
+#endif
+
+		MR3031_setup(pf1,"rf_analog_on",0,0,0,chess_mul);
+		rfampon(0);
+		if (warmup>10) delay(warmup,us);
+		rfon(4);
+		delay(40,us);
+		MR3031_go();
+		starttimer();
+			// Calculate crusher parameters
+			MR3040_SetList( chess_list, CHANNEL_S );
+			MR3040_SelectMatrix( chess_mat );
+			MR3040_Clock(clock);
+			ret = t_chess-50;
+		waittimer(500);
+		delay(ret,us);
+		rfoff();
+		MR3031_setup(pf1,"rf_off",0,0,0,0);
+		MR3031_go();
+#ifdef PDD
+		if (use_pdd>0)
+			userout(pdd_rx_mask);
+#endif
+		MR3040_Start(CHANNEL_S);
+		// Restore slice frequency while ramping the gradient
+		starttimer();
+ 			ret = tramp*10;
+
+		waittimer(ret);
+		delay(tcrush_chess,us);
+		delay(tramp,us);
+	}
+
+
+	// Gradient spoiler of fixed length
+    if (( grad_spoil_on == 1) && (grad_spoil_post == 0))
+	{
+		MR3040_SetList(slice_list, ALL_CHANNELS);
+		MR3040_SelectMatrix(spoil_mat);
+		if ( grad_spoil_on == 1)
+        MR3040_Start( ALL_CHANNELS);
+        delay(tramp,us);
+        delay(crush_time,us);
+        MR3040_Continue( ALL_CHANNELS);
+        delay(tramp,us);
+    }
+
+
+/* 	Selective 90 degree pulse in presence of slice select gradient. If slab selection
+	is selected then first selection applied along CHANNEL_P and second selection
+	applied along CHANNEL_S. If no slab selection then both pulses are applied along
+	CHANNEL_S
+*/
+
+    if (slab_on == 1 )
+	{
+		channel1 = CHANNEL_P;
+		mat1 = gy_mat;
+		buffer1 = 0;
+	}
+	else
+	{
+		channel1 = CHANNEL_S;
+		mat1 = ss_mat;
+		buffer1 = 3;
+	}
+
+
+	MR3040_clock(clock);
+	MR3040_SetList( slice_list, channel1 );
+	if (slab_on == 1 ) MR3040_SetList( zero_list, CHANNEL_S );
+	MR3040_SelectMatrix( mat1 );
+
+	MR3040_Start( channel1 );
+
+#define NEWRFCODE
+
+#ifdef OLDRFCODE
+	starttimer();
+		frequency_buffer(buffer1);
+		reset_frequency();
+		ret = tramp - (22+warmup);
+		ret = ret*10;
+	waittimer(ret);
+	NEWSHAPE_SETUP(rfnum, p90_mul)
+	rfampon(0);
+	if (warmup>10) delay(warmup,us);
+	rfon(rf_on);
+	MR3031_go();
+	starttimer();
+		templ1 = IntToLong(fov_phase_deg+phcor)*IntToLong(current_segment+no_segments*temp);
+
+		phase_rec = templ1%deg_360;
+
+		rphase(phase_rec);
+		templ1 = tsel90*10;
+	waittimer(templ1);
+	rfon(0);
+	MR3040_CONTINUE(channel1);
+
+
+    delay(tramp, us);
+#endif
+
+#ifdef NEWRFCODE
+	// there is a default ~17us delay between the beginning of the gate and start of the pulse
+	// rfdelay is the delay from end of ramp to start of rf pulse, not the gate
+	starttimer();
+		frequency_buffer(buffer1);
+		reset_frequency();
+		NEWSHAPE_SETUP(rfnum, p90_mul)
+		temp_mac = tramp+rfdelay-rfgate_delay; // -40 gives 0 delay
+		temp_mac = temp_mac*10;
+		temp = rfgate_delay-12;
+	waittimer(temp_mac);
+#ifdef PDD
+	if (use_pdd>0)
+		userout(pdd_tx_mask);
+#endif
+rfampon(0); // this is only for simulator, not required in hardware
+	rfon(rf_on); 		// this opens the gate; from here there is a fixed minimum 12us until the modulated output can begin
+	delay(temp,us);
+	MR3031_go();
+	starttimer();
+		templ1 = IntToLong(fov_phase_deg+phcor)*IntToLong(current_segment+no_segments*temp);
+
+		phase_rec = templ1%deg_360;
+
+		rphase(phase_rec);
+		templ1 = IntToLong(tsel90-rfdelay)*10;
+	waittimer(templ1);
+	// SS ramp down from here
+	MR3040_CONTINUE(channel1);
+	starttimer();
+		ret = rfdelay*10; // Note that the minimum waittimer delay is 50 clocks
+	waittimer(ret);
+		rfon(0);
+		// Specsim-s interpretation of waittimer is wrong with multiple waittimers, it resets the timer after waittimer is called
+#ifdef PDD
+		if (use_pdd>0)
+			userout(pdd_rx_mask);
+#endif
+		ret = tramp*10;
+	waittimer(ret);
+#endif
+                    // Also, compensate for 10us before EPI. (RG: Do we really need this?)
+					// REMOVED - CHECK the consequences on the system
+
+	// Slice select refocussing
+
+    if ( slab_on == 0 )
+		MR3040_Setlist(slice_list_rp, CHANNEL_S);
+	if (gradient_echo)
+	{
+		MR3040_SetList(phase_list_dp, CHANNEL_P);
+		MR3040_SetList(read_list_dp, CHANNEL_R);
+	}
+	else
+	{
+		MR3040_SetList( zero_list, CHANNEL_P );
+		MR3040_SetList( zero_list, CHANNEL_R );
+	}
+
+
+	MR3040_SelectMatrix( pe_mat );
+	if (gradient_echo)
+	{
+		// Start SS gradient only - R and P will start later after a te delay, after resumegradecho label
+		MR3040_Start( CHANNEL_S );
+		// Implement gradient echo TE_DELAY_here
+
+		if (te_delay_gradient_echo>26) delay32(te_delay_gradient_echo);
+		goto resumegradecho;
+	}
+
+	MR3040_Start( ALL_CHANNELS );
+
+	starttimer();
+		ret = tref_s*10+tramp*20;
+		frequency_buffer(3);
+		reset_frequency();    // Reset frequency for 180 pulse
+		phase(phase_180);
+	waittimer(ret);
+
+	// TE_DELAY_1
+	// Delay between 90 pulse (slice refocus) and DW gradients (when isotropic DWI it should be equal te1/2)
+	// 32 bit delay does not work below 26
+#ifdef TRSE
+	if (dt11>10) delay(dt11,us);
+#else
+	if (extra_te_us>25) delay32(extra_te_us);
+#endif
+	if (diff_on>0)
+	{
+		// First diffusion gradient lobe
+		// The section from here....
+		MR3040_clock(diff_clock); // change clock for diffusion ramps
+		MR3040_SelectMatrix( diff_mat );
+	#ifdef ISODW
+		MR3040_SetList( dwx_list_1, CHANNEL_R );
+		MR3040_SetList( dwy_list_1, CHANNEL_P );
+		MR3040_SetList( dwz_list_1, CHANNEL_S );
+		MR3040_Start(ALL_CHANNELS);
+		ret = 4*diff_tramp+tx1+tx2;
+		delay(ret,us);
+	#else
+		MR3040_SetList( diff_list, ALL_CHANNELS );
+		// ... to here is not yet timed
+		MR3040_Start(ALL_CHANNELS);
+#ifdef TRSE
+		delay(sm_delta11,us); // sm_delta includes tramp
+#else
+		if (bp_diff_on>0)
+		{
+			delay(sm_delta1,us); // sm_delta1 includes tramp
+			MR3040_Continue(ALL_CHANNELS);
+			delay(diff_tramp,us);
+		}
+		delay(sm_delta,us); // sm_delta includes tramp
+#endif
+		MR3040_Continue(ALL_CHANNELS);
+		delay(diff_tramp,us);
+	#endif
+	// Delay between DW gradients and 180 pulse (when isotropic DWI it is equal te1/2)
+	// TE_DELAY_2
+#ifdef TRSE
+	if (dt12>10) delay(dt12,us);
+#else
+	if( extra_delta_us > 25) delay32(extra_delta_us); // Delay to make up to big_delta
+#endif
+
+	}
+
+#ifdef TRSE
+	pulse_180_cnt = 0;
+pulse_180:
+	pulse_180_cnt = pulse_180_cnt+1;
+#endif
+
+    MR3040_clock(clock); 								 // back to sequence clock reset sequence
+    MR3040_SetList( slice_list, CHANNEL_S );
+    MR3040_SelectMatrix( ss_mat );
+    MR3040_Start( CHANNEL_S );
+#ifdef OLDRFCODE
+
+    MR3031_RFSTART(rfnum,tsel180,p180_mul,tramp+tcrush1,rf_on)
+    if (tcrush1>10) delay(tcrush1,us);
+    MR3040_Continue(CHANNEL_S);
+    starttimer();
+		ret = tramp*10;
+		cch1 = 2*tramp + tref_s;
+		frequency_buffer(1);    // Reset frequency for acquisition
+		reset_frequency();
+    waittimer(ret);
+#endif
+
+#ifdef NEWRFCODE
+	starttimer();
+		NEWSHAPE_SETUP(rfnum, p180_mul)
+		temp = rfgate_delay-12;
+	waittimer(temp_mac);
+	if (tcrush1>10) delay(tcrush1,us);
+#ifdef PDD
+	if (use_pdd>0)
+		userout(pdd_tx_mask);
+#endif
+	rfampon(0); // this is only for simulator, not required in hardware
+	rfon(rf_on); 		// this opens the gate; from here there is a fixed minimum 12us until the modulated output can begin
+	delay(temp,us);
+	MR3031_go();
+
+	starttimer();
+		templ1 = IntToLong(tsel180-rfdelay)*10;
+		#ifdef TRSE
+		if (pulse_180_cnt > 1)
+		{
+			// Recalculate diffusion matrix with opposite sign
+			CREATE_MATRIX(diff_mat, diff_slice, diff_phase, diff_read)
+		}
+		#endif
+	waittimer(templ1);
+
+	// CRUSHER
+	if (tcrush1>10) delay(tcrush1,us);
+	MR3040_CONTINUE(CHANNEL_S);
+	starttimer();
+		ret = rfdelay*10; // Note that the minimum waittimer delay is 50 clocks
+		// TODO tref here should be replaced with the maximum of tref_p and tref_r
+		cch1 = 20*tramp + 10*tref;
+		temp = (tramp)*10;
+	waittimer(ret);
+		rfon(0); // 16 clocks
+#ifdef PDD
+	if (use_pdd>0)
+		userout(pdd_rx_mask);
+#endif
+		// Specsim-s interpretation of waittimer is wrong with multiple waittimers, it resets the timer after waittimer is called
+		// The two lines below is what was limiting tramp to 130 us
+	waittimer(temp);
+
+#endif
+
+#ifdef TRSE
+	if (pulse_180_cnt > 1)
+		goto resume_trse;
+	// TE_DELAY_21
+	if (dt21>10) delay(dt21,us);
+	// TRSE central bipolar gradient
+	if (diff_on>0)
+	{
+		MR3040_clock(diff_clock); 	// change clock for diffusion ramps
+		MR3040_SelectMatrix(diff_mat);
+		MR3040_SetList( diff_list3, ALL_CHANNELS );
+		MR3040_Start(ALL_CHANNELS);
+		delay(sm_delta12,us);
+		MR3040_Continue(ALL_CHANNELS);
+		delay(diff_tramp,us);
+		delay(sm_delta13,us);
+		MR3040_Continue(ALL_CHANNELS);
+		delay(diff_tramp,us);
+	}
+	// TE_DELAY_22
+	if (dt22>10) delay(dt22,us);
+	goto pulse_180;
+
+resume_trse:
+#endif
+
+    // Second diffusion gradient lobe
+	if (diff_on>0)
+	{
+		// Delay between 180 and DW gradients (when isotropic DWI it is equal te2/2)
+		// TE_DELAY_31
+		#ifdef TRSE
+			if (dt31>10) delay(dt31,us);
+		#else
+			if ( extra_delta2_us > 25) delay32(extra_delta2_us);
+		#endif
+
+		MR3040_clock(diff_clock); 	// change clock for diffusion ramps
+	#ifdef ISODW
+		MR3040_SelectMatrix(diff_mat_1);
+		MR3040_SetList( dwx_list_2, CHANNEL_R );
+		MR3040_SetList( dwy_list_2, CHANNEL_P );
+		MR3040_SetList( dwz_list_2, CHANNEL_S );
+		MR3040_Start(ALL_CHANNELS);
+		ret = 4*diff_tramp+tx1+tx2;
+		delay(ret,us);
+	#else
+		MR3040_SelectMatrix(diff_mat);
+		if (bp_diff_on==0)
+		{
+			MR3040_SetList( diff_list,  ALL_CHANNELS );
+			MR3040_Start(ALL_CHANNELS);
+			#ifdef TRSE
+				delay(sm_delta14,us); // sm_delta includes tramp
+			#else
+				delay(sm_delta,us); // sm_delta includes tramp
+			#endif
+
+			MR3040_Continue(ALL_CHANNELS);
+		}
+
+		#ifndef TRSE
+		else
+		{
+			MR3040_SetList( diff_list2, ALL_CHANNELS );
+			MR3040_Start(ALL_CHANNELS);
+			delay(sm_delta,us);
+			MR3040_Continue(ALL_CHANNELS);
+			delay(diff_tramp,us);
+			delay(sm_delta1,us);
+			MR3040_Continue(ALL_CHANNELS);
+		}
+		#endif
+
+		delay(diff_tramp,us);
+	#endif
+	}
+
+	// 20151111 Frequency reset for Rx should take place before the variable multishot delay, hence the complications below
+	// fixed 35us delay
+	starttimer();
+		frequency_buffer(1);  // Reset frequency for acquisition, ~7 us
+		reset_frequency();    // 25.4 us
+	waittimer(350);
+
+	// TE_DELAY_4
+	// Delay between DW gradients and navigator/acquisition (when isotropic DWI it equals te2/2)
+		#ifdef TRSE
+			if (dt32>10) delay(dt32,us);
+		#else
+			if( extra_te2_us > 25) delay32(extra_te2_us);     // Extra delay to make up to TE
+		#endif
+
+
+	// Output the dephasing gradients for PE and Read-out just before the EPI train
+
+	// The section from here....
+	MR3040_clock(clock); 									// back to sequence clock reset sequence
+    MR3040_SetList( phase_list_dp, CHANNEL_P );
+    MR3040_SetList( read_list_dp, CHANNEL_R );
+    MR3040_SetList( zero_list, CHANNEL_S );
+    // ... to here is not yet timed
+	// TODO: Check if this delay is still in the right position when mnav is used
+
+	if (delay_line > 10) delay(delay_line,us);
+
+
+#ifdef MNAV
+	MR3040_SelectMatrix( mnav_mat );
+#else
+	MR3040_SelectMatrix( pe_mat );
+#endif
+
+
+
+#ifdef EPI3NAV
+		MR3040_Start( CHANNEL_R);
+#else
+		MR3040_Start( ALL_CHANNELS );
+#endif
+
+#ifdef MNAV
+	delay(tramp,us);
+	starttimer();
+		ret = 10*(tnavr+2*tramp+rfdelay);
+	waittimer(ret);
+	acquire(sample_period,no_samples_mnav);
+	// TODO: implement with delay not strarttimer
+	ret = (tnavr + tnav + 5*tramp + tref)*10;
+	waittimer(ret);
+#else
+	starttimer();
+	waittimer(cch1);
+#endif
+
+
+resumegradecho:
+
+	/*  Delay so that each segment is a correct position in time as well as k space
+	ideally this should before  the read and phase dephase but this is difficult
+	because the slice refocusing is tidied to the slice refocusing */
+	// Moved to the right place - RG 20150121 but not for gradient_echo
+	if (gradient_echo)
+	{
+		starttimer();
+			frequency_buffer(1);  // Reset frequency for acquisition, ~7 us
+			reset_frequency();    // 25.4 us
+		waittimer(350);
+		if (delay_line > 10) delay(delay_line,us);
+#ifdef EPI3NAV
+		MR3040_Start( CHANNEL_R);
+#else
+		MR3040_Start( CHANNEL_R|CHANNEL_P);
+#endif
+		// frequency buffer reset that takes ~32.4us
+			ret = tramp*20;
+		delay(tramp,us);
+		// TODO tref here should be replaced with the maximum of tref_p and tref_r
+		delay(tref,us);
+		delay(tramp,us);
+	}
+	// Call the EPI list
+
+	MR3040_SelectMatrix( epi3nav_mat );
+
+#ifdef EPI3NAV
+	MR3040_SetList( read_list_epi_nav, CHANNEL_R );
+	// Start R and P channels - channel P will start with a built in delay
+	MR3040_Start( CHANNEL_R | CHANNEL_P);
+	if (rfdelay>10) delay(rfdelay,us);
+	if (psd>0) for (psd) {	noop; }
+
+	// Two acquire calls are made within one loop. It means twice as many samples to be discarded,
+	// so we have to acquire less samples to compensate, but no_samples should be increased in PPR
+	// Each line in MRD will contain no_samples_mnav for the navigator, then gd_no_samples+no_discard (to be discarded),
+	// then no_samples-no_samples_mnav imaging data, eg 32+20+128 = 180 samples
+	// This does not work with all filters, for example >100kHz and 33kHz
+	acquire(sample_period,no_samples_epi3nav);
+
+	// Calculated elapsed time
+	// TODO check on scope if this delay is correct or too long - DONE - OK
+	ret = 2*tramp+tref_p - tfilter - rfdelay - psd/10;
+	if (ret>10) delay(ret,us);
+#endif
+
+    MR3040_SetList( read_list_epi, CHANNEL_R );
+#ifndef FLYBACK
+    if (issingleecho==0) MR3040_SetList( phase_list_epi, CHANNEL_P );
+#else
+	if (blip_on == 1)
+#ifdef SHORTBLIP
+	if (short_blip == 1)
+		MR3040_SetList( phase_list_epi_short, CHANNEL_P );
+	else
+		MR3040_SetList( read_list_epi, CHANNEL_P );
+#else
+		MR3040_SetList( read_list_epi, CHANNEL_P );
+#endif
+	else
+		MR3040_SetList( phase_list_epi, CHANNEL_P );
+#endif
+
+    MR3040_SelectMatrix( epi_mat );
+	// Temp fix - acqtrain = 0
+	// same as
+	cnt = views_per_seg - 1;
+	ret = (line_time*no_segments)*10;
+
+    if (issingleecho)
+	{
+		MR3040_Start( CHANNEL_R);
+		// New in the ISO version of this sequence - previously, psd was responsible for tramp delay
+		delay(tramp,us);
+		if (psd>0) for (psd) {	noop; }
+		if (rfdelay>10) delay(rfdelay,us);
+		// TODO: compensate for rfdelay AFTER acquisition!
+#ifdef MNAV
+		// Two acquire calls are made within one loop. It means twice as many samples to be discarded,
+		// so we have to acquire less samples to compensate, but no_samples should be increased in PPR
+		// Each line in MRD will contain no_samples_mnav for the navigator, then gd_no_samples+no_discard (to be discarded),
+		// then no_samples-no_samples_mnav imaging data, eg 32+20+128 = 180 samples
+		// This does not work with all filters, for example >100kHz and 33kHz
+		acquire(sample_period,no_samples-no_samples_mnav-gd_no_samples-no_discard);
+#else
+		acquire(sample_period,no_samples);
+#endif
+	}
+	else
+	{
+		temp = 0;
+		MR3040_Start( CHANNEL_R|CHANNEL_P );
+		psd1=psd;
+		for(cnt)
+		// views_per_seg loop
+		{
+
+			if (acqtrain==1)
+				starttimer();
+				// New in the ISO version of this sequence - previously, psd was responsible for tramp delay; UNTESTED
+				// Better not, as it will make the acquisition assymetric; by including ramps on both sides of the acquisition we are
+				// at least making it symmetric for reconimg
+				for (psd1) {	noop; }
+				// Including rfdelay here makes the acquisition start too late
+				// TODO need to reduce by tfilter?
+				if (rfdelay>10) delay(rfdelay,us);
+#ifdef EPI3NAV
+				acquire(sample_period,no_samples-gd_no_samples-no_samples_epi3nav-no_discard);
+#else
+				acquire(sample_period,no_samples);
+#endif
+				temp = temp+1;
+				// New code - supports PE offsets
+				templ1 = IntToLong(fov_phase_deg+phcor)*IntToLong(current_segment+no_segments*temp);
+				phase_rec = templ1%deg_360;
+				// not designed to be used with navigator yet
+
+				// Phase offset only works in single echo mode for the time being, so set phase to zero for EPI
+
+				// Set phase according to PHASE_CYCLE keyword
+
+
+				// Set rx phase for next acquisition
+				rphase(phase_rec);
+				psd1 = psd1-psd_shift;
+			if (acqtrain==1)
+				waittimer(ret);
+
+		}
+	}
+
+
+
+
+
+
+		if (blip_on == 0)
+		{
+			if (!issingleecho)
+				MR3040_Continue(CHANNEL_P);
+			delay(tramp,us); // TODO check
+		}
+	// The deglitch helps the simulator - check if required in real spectrometer
+	/* MR3040_DEGLITCH */
+
+
+	// Gradient spoiler of fixed length
+    if (( grad_spoil_on == 1) && (grad_spoil_post == 1))
+	{
+		MR3040_SetList(slice_list, ALL_CHANNELS);
+		MR3040_SelectMatrix(spoil_mat);
+		if ( grad_spoil_on == 1)
+        MR3040_Start( ALL_CHANNELS);
+        delay(tramp,us);
+        delay(crush_time,us);
+        MR3040_Continue( ALL_CHANNELS);
+        delay(tramp,us);
+    }
+
+/*
+   Calculate time to make up to the required tr
+   If the time of execution of hostrequest is > 10 then pause may be
+   selected in SCAN so reset time to zero.
+
+   Consider gating options. If gating is on, no extra delays is necessary
+   as subsequent acquisitions are allowed within an RR, until all the slices
+   are acquired. If averages > 1 are selected, then trextend is output before
+   the average loop.
+*/
+
+
+	tr_extend_us = 0;
+    if (gating == 0 )
+	{
+		// Gating = 0 and Slice_clustering_on = 0
+		// Gating = 0 and Slice_clustering_on = 1
+        if (time > 10 ) time = 0;
+		if (slice_clustering_on == 0) 						// Wait equal intervals between echo trains
+			tr_extend_us = (1000L*IntToLong(tr)/batch_slices) - tr_min - 1000L*time;
+		else if (current_slice == (slice_batch_start + batch_slices))				// Wait once at the end of the slice batch
+			tr_extend_us = 1000L*IntToLong(tr) - tr_min*batch_slices;
+		tr_extend_us = tr_extend_us*10L;
+    }
+	// when gating, always assume slice clustering (ignore all delays)!
+
+
+	if ( tr_extend_us > 0 ) delay32(tr_extend_us);
+    starttimer();                           // matrix calculations and overheads
+
+    no_acq = no_acq + 1;                         /* Acquisition number (for phase cycling) */
+
+	slice_av = slice_av + 1;
+    if( slice_av < slice_block )                 /* Slice block */
+        goto slice_block_loop;
+
+    if (current_slice < slice_batch_start + batch_slices)
+		goto multislice_loop;
+
+    disaqu_cnt=disaqu_cnt + 1;
+    if (disaqu_cnt <= no_disaqu)                 /* Discarded acquisitions */
+	{
+		nav_cnt = 0;
+		goto experiment_loop;
+	}
+	view_av = view_av + slice_block;
+    if (view_av < view_block)
+		goto view_block_loop;
+	current_view = current_view + views_per_seg;
+	//  Phase encode loop (view per segment=0)
+    if (current_view < no_views)
+		goto view_loop;
+
+    slice_batch_start = slice_batch_start + batch_slices;
+    if (slice_batch_start < no_slices)
+		goto slice_batch_loop;
+
+	if (experiment_delay>0)
+		delay(experiment_delay, ms);
+
+	read_av = read_av + 1;
+    if( read_av < (read_interleave_on+1) )                 /* readout_interleave_loop */
+        goto readout_interleave_loop;
+
+	expt = expt+1+read_interleave_on;
+    if (do_nav)
+	{
+		goto nav_loop;
+	}
+
+/* 	// next direction
+    diff_dir_cnt = diff_dir_cnt + 1;
+    if (diff_dir_cnt < no_diff_dir)          // next diffusion direction
+		goto directions_loop; */
+
+	// next b_value
+	b_step_cnt = b_step_cnt+1;
+    if (b_step_cnt < no_b_steps)
+		goto b_step_loop;
+	if (expt< no_experiments)
+		goto experiment_loop;
+
+    image_av = image_av + view_block;
+    if (image_av < no_averages)
+		goto averages_loop;
+
+end:
+}
+
+/***************************************************************************
+                    MODIFICATION  HISTORY
+15 March 2013 MRS (RG) - added CHESS opton
+					   - diffusion scheme via hash define replaced with if statements
+					   - modified gating - need checking
+18 April 2013 MRS (RG) - partial k-space option
+					   - reworked pre-sample delay implementation for smaller values of psd
+29 April 2013 MRS (RG) - scaling changed to 1070, 2.5e-3 for consistency with other sequences
+						 which fixed the phase FOV dimension issue
+					   - reduced scheme -1 which does not acquire repeated images (good for ADC)
+					   - checked with Nyquist and multislice and averages - all OK
+May-July 2013 MRS (RG) - CHESS and partial Fourier
+15 August 2013 MRS RG - (bugfix) wrong delay for the chess crusher ramp up
+5 November 2013 MRS RG - flyback and multishot
+11 November 2013 MRS RG - partial flyback option
+12 January 2014 MRS RG - fixed bug with sliding acq window when doing averaging - not quite
+					   - av/expt loops refactored for scan compatibility (was wrong)
+15 January 2014 RG bug with tfbplat fixed, it is now usable (no_samples was wrong)
+19 January 2014 RG - flyback plateau related PE scaling fixed
+04 February 2014 RG - serious bugs in TR calculation (and sequence timing) fixed
+					- slice clustering now works without gating
+					- gradient echo debug with minimum TE is a PPR option now
+					- numerous 10us delays removed
+04 May 2014 RG	- no shots = (no_switches) = no views is supported for single echo imaging
+06 May 2014 RG 	- serious bug with gp_var_blip fixed (16 bit overflow)
+25 June 2014 RG - Nyquist_navigator_on renames as nav_on for consistency
+				- pplsim validator support
+16 July 2014 RG - dw_sch=-2 scheme removed as it was duplicating dw_sch=3
+				- DW schemes commented in the PARAMLIST header
+				- b value is now in DAC units for higher precision
+19 August 2014 RG - frequency shift correction (fixed) for b value difference ("a", UofMichigan version)
+25 October 2014 RG - gp_amp moved to extended memory - PBs can now be used always. gp_amp is only used for partial fb
+				   - (bug) non-flyback multishot (2 shots tested)	has object mirrored (but in the right position) in readout
+				   - phase offset now works, but only in single echo mode
+
+27 October 2014 RG - start-stop option for echo-by-echo acquisition (devel, untested)
+05 January 2014 RG - batch_slice checks and duration for validation added
+					- no_expts -> no_experiments
+					- frames_slices (2,1) -> slice_clustering_on (0,1)
+					- PB_FOV removed
+					- saved as 41
+17 January 2015 RG - start-stop option made to work using echo loop -> 42
+18 January 2015 RG - converting echo loop to views per segment loop -> 43
+				   - views_per_seg = 1 should be used as the original, single acquisition scheme (TBC)
+				   - both read and phase offsets now work (start-stop), acqtrain=1 (!) - needs to be sorted TODO
+				   - rf spoiling is not tested or not working in this version
+19 January 2015 RG - bipolar diffusion gradients -> 44
+22 January 2015 RG - acqtrain sorted; 0=full single acq, 1=start/stop; for singleecho either can be used; also either FB or nonFB
+				   - fixed and improved timing (removed ms delays in favour of 32 bit delays)
+				   - inherited issue: big delta is still not used to check the minimum TE so the error message will come up
+				     for big delta being too large for a given TE even if te=0
+04 February 2015 RG - multi-shot delay is disabled for single echo
+22 February 2015 RG - deg_360 was not calculated but used!!!
+					- phase correction for FOV read offset
+12 April 2015 RG  - tr extend fixed for no_slices > batch_slices
+28 April 2015 RG - diff dir array size increased to 99 from 66
+13 May 2015 RG - isotropic DW version, originated from epidw_fbgchpfms46pba
+			   - the isotropic DWI is supported with #ISODW and #MNAV option
+			   - NOTE GE mode (gradient_echo=1) is not working with #MNAV (refocus gradients disappear)
+			   - the gaps between the DW gradients and the RF pulses are symmetric as te1/2, te1/2, te2/2, te2/2
+			   - ISODW and MNAV are not currently working/tested with EPI readout (te1/te2 timings need adjustment, made assymetric)
+			   - fixed issue when diff_tcrush was still used even when diff_on was off.
+			   - (bug) TE should be less or equal than 70
+			   - (comment no longer applicable) psd is now counted after the ramp (previously had to be large enough to include the ramp!), so is not backwards compatible
+			   - rf (gradient group) delay added, but not for the acquire yet
+10 June 2015 RG - ramp_samples added as a GUI-only parameter, not used by the PPL
+				- full TE control in gradient echo and extra TE time in us (GE only)
+11 June 2015 RG	- slice thickness/bandwidth corrected for GE mode
+				- PE max grad strength check fixed
+17 June 2015 RG - 90 scale factor replaced with flip angle (divisior replaced from 90 to 1) as required for GE
+				- missing code in NEWRFCODE responsible for setting tx buffer restored
+				- no_PB added as a validation parameter
+18 June 2015 RG - TR fixed by fixing RF macro error in PB code that was using warmup variable that was set to 0
+01 July 2015 RG - frequency drift correction
+18 August 2015 RG - fixed a bug with a 180 pulse waittimer resulting in 5ms tr_min error
+				  - fixed a bug where wrong waittimer for mnav resulted in 5ms tr_min error
+19 August 2015 RG - gdz (isodw) gradient inverted for consistency with isodw simulation
+14 October 2015 RG - bug fix: frequency drift applied from second experiment only-> 481; fully compatible with 48
+11 November 2015 RG - frequency reset for Rx was placed in the wrong section in a modified 481. It was causing ghost - fixed
+04 December 2015 RG - created from 482 by merging changes from modified 48 in test\Detroit\20151020
+08 December 2015 RG - added option for short PE blip (for dual polarity flyback epi)
+					- FOVf of 1/2 (4/8) is now supported (but not tested)
+25 January 2016 RG - frequency drift code added in directions loop -> 484
+				   - max shots in multishot bug fixed for single echo
+06 July 2016 RG - twice refocused spin echo option via hash define; TE control is not explicit but TE intervals are correct - lookout for negative delays -> 500
+10 July 2016 RG - eddy current k-space position parameter array
+24 October 2016 RG - using reduced power.img - will not run with previous power.img - 67 directions, 16 b-values, 64 slices -> 502
+				   - chemical shift and presat rf pulses use own scale factors -> fse269
+	WARNING: when setting up CHESS or PRESAT always use Tx attenuation that corresponds to rfcal of 29% for rfnum=1 for Preclinical Scan compatibility
+09 November 2016 RG - Pin Diode Driver control added, via smis.ini
+21 January 2017 RG - validation message added if diff_tcrush > tcrush
+24 January 2017 RG - fov scale factors added for diffusion calibration -> 504 (paramlist modified)
+31 January 2017 RG - predistorted waveform support. Untested.
+06 March 2017 RG - navigator array added in PARAMLIST ->505
+22 April 2017 RG - balanced fat sat crusher option; main gradient spoiler pre or post sequence option added -> 506; untested
+11 May 2017 RG - phase correction based on PLACE -> 507
+22 May 2017 RG - nav_cnt navigator size increased to 67; diffusion remains on during navigator for enhanced correction
+24 May 2017 RG - read_interleave_loop added for R+/R- interleaved scans ->508
+01 September 2017 RG - diffusion is back to being OFF during navigator ->509
+28 March 2018 RG - experiment delay parameter added -> 509a
+12 April 2018 RG - CEST option added -> 509a_cest
+************************************************************************************************************/

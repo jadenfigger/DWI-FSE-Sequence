@@ -1,0 +1,534 @@
+{
+  "question": "ETL24/32 feasibility from recent navigators",
+  "T2star_status": "not identifiable from these refocused, spatially encoded navigator readouts",
+  "method": "signal-domain monoexponential apparent echo-train fits; echoes2..L; no offset term",
+  "scans": {
+    "iF": {
+      "scan": "FSE-DWI_10-12-2026_v183_invivoF",
+      "raw_MRD": "experiments\\FSE-DWI_10-12-2026_v183_invivoF\\FSE-DWI_10-12-2026_v183_invivoF.MRD",
+      "MRD_sha256": "1256159661779d135c5623e62828c592492be938bd83f651fa4207ca2d5347ba",
+      "sample": "in vivo",
+      "slice_z_mm": 0.0,
+      "b": 10.0,
+      "TE_ms": 54.0,
+      "ESP_ms": 11.0,
+      "ETL": 16,
+      "slice_thickness_mm": 2.0,
+      "TR_ms": 3000.0,
+      "whole_projection": {
+        "first_fit_echo": 2,
+        "last_fit_echo": 16,
+        "A_relative_to_echo1": 0.7390263433657938,
+        "Tapp_ms": 57.596973912182335,
+        "R2": 0.9896376606696772,
+        "observed_echo_ratios": [
+          1.0,
+          0.5836226109642269,
+          0.5592147955032714,
+          0.404371272855597,
+          0.3456824895897741,
+          0.2693028932527681,
+          0.22995092960401506,
+          0.1834027992529945,
+          0.15709602899782188,
+          0.12829675630137088,
+          0.11012944140077618,
+          0.09381711690052556,
+          0.08109760649110184,
+          0.06758023604232478,
+          0.06014672038710598,
+          0.051353637433285665
+        ],
+        "extrapolated_relative_to_echo1": {
+          "16": 0.042123245246296244,
+          "24": 0.009140743119148297,
+          "32": 0.001983541018307547
+        },
+        "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+      },
+      "fit_sensitivity_whole_projection": [
+        {
+          "first_fit_echo": 1,
+          "last_fit_echo": 16,
+          "A_relative_to_echo1": 0.8953684181312995,
+          "Tapp_ms": 46.9534478816661,
+          "R2": 0.9671676645510366,
+          "observed_echo_ratios": [
+            1.0,
+            0.5836226109642269,
+            0.5592147955032714,
+            0.404371272855597,
+            0.3456824895897741,
+            0.2693028932527681,
+            0.22995092960401506,
+            0.1834027992529945,
+            0.15709602899782188,
+            0.12829675630137088,
+            0.11012944140077618,
+            0.09381711690052556,
+            0.08109760649110184,
+            0.06758023604232478,
+            0.06014672038710598,
+            0.051353637433285665
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.026658721145861836,
+            "24": 0.004091532450892562,
+            "32": 0.0006279610227779246
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+        },
+        {
+          "first_fit_echo": 3,
+          "last_fit_echo": 16,
+          "A_relative_to_echo1": 0.791040193328171,
+          "Tapp_ms": 54.254341311639294,
+          "R2": 0.9903228430185287,
+          "observed_echo_ratios": [
+            1.0,
+            0.5836226109642269,
+            0.5592147955032714,
+            0.404371272855597,
+            0.3456824895897741,
+            0.2693028932527681,
+            0.22995092960401506,
+            0.1834027992529945,
+            0.15709602899782188,
+            0.12829675630137088,
+            0.11012944140077618,
+            0.09381711690052556,
+            0.08109760649110184,
+            0.06758023604232478,
+            0.06014672038710598,
+            0.051353637433285665
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.03779275801785789,
+            "24": 0.007464268833082318,
+            "32": 0.0014742324226826044
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+        }
+      ],
+      "brain_column_projection_mixed": {
+        "first_fit_echo": 2,
+        "last_fit_echo": 16,
+        "A_relative_to_echo1": 0.7431724879760016,
+        "Tapp_ms": 57.52573470250128,
+        "R2": 0.9897740684635264,
+        "observed_echo_ratios": [
+          1.0,
+          0.5866740534969006,
+          0.5617702167730724,
+          0.4064587103004358,
+          0.3476453712074278,
+          0.2708734275709949,
+          0.23085446824689798,
+          0.18439536042034443,
+          0.15751405002231905,
+          0.12855897417054435,
+          0.11052609087311893,
+          0.09361560918552697,
+          0.08136002099660339,
+          0.06772463509077656,
+          0.06006246689266896,
+          0.05141944889056817
+        ],
+        "extrapolated_relative_to_echo1": {
+          "16": 0.04220955761979119,
+          "24": 0.009142158814329933,
+          "32": 0.0019800981696913578
+        },
+        "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+      }
+    },
+    "Q1": {
+      "scan": "FSE-DWI_10-12-2026_v183_testQ1",
+      "raw_MRD": "experiments\\FSE-DWI_10-12-2026_v183_testQ1\\FSE-DWI_10-12-2026_v183_testQ1.MRD",
+      "MRD_sha256": "d09796eb744770343d79dc436cef273c024cd592f3a091b6ff5e40049cb4ada5",
+      "sample": "ex vivo",
+      "slice_z_mm": 0.0,
+      "b": 10.0,
+      "TE_ms": 44.0,
+      "ESP_ms": 11.0,
+      "ETL": 8,
+      "slice_thickness_mm": 1.0,
+      "TR_ms": 2000.0,
+      "whole_projection": {
+        "first_fit_echo": 2,
+        "last_fit_echo": 8,
+        "A_relative_to_echo1": 0.9041757456279903,
+        "Tapp_ms": 299.9512685943465,
+        "R2": 0.9094879987985036,
+        "observed_echo_ratios": [
+          1.0,
+          0.8438829911393275,
+          0.8774443877946563,
+          0.8051726109634906,
+          0.7881187529558309,
+          0.7443959443485499,
+          0.7251149618093063,
+          0.6961568401243667
+        ],
+        "extrapolated_relative_to_echo1": {
+          "16": 0.5216174135625237,
+          "24": 0.3889899101610073,
+          "32": 0.2900845452486631
+        },
+        "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+      },
+      "fit_sensitivity_whole_projection": [
+        {
+          "first_fit_echo": 1,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 0.9489105179818772,
+          "Tapp_ms": 234.64030747145193,
+          "R2": 0.8916653594747995,
+          "observed_echo_ratios": [
+            1.0,
+            0.8438829911393275,
+            0.8774443877946563,
+            0.8051726109634906,
+            0.7881187529558309,
+            0.7443959443485499,
+            0.7251149618093063,
+            0.6961568401243667
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.4697076665562424,
+            "24": 0.3228114440176626,
+            "32": 0.2218554982352855
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+        },
+        {
+          "first_fit_echo": 3,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 0.9410491468020102,
+          "Tapp_ms": 247.5464222396975,
+          "R2": 0.9642979954944128,
+          "observed_echo_ratios": [
+            1.0,
+            0.8438829911393275,
+            0.8774443877946563,
+            0.8051726109634906,
+            0.7881187529558309,
+            0.7443959443485499,
+            0.7251149618093063,
+            0.6961568401243667
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.4832111489175769,
+            "24": 0.33864922630753946,
+            "32": 0.23733578733767377
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+        }
+      ],
+      "brain_template": {
+        "first_fit_echo": 2,
+        "last_fit_echo": 8,
+        "A_relative_to_echo1": 0.9372669751676577,
+        "Tapp_ms": 79.5341735002408,
+        "R2": 0.9443766296051344,
+        "observed_echo_ratios": [
+          1.0,
+          0.7775597944630143,
+          0.7851672613579238,
+          0.5875999734289068,
+          0.5486175959369829,
+          0.4435465989231948,
+          0.43632612630576384,
+          0.3384657055846289
+        ],
+        "extrapolated_relative_to_echo1": {
+          "16": 0.11772933732361664,
+          "24": 0.038937025472909156,
+          "32": 0.012877775303453172
+        },
+        "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+      },
+      "brain_template_sensitivity": [
+        {
+          "first_fit_echo": 1,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 0.9736163956299572,
+          "Tapp_ms": 74.4790869953343,
+          "R2": 0.9668090068461841,
+          "observed_echo_ratios": [
+            1.0,
+            0.7775597944630143,
+            0.7851672613579238,
+            0.5875999734289068,
+            0.5486175959369829,
+            0.4435465989231948,
+            0.43632612630576384,
+            0.3384657055846289
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.10623253273805003,
+            "24": 0.03259277607687098,
+            "32": 0.009999658532254551
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+        },
+        {
+          "first_fit_echo": 3,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 1.0295401264367,
+          "Tapp_ms": 69.32142887534623,
+          "R2": 0.9506942551920525,
+          "observed_echo_ratios": [
+            1.0,
+            0.7775597944630143,
+            0.7851672613579238,
+            0.5875999734289068,
+            0.5486175959369829,
+            0.4435465989231948,
+            0.43632612630576384,
+            0.3384657055846289
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.0952639185139586,
+            "24": 0.02676787293311984,
+            "32": 0.007521410336051432
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+        }
+      ],
+      "PBS_template": {
+        "first_fit_echo": 2,
+        "last_fit_echo": 8,
+        "A_relative_to_echo1": 0.9043181556343386,
+        "Tapp_ms": 454.6496522938502,
+        "R2": 0.8711782096706004,
+        "observed_echo_ratios": [
+          1.0,
+          0.8564568789152917,
+          0.8903016897437578,
+          0.843008970458204,
+          0.828129950624311,
+          0.799779101874653,
+          0.7734495732052146,
+          0.7618643434014338
+        ],
+        "extrapolated_relative_to_echo1": {
+          "16": 0.6290837739735943,
+          "24": 0.5183801241450369,
+          "32": 0.4271576604357042
+        },
+        "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes"
+      },
+      "template_residual_energy_fraction": 0.013871455013627751,
+      "template_condition_number": 6.109987890544545,
+      "template_assumption": "fixed complex brain/PBS projection shapes from encoded baseline/high-b masks",
+      "high_b_sensitivity": [
+        {
+          "first_fit_echo": 2,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 0.8774672311948997,
+          "Tapp_ms": 67.69667359481882,
+          "R2": 0.9892886484775262,
+          "observed_echo_ratios": [
+            1.0,
+            0.7266825098015495,
+            0.6671389672053232,
+            0.5273041888070463,
+            0.46794093716622615,
+            0.3788129936115436,
+            0.3327851792715717,
+            0.2763223912019615
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.07668428596884275,
+            "24": 0.020900658185456097,
+            "32": 0.005696571430067986
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes",
+          "b": 3000,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "first_fit_echo": 2,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 0.8902983864776747,
+          "Tapp_ms": 63.95103571869188,
+          "R2": 0.991563640019059,
+          "observed_echo_ratios": [
+            1.0,
+            0.7346869541182387,
+            0.6621625600398381,
+            0.5179736890404075,
+            0.45122690311487146,
+            0.3648147488232307,
+            0.32252442589989994,
+            0.26651966803063476
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.0674547986511305,
+            "24": 0.017037298183573298,
+            "32": 0.004303170941139934
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes",
+          "b": 3000,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "first_fit_echo": 2,
+          "last_fit_echo": 8,
+          "A_relative_to_echo1": 0.9543178028632695,
+          "Tapp_ms": 36.450004913590064,
+          "R2": 0.9899861759811651,
+          "observed_echo_ratios": [
+            1.0,
+            0.7117320876491895,
+            0.5344360782764305,
+            0.35576018330514236,
+            0.2735409920740459,
+            0.1997833295038385,
+            0.17672083487662527,
+            0.14468291689422205
+          ],
+          "extrapolated_relative_to_echo1": {
+            "16": 0.01032169903516961,
+            "24": 0.0009231002743095788,
+            "32": 8.255560577061703e-05
+          },
+          "scope": "apparent projection/template decay; monoexponential extrapolation beyond observed echoes",
+          "b": 3000,
+          "direction": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "source_checks": {
+    "ppr": "experiments\\2026-10-20_invivo_full_scan\\FSE-DWI_10-20-2026_v184_full_D15-45_d5_N24_7sl_pitch2p0\\FSE-DWI_10-20-2026_v184_test0.ppr",
+    "PPR_sha256": "779e96e9e653d15770299456674637cf1ed97956aae558df48969dc1a4338d91",
+    "PPL_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+    "scope": "one-row first-shot probes, seven slices; no complete modified-protocol qualification",
+    "cases": [
+      {
+        "ETL": 16,
+        "imaging_PE": 128,
+        "raw_views": 144,
+        "requested_TR_ms": 2000,
+        "resolved_TR_ms": 2000,
+        "ADC_count": 16,
+        "messages": [],
+        "flag_counts": {
+          "assumption": 3,
+          "matrix_active": 32,
+          "narrowing": 1
+        }
+      },
+      {
+        "ETL": 24,
+        "imaging_PE": 128,
+        "raw_views": 152,
+        "requested_TR_ms": 2000,
+        "resolved_TR_ms": 2000,
+        "ADC_count": 0,
+        "messages": [
+          "V184 E009"
+        ],
+        "flag_counts": {
+          "narrowing": 1
+        }
+      },
+      {
+        "ETL": 24,
+        "imaging_PE": 120,
+        "raw_views": 144,
+        "requested_TR_ms": 2000,
+        "resolved_TR_ms": 2000,
+        "ADC_count": 0,
+        "messages": [
+          "V184 E009"
+        ],
+        "flag_counts": {
+          "narrowing": 1
+        }
+      },
+      {
+        "ETL": 24,
+        "imaging_PE": 96,
+        "raw_views": 120,
+        "requested_TR_ms": 2000,
+        "resolved_TR_ms": 2000,
+        "ADC_count": 0,
+        "messages": [
+          "TR too short, increase to 2339 ms",
+          ", or decrease number of slices (batch) to 5"
+        ],
+        "flag_counts": {
+          "assumption": 1,
+          "narrowing": 1
+        }
+      },
+      {
+        "ETL": 24,
+        "imaging_PE": 144,
+        "raw_views": 168,
+        "requested_TR_ms": 0,
+        "resolved_TR_ms": 2339,
+        "ADC_count": 24,
+        "messages": [],
+        "flag_counts": {
+          "assumption": 3,
+          "matrix_active": 48,
+          "narrowing": 1
+        }
+      },
+      {
+        "ETL": 32,
+        "imaging_PE": 128,
+        "raw_views": 160,
+        "requested_TR_ms": 2000,
+        "resolved_TR_ms": 2000,
+        "ADC_count": 0,
+        "messages": [
+          "TR too short, increase to 2955 ms",
+          ", or decrease number of slices (batch) to 4"
+        ],
+        "flag_counts": {
+          "assumption": 1,
+          "narrowing": 1
+        }
+      },
+      {
+        "ETL": 32,
+        "imaging_PE": 128,
+        "raw_views": 160,
+        "requested_TR_ms": 0,
+        "resolved_TR_ms": 2955,
+        "ADC_count": 32,
+        "messages": [],
+        "flag_counts": {
+          "assumption": 3,
+          "matrix_active": 64,
+          "narrowing": 1
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Not intrinsic tissue T2 or T2*; RF pathways, B1 and slice profiles affect the train.",
+    "In-vivo navigator is a mixed head projection, not localized brain voxels.",
+    "Ex-vivo brain estimate uses an assumed complex brain/PBS template decomposition.",
+    "ETL24/32 signals are extrapolations beyond measured ETL16/8, not acquired echoes.",
+    "Low-b decay does not establish b6000 SNR, ghosting or MADI equivalence.",
+    "Recorded v1.83 scans use p180_scale185; today's source/PPR uses200."
+  ]
+}

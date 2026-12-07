@@ -1,0 +1,2106 @@
+{
+  "scope": "Isolated finite-duration Bloch profiles for a candidate RF bank; no ETL train or scanner performance claim.",
+  "inputs": {
+    "stock_rf_library": "scanner/utilities/rfstd44.seq",
+    "stock_rf_sha256": "c84c023a8bbcd676e81a6308774570b973ee9d5cb525dcfe706589b88544df29",
+    "current_pair_npz": "docs/v184/rf_pair_design.npz",
+    "current_pair_sha256": "2603034c31b9d80537052fb2d6752d176c68e005d1fd72acedbbadd78933d326"
+  },
+  "model": {
+    "rotation": "Exact finite-duration SO(3) rotations with piecewise-constant real AM samples and simultaneous RF/off-resonance fields.",
+    "gradient_hz_per_mm": 2130.0,
+    "position_range_mm": [
+      -4.0,
+      4.0
+    ],
+    "position_count": 1601,
+    "b1_scales": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "phase_modulation": "none; RF samples are real signed amplitude only",
+    "pulse_calibration": "independent signed-area calibration to nominal 90 or 180 degrees at B1=1 and df=0; no measured scanner B1 calibration",
+    "neighbor_band_mm": [
+      [
+        -3.3,
+        -2.3
+      ],
+      [
+        2.3,
+        3.3
+      ]
+    ],
+    "stock_rfcal_from_ppr": 594.0,
+    "stock_area_dac_samples": 307705,
+    "ppl_multiplier_range_reference": [
+      0,
+      2047
+    ],
+    "hardware_limit_caveat": "The multiplier bound is a software/PPL feasibility check; it does not establish installed amplifier peak B1, SAR, or RF safety limits.",
+    "bandwidth_note": "Actual profiles are evaluated under 2130 Hz/mm; SLR TBW divided by pulse duration is listed as its nominal design bandwidth and may differ from the actual gradient bandwidth."
+  },
+  "slr_generation": {
+    "api": "examples.v184_rf_tools._dzrf and _symmetrize_real (Pauly-style dzrf/dzlp inverse-SLR implementation)",
+    "duration_sweep": {
+      "slr_tbw2.60000_1332us": {
+        "feasible": true
+      },
+      "slr_tbw2.83716_1332us": {
+        "feasible": true
+      },
+      "slr_tbw3.55000_1332us": {
+        "feasible": true
+      },
+      "slr_tbw4.00000_1332us": {
+        "feasible": true
+      },
+      "slr_tbw2.60000_2000us": {
+        "feasible": true
+      },
+      "slr_tbw2.83716_2000us": {
+        "feasible": true
+      },
+      "slr_tbw3.55000_2000us": {
+        "feasible": true
+      },
+      "slr_tbw4.00000_2000us": {
+        "feasible": true
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "stock_3lobe_1332us",
+      "duration_us": 1332.0,
+      "n": 666,
+      "ex_key": "stock_3lobe_1332us_ex",
+      "ref_key": "stock_3lobe_1332us_ref",
+      "estimated_mul90": 594,
+      "estimated_mul180": 1188,
+      "ex_peakB1_relative_stock": 1.0,
+      "ref_peakB1_relative_stock": 1.0,
+      "ex_energy_relative_stock": 1.0,
+      "ref_energy_relative_stock": 1.0,
+      "ex_area_dac_samples": 307705,
+      "ref_area_dac_samples": 307705,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": true,
+      "nominal_bandwidth_hz": 3000.0,
+      "actual_time_bandwidth_product": null,
+      "profile_details": {
+        "excitation": {
+          "candidate": "stock_3lobe_1332us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 3000.0,
+          "actual_time_bandwidth_product": null,
+          "equivalent_bandwidth_hz_for_slr_tbw": null,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": null,
+          "sample_signed_area": 307705,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 662755255,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 594,
+          "required_multiplier_unrounded": 594.0,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 1.0,
+          "energy_relative_stock": 1.0,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951512,
+              "nominal_1mm_passband_mean_magnitude": 0.9822828556180375,
+              "nominal_1mm_passband_min_magnitude": 0.9510565162951512,
+              "nominal_1mm_passband_rms_error_from_one": 0.024373456291574842,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                0.24393637498641907,
+                -540.2439363749863
+              ],
+              "neighbor_band_mean_magnitude": 0.006381560699035809,
+              "neighbor_band_peak_magnitude": 0.012394157810217266,
+              "central_fwhm_hz": 3020.4222988255838,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.4180386379462835
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999957,
+              "nominal_1mm_passband_mean_magnitude": 0.978899758882245,
+              "nominal_1mm_passband_min_magnitude": 0.9457726750364726,
+              "nominal_1mm_passband_rms_error_from_one": 0.0289504964886699,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                10.472657836284553,
+                -550.4726578362846
+              ],
+              "neighbor_band_mean_magnitude": 0.008004616290379265,
+              "neighbor_band_peak_magnitude": 0.015528726830644367,
+              "central_fwhm_hz": 3016.101519409406,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.4160101030091108
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951516,
+              "nominal_1mm_passband_mean_magnitude": 0.8812485294443013,
+              "nominal_1mm_passband_min_magnitude": 0.7785778814395315,
+              "nominal_1mm_passband_rms_error_from_one": 0.1368460519156969,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                23.59135574120217,
+                -563.5913557412022
+              ],
+              "neighbor_band_mean_magnitude": 0.009642898304945191,
+              "neighbor_band_peak_magnitude": 0.018677255966266987,
+              "central_fwhm_hz": 3010.50956558468,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.413384772574967
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "stock_3lobe_1332us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 3000.0,
+          "actual_time_bandwidth_product": null,
+          "equivalent_bandwidth_hz_for_slr_tbw": null,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": null,
+          "sample_signed_area": 307705,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 662755255,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 1188,
+          "required_multiplier_unrounded": 1188.0,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 1.0,
+          "energy_relative_stock": 1.0,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874741,
+              "nominal_1mm_passband_mean_magnitude": 0.8652298632493457,
+              "nominal_1mm_passband_min_magnitude": 0.46508538766214724,
+              "nominal_1mm_passband_rms_error_from_one": 0.19294337040494564,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.7667999999999617,
+                0.7667999999999617
+              ],
+              "neighbor_band_mean_magnitude": 5.243929636386296e-05,
+              "neighbor_band_peak_magnitude": 0.00015675309296559769,
+              "central_fwhm_hz": 2146.8482155774627,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.007909960365006
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999993,
+              "nominal_1mm_passband_mean_magnitude": 0.786518100872474,
+              "nominal_1mm_passband_min_magnitude": 0.2373439810014146,
+              "nominal_1mm_passband_rms_error_from_one": 0.3206622444114744,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.7668000000001524,
+                0.7668000000001524
+              ],
+              "neighbor_band_mean_magnitude": 8.31507811428031e-05,
+              "neighbor_band_peak_magnitude": 0.0002479423460548636,
+              "central_fwhm_hz": 1762.7307742188855,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8275731334360965
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874722,
+              "nominal_1mm_passband_mean_magnitude": 0.5502787737526593,
+              "nominal_1mm_passband_min_magnitude": 0.029373446590164467,
+              "nominal_1mm_passband_rms_error_from_one": 0.5379668053500218,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.7667999999995347,
+                0.7667999999995347
+              ],
+              "neighbor_band_mean_magnitude": 0.00012151362069153306,
+              "neighbor_band_peak_magnitude": 0.0003623529008389023,
+              "central_fwhm_hz": 1333.7175087869803,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6261584548295682
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "current_paired_1332us",
+      "duration_us": 1332.0,
+      "n": 666,
+      "ex_key": "current_paired_1332us_ex",
+      "ref_key": "current_paired_1332us_ref",
+      "estimated_mul90": 594,
+      "estimated_mul180": 1188,
+      "ex_peakB1_relative_stock": 0.9960918417195896,
+      "ref_peakB1_relative_stock": 0.996580361504641,
+      "ex_energy_relative_stock": 0.9874333942474738,
+      "ref_energy_relative_stock": 1.0004402228391234,
+      "ex_area_dac_samples": 307705,
+      "ref_area_dac_samples": 307705,
+      "ex_peak_abs_dac": 2039,
+      "ref_peak_abs_dac": 2040,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": true,
+      "nominal_bandwidth_hz": 3000.0,
+      "actual_time_bandwidth_product": null,
+      "profile_details": {
+        "excitation": {
+          "candidate": "current_paired_1332us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 3000.0,
+          "actual_time_bandwidth_product": null,
+          "equivalent_bandwidth_hz_for_slr_tbw": null,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": null,
+          "sample_signed_area": 307705,
+          "sample_peak_abs": 2039,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 654426671,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 594,
+          "required_multiplier_unrounded": 594.0,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.9960918417195896,
+          "energy_relative_stock": 0.9874333942474738,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.951056516295153,
+              "nominal_1mm_passband_mean_magnitude": 0.9810202198518706,
+              "nominal_1mm_passband_min_magnitude": 0.951056516295153,
+              "nominal_1mm_passband_rms_error_from_one": 0.025171381956995018,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -1.9606311504613108,
+                -538.0393688495387
+              ],
+              "neighbor_band_mean_magnitude": 0.006254235971872125,
+              "neighbor_band_peak_magnitude": 0.012212707670893745,
+              "central_fwhm_hz": 3048.2492845100933,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.431102950474222
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999954,
+              "nominal_1mm_passband_mean_magnitude": 0.9817302634683904,
+              "nominal_1mm_passband_min_magnitude": 0.9529843868312614,
+              "nominal_1mm_passband_rms_error_from_one": 0.025076530308555323,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                8.147975243286231,
+                -548.1479752432863
+              ],
+              "neighbor_band_mean_magnitude": 0.007828045394976122,
+              "neighbor_band_peak_magnitude": 0.015243438947017273,
+              "central_fwhm_hz": 3049.165151277217,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.4315329348719328
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951494,
+              "nominal_1mm_passband_mean_magnitude": 0.8880052946642191,
+              "nominal_1mm_passband_min_magnitude": 0.7945758962152135,
+              "nominal_1mm_passband_rms_error_from_one": 0.1282521423682552,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                21.236450144729634,
+                -561.2364501447297
+              ],
+              "neighbor_band_mean_magnitude": 0.00941010324615993,
+              "neighbor_band_peak_magnitude": 0.018264000494182968,
+              "central_fwhm_hz": 3050.286951657808,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.4320596017172809
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "current_paired_1332us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 3000.0,
+          "actual_time_bandwidth_product": null,
+          "equivalent_bandwidth_hz_for_slr_tbw": null,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": null,
+          "sample_signed_area": 307705,
+          "sample_peak_abs": 2040,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 663047015,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 1188,
+          "required_multiplier_unrounded": 1188.0,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.996580361504641,
+          "energy_relative_stock": 1.0004402228391234,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874733,
+              "nominal_1mm_passband_mean_magnitude": 0.8652744109358314,
+              "nominal_1mm_passband_min_magnitude": 0.4651977242839544,
+              "nominal_1mm_passband_rms_error_from_one": 0.1928675248681063,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                1.3855904560755987,
+                -1.3855904560755987
+              ],
+              "neighbor_band_mean_magnitude": 5.250045360152716e-05,
+              "neighbor_band_peak_magnitude": 0.00015067157055561781,
+              "central_fwhm_hz": 2146.98440483999,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.0079738989859108
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999986,
+              "nominal_1mm_passband_mean_magnitude": 0.7866481783225702,
+              "nominal_1mm_passband_min_magnitude": 0.23745250361784676,
+              "nominal_1mm_passband_rms_error_from_one": 0.3205181282548696,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.6713718292092583,
+                0.6713718292092583
+              ],
+              "neighbor_band_mean_magnitude": 8.190099082103802e-05,
+              "neighbor_band_peak_magnitude": 0.00023215327837472572,
+              "central_fwhm_hz": 1763.1074739717637,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8277499877801707
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874731,
+              "nominal_1mm_passband_mean_magnitude": 0.5506717283379197,
+              "nominal_1mm_passband_min_magnitude": 0.02979413019551579,
+              "nominal_1mm_passband_rms_error_from_one": 0.5375340559490577,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -11.736006922472896,
+                11.736006922472896
+              ],
+              "neighbor_band_mean_magnitude": 0.00011738342200566407,
+              "neighbor_band_peak_magnitude": 0.00032829928245658443,
+              "central_fwhm_hz": 1334.7303565455823,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6266339702091935
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vendor_5lobe_2000us",
+      "duration_us": 2000.0,
+      "n": 1000,
+      "ex_key": "vendor_5lobe_2000us_ex",
+      "ref_key": "vendor_5lobe_2000us_ref",
+      "estimated_mul90": 502,
+      "estimated_mul180": 1005,
+      "ex_peakB1_relative_stock": 0.845940677896207,
+      "ref_peakB1_relative_stock": 0.845940677896207,
+      "ex_energy_relative_stock": 0.7287245359596006,
+      "ref_energy_relative_stock": 0.7287245359596006,
+      "ex_area_dac_samples": 363743,
+      "ref_area_dac_samples": 363743,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": true,
+      "nominal_bandwidth_hz": 3000.0,
+      "actual_time_bandwidth_product": null,
+      "profile_details": {
+        "excitation": {
+          "candidate": "vendor_5lobe_2000us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 3000.0,
+          "actual_time_bandwidth_product": null,
+          "equivalent_bandwidth_hz_for_slr_tbw": null,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": null,
+          "sample_signed_area": 363743,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 674895845,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 502,
+          "required_multiplier_unrounded": 502.48876267034694,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.845940677896207,
+          "energy_relative_stock": 0.7287245359596006,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951534,
+              "nominal_1mm_passband_mean_magnitude": 0.9236545989433094,
+              "nominal_1mm_passband_min_magnitude": 0.8850044981897556,
+              "nominal_1mm_passband_rms_error_from_one": 0.08039343348884755,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                121.83233571852315,
+                -661.8323357185232
+              ],
+              "neighbor_band_mean_magnitude": 0.003676528090210173,
+              "neighbor_band_peak_magnitude": 0.007783191665080153,
+              "central_fwhm_hz": 2960.7534231030686,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.3900250812690462
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000007,
+              "nominal_1mm_passband_mean_magnitude": 0.9918567789891903,
+              "nominal_1mm_passband_min_magnitude": 0.9764897905505162,
+              "nominal_1mm_passband_rms_error_from_one": 0.011821205003743108,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                128.1623891143289,
+                -668.1623891143289
+              ],
+              "neighbor_band_mean_magnitude": 0.004594626541833059,
+              "neighbor_band_peak_magnitude": 0.009735759953649739,
+              "central_fwhm_hz": 2970.872680170172,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.3947759061831793
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951522,
+              "nominal_1mm_passband_mean_magnitude": 0.9806228121147006,
+              "nominal_1mm_passband_min_magnitude": 0.9510565162951522,
+              "nominal_1mm_passband_rms_error_from_one": 0.02468614753808676,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                137.31766527803393,
+                -677.3176652780339
+              ],
+              "neighbor_band_mean_magnitude": 0.005513652401204935,
+              "neighbor_band_peak_magnitude": 0.011690967649555824,
+              "central_fwhm_hz": 2982.7781166057744,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.4003653129604574
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "vendor_5lobe_2000us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 3000.0,
+          "actual_time_bandwidth_product": null,
+          "equivalent_bandwidth_hz_for_slr_tbw": null,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": null,
+          "sample_signed_area": 363743,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 674895845,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 1005,
+          "required_multiplier_unrounded": 1004.9775253406939,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.845940677896207,
+          "energy_relative_stock": 0.7287245359596006,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874751,
+              "nominal_1mm_passband_mean_magnitude": 0.8103988283507046,
+              "nominal_1mm_passband_min_magnitude": 0.6872337689978059,
+              "nominal_1mm_passband_rms_error_from_one": 0.19563632403231837,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.7667999999999842,
+                0.7667999999999842
+              ],
+              "neighbor_band_mean_magnitude": 1.7475210928035957e-05,
+              "neighbor_band_peak_magnitude": 6.0869277080661085e-05,
+              "central_fwhm_hz": 2396.3252151200454,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.1250353122629322
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999996,
+              "nominal_1mm_passband_mean_magnitude": 0.8989166939844532,
+              "nominal_1mm_passband_min_magnitude": 0.599369234289831,
+              "nominal_1mm_passband_rms_error_from_one": 0.13112032432601217,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.76680000000001,
+                0.76680000000001
+              ],
+              "neighbor_band_mean_magnitude": 2.7182470653019536e-05,
+              "neighbor_band_peak_magnitude": 9.504326590981126e-05,
+              "central_fwhm_hz": 2225.01591731602,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.0446084118854555
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874744,
+              "nominal_1mm_passband_mean_magnitude": 0.8261461794654447,
+              "nominal_1mm_passband_min_magnitude": 0.37220608961681695,
+              "nominal_1mm_passband_rms_error_from_one": 0.22169480957810533,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.7667999999998422,
+                0.7667999999998422
+              ],
+              "neighbor_band_mean_magnitude": 3.88410850118176e-05,
+              "neighbor_band_peak_magnitude": 0.00013643335413805155,
+              "central_fwhm_hz": 2055.4709964692333,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9650098574972926
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw2.60000_1332us",
+      "duration_us": 1332.0,
+      "n": 666,
+      "ex_key": "slr_tbw2.60000_1332us_ex",
+      "ref_key": "slr_tbw2.60000_1332us_ref",
+      "estimated_mul90": 414,
+      "estimated_mul180": 1328,
+      "ex_peakB1_relative_stock": 0.6965465254732229,
+      "ref_peakB1_relative_stock": 1.1182278720218628,
+      "ex_energy_relative_stock": 0.35360976915110887,
+      "ref_energy_relative_stock": 1.0065992905040149,
+      "ex_area_dac_samples": 441758,
+      "ref_area_dac_samples": 275172,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": true,
+      "nominal_bandwidth_hz": 1951.9519519519522,
+      "actual_time_bandwidth_product": 2.6,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw2.60000_1332us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 1951.9519519519522,
+          "actual_time_bandwidth_product": 2.6,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1951.9519519519522,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.9164093671135926,
+          "sample_signed_area": 441758,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 483033414,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 414,
+          "required_multiplier_unrounded": 413.7486361310944,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.6965465254732229,
+          "energy_relative_stock": 0.35360976915110887,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951554,
+              "nominal_1mm_passband_mean_magnitude": 0.7276677681115741,
+              "nominal_1mm_passband_min_magnitude": 0.3081320045131923,
+              "nominal_1mm_passband_rms_error_from_one": 0.3397305541694016,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -9.338697205285406,
+                -530.6613027947146
+              ],
+              "neighbor_band_mean_magnitude": 0.00768561378507233,
+              "neighbor_band_peak_magnitude": 0.011674516994101679,
+              "central_fwhm_hz": 1778.3811592145466,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8349207320256088
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999994,
+              "nominal_1mm_passband_mean_magnitude": 0.8097694968143766,
+              "nominal_1mm_passband_min_magnitude": 0.3602517095211805,
+              "nominal_1mm_passband_rms_error_from_one": 0.2778314682429922,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -6.443899188094781,
+                -533.5561008119053
+              ],
+              "neighbor_band_mean_magnitude": 0.00961350345410584,
+              "neighbor_band_peak_magnitude": 0.014591535436571663,
+              "central_fwhm_hz": 1878.3491410635563,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8818540568373504
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951518,
+              "nominal_1mm_passband_mean_magnitude": 0.8429607191940256,
+              "nominal_1mm_passband_min_magnitude": 0.3978764618605064,
+              "nominal_1mm_passband_rms_error_from_one": 0.24048930488295678,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -3.0079792907224765,
+                -536.9920207092775
+              ],
+              "neighbor_band_mean_magnitude": 0.011544866315047565,
+              "neighbor_band_peak_magnitude": 0.017509175665298877,
+              "central_fwhm_hz": 2004.1393136886663,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.940910475910172
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw2.60000_1332us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 1951.9519519519522,
+          "actual_time_bandwidth_product": 2.6,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1951.9519519519522,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.9164093671135926,
+          "sample_signed_area": 275172,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 533518120,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 1328,
+          "required_multiplier_unrounded": 1328.4547119619729,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 1.1182278720218628,
+          "energy_relative_stock": 1.0065992905040149,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.904508497187474,
+              "nominal_1mm_passband_mean_magnitude": 0.8693450848251684,
+              "nominal_1mm_passband_min_magnitude": 0.5193377922090202,
+              "nominal_1mm_passband_rms_error_from_one": 0.17825665039214444,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                3.980762759740054e-14,
+                -3.980762759740054e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0002588922457670291,
+              "neighbor_band_peak_magnitude": 0.0005483974114281476,
+              "central_fwhm_hz": 2231.2057317646227,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.0475144280585083
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000004,
+              "nominal_1mm_passband_mean_magnitude": 0.8133055408429763,
+              "nominal_1mm_passband_min_magnitude": 0.32473089974451774,
+              "nominal_1mm_passband_rms_error_from_one": 0.2813529368995582,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                1.665053422000153e-13,
+                -1.665053422000153e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.00040430182036792277,
+              "neighbor_band_peak_magnitude": 0.0008357108067520436,
+              "central_fwhm_hz": 1858.2645684081726,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8724246800038369
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874752,
+              "nominal_1mm_passband_mean_magnitude": 0.5837774598693917,
+              "nominal_1mm_passband_min_magnitude": 0.08706054281659359,
+              "nominal_1mm_passband_rms_error_from_one": 0.49612091699055433,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                4.749247997009389e-13,
+                -4.749247997009389e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.0005834680194093023,
+              "neighbor_band_peak_magnitude": 0.0012129871294375705,
+              "central_fwhm_hz": 1415.3524925920758,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6644847383061389
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.2246467991473532e-16,
+            "real_asymmetry_before_symmetrization": 3.442927788691011e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 5.883577620682442e-13,
+            "real_asymmetry_before_symmetrization": 0.0005970955773213526,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw2.83716_1332us",
+      "duration_us": 1332.0,
+      "n": 666,
+      "ex_key": "slr_tbw2.83716_1332us_ex",
+      "ref_key": "slr_tbw2.83716_1332us_ref",
+      "estimated_mul90": 472,
+      "estimated_mul180": 3067,
+      "ex_peakB1_relative_stock": 0.7952389813249806,
+      "ref_peakB1_relative_stock": 2.58185098170834,
+      "ex_energy_relative_stock": 0.39925811089578067,
+      "ref_energy_relative_stock": 1.2151016874258256,
+      "ex_area_dac_samples": 386934,
+      "ref_area_dac_samples": 119180,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": false,
+      "nominal_bandwidth_hz": 2130.0,
+      "actual_time_bandwidth_product": 2.83716,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw2.83716_1332us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 2130.0,
+          "actual_time_bandwidth_product": 2.83716,
+          "equivalent_bandwidth_hz_for_slr_tbw": 2130.0,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 1.0,
+          "sample_signed_area": 386934,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 418419202,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 472,
+          "required_multiplier_unrounded": 472.3719549070384,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.7952389813249806,
+          "energy_relative_stock": 0.39925811089578067,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951538,
+              "nominal_1mm_passband_mean_magnitude": 0.7743934163981481,
+              "nominal_1mm_passband_min_magnitude": 0.4050287722587861,
+              "nominal_1mm_passband_rms_error_from_one": 0.2811944698149049,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -8.516541430714733,
+                -531.4834585692853
+              ],
+              "neighbor_band_mean_magnitude": 0.008507367029852055,
+              "neighbor_band_peak_magnitude": 0.013183888306179222,
+              "central_fwhm_hz": 1979.8910599676763,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9295263192336508
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999998,
+              "nominal_1mm_passband_mean_magnitude": 0.8578926369775347,
+              "nominal_1mm_passband_min_magnitude": 0.4731850962201729,
+              "nominal_1mm_passband_rms_error_from_one": 0.21467968914963317,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -5.153040710364687,
+                -534.8469592896354
+              ],
+              "neighbor_band_mean_magnitude": 0.010640497786542275,
+              "neighbor_band_peak_magnitude": 0.01648100942130724,
+              "central_fwhm_hz": 2081.1664925534474,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9770734706823696
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951552,
+              "nominal_1mm_passband_mean_magnitude": 0.8878810685179304,
+              "nominal_1mm_passband_min_magnitude": 0.5230093298425444,
+              "nominal_1mm_passband_rms_error_from_one": 0.17607972902105565,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -1.1526726079437306,
+                -538.8473273920562
+              ],
+              "neighbor_band_mean_magnitude": 0.012777043180039934,
+              "neighbor_band_peak_magnitude": 0.019777525227528705,
+              "central_fwhm_hz": 2207.3115309051154,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.0362964933826833
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw2.83716_1332us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 2130.0,
+          "actual_time_bandwidth_product": 2.83716,
+          "equivalent_bandwidth_hz_for_slr_tbw": 2130.0,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 1.0,
+          "sample_signed_area": 119180,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 120810160,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 3067,
+          "required_multiplier_unrounded": 3067.238966269508,
+          "within_ppl_multiplier_0_2047": false,
+          "peakB1_relative_stock": 2.58185098170834,
+          "energy_relative_stock": 1.2151016874258256,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874736,
+              "nominal_1mm_passband_mean_magnitude": 0.9097593953715003,
+              "nominal_1mm_passband_min_magnitude": 0.6889864617972729,
+              "nominal_1mm_passband_rms_error_from_one": 0.11351901843171502,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                5.539536448655554e-14,
+                -5.539536448655554e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.000989668089597762,
+              "neighbor_band_peak_magnitude": 0.001942550897663875,
+              "central_fwhm_hz": 2521.016189252409,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.1835756757053562
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999998,
+              "nominal_1mm_passband_mean_magnitude": 0.8684889973326717,
+              "nominal_1mm_passband_min_magnitude": 0.47761158153664757,
+              "nominal_1mm_passband_rms_error_from_one": 0.20406723618197414,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -7.24197936105989e-14,
+                7.24197936105989e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0015691990989480076,
+              "neighbor_band_peak_magnitude": 0.0030137932875929363,
+              "central_fwhm_hz": 2093.2878034171945,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9827642269564293
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874744,
+              "nominal_1mm_passband_mean_magnitude": 0.6412360696283975,
+              "nominal_1mm_passband_min_magnitude": 0.17651998000149188,
+              "nominal_1mm_passband_rms_error_from_one": 0.4270139256486406,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                7.207240067524675e-14,
+                -7.207240067524675e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.00227190537338679,
+              "neighbor_band_peak_magnitude": 0.004591657634300972,
+              "central_fwhm_hz": 1594.4317493680721,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.7485595067455738
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.2246467991473532e-16,
+            "real_asymmetry_before_symmetrization": 2.3208005934448018e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 5.905603124483451e-13,
+            "real_asymmetry_before_symmetrization": 0.00042099863377004064,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw3.55000_1332us",
+      "duration_us": 1332.0,
+      "n": 666,
+      "ex_key": "slr_tbw3.55000_1332us_ex",
+      "ref_key": "slr_tbw3.55000_1332us_ref",
+      "estimated_mul90": 446,
+      "estimated_mul180": 3213,
+      "ex_peakB1_relative_stock": 0.750338951639648,
+      "ref_peakB1_relative_stock": 2.704908665764166,
+      "ex_energy_relative_stock": 0.5876637673029875,
+      "ref_energy_relative_stock": 1.7108821850369957,
+      "ex_area_dac_samples": 410088,
+      "ref_area_dac_samples": 113758,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": false,
+      "nominal_bandwidth_hz": 2665.1651651651655,
+      "actual_time_bandwidth_product": 3.55,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw3.55000_1332us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 2665.1651651651655,
+          "actual_time_bandwidth_product": 3.55,
+          "equivalent_bandwidth_hz_for_slr_tbw": 2665.1651651651655,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 1.2512512512512515,
+          "sample_signed_area": 410088,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 691778580,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 446,
+          "required_multiplier_unrounded": 445.70133727395097,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.750338951639648,
+          "energy_relative_stock": 0.5876637673029875,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951525,
+              "nominal_1mm_passband_mean_magnitude": 0.8946548171765432,
+              "nominal_1mm_passband_min_magnitude": 0.6956929594188299,
+              "nominal_1mm_passband_rms_error_from_one": 0.12722376319536022,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -5.561931870999124,
+                -534.4380681290008
+              ],
+              "neighbor_band_mean_magnitude": 0.007144945251183506,
+              "neighbor_band_peak_magnitude": 0.011299344716546322,
+              "central_fwhm_hz": 2598.5407301041873,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.2199721737578344
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999993,
+              "nominal_1mm_passband_mean_magnitude": 0.9649747246952158,
+              "nominal_1mm_passband_min_magnitude": 0.7918993136002082,
+              "nominal_1mm_passband_rms_error_from_one": 0.06497685324951533,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -0.2983168492631475,
+                -539.7016831507369
+              ],
+              "neighbor_band_mean_magnitude": 0.008932835464825518,
+              "neighbor_band_peak_magnitude": 0.014121267404227984,
+              "central_fwhm_hz": 2673.5792296549052,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.2552015162699086
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951536,
+              "nominal_1mm_passband_mean_magnitude": 0.9639944501732279,
+              "nominal_1mm_passband_min_magnitude": 0.8542482485247084,
+              "nominal_1mm_passband_rms_error_from_one": 0.04708703457983323,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                6.137441801853524,
+                -546.1374418018535
+              ],
+              "neighbor_band_mean_magnitude": 0.010723629002858804,
+              "neighbor_band_peak_magnitude": 0.016941158663904533,
+              "central_fwhm_hz": 2766.9518158337482,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.2990384111895532
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw3.55000_1332us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 2665.1651651651655,
+          "actual_time_bandwidth_product": 3.55,
+          "equivalent_bandwidth_hz_for_slr_tbw": 2665.1651651651655,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 1.2512512512512515,
+          "sample_signed_area": 113758,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 154977294,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 3213,
+          "required_multiplier_unrounded": 3213.431494927829,
+          "within_ppl_multiplier_0_2047": false,
+          "peakB1_relative_stock": 2.704908665764166,
+          "energy_relative_stock": 1.7108821850369957,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874746,
+              "nominal_1mm_passband_mean_magnitude": 0.943895114547192,
+              "nominal_1mm_passband_min_magnitude": 0.9045084971874746,
+              "nominal_1mm_passband_rms_error_from_one": 0.065104336994911,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                4.211346655370146e-14,
+                -4.211346655370146e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0009633855046077924,
+              "neighbor_band_peak_magnitude": 0.0023021064982075568,
+              "central_fwhm_hz": 3246.729538688817,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.5242861683985056
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000013,
+              "nominal_1mm_passband_mean_magnitude": 0.9662472420169965,
+              "nominal_1mm_passband_min_magnitude": 0.8031285788066533,
+              "nominal_1mm_passband_rms_error_from_one": 0.06171507151827619,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -3.7621957767708183e-14,
+                3.7621957767708183e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0016749184353788292,
+              "neighbor_band_peak_magnitude": 0.0033285528981463752,
+              "central_fwhm_hz": 2683.9938533893287,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.2600910109809056
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874745,
+              "nominal_1mm_passband_mean_magnitude": 0.793317788665249,
+              "nominal_1mm_passband_min_magnitude": 0.46000266789515176,
+              "nominal_1mm_passband_rms_error_from_one": 0.2436674972623565,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                1.2445576572045506e-13,
+                -1.2445576572045506e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.0027278719932060484,
+              "neighbor_band_peak_magnitude": 0.006380206959788581,
+              "central_fwhm_hz": 2143.4173958048254,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.0062992468567256
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.1274031184381682e-16,
+            "real_asymmetry_before_symmetrization": 3.608688719984207e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 7.544502338150398e-13,
+            "real_asymmetry_before_symmetrization": 0.00044373282609733687,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw4.00000_1332us",
+      "duration_us": 1332.0,
+      "n": 666,
+      "ex_key": "slr_tbw4.00000_1332us_ex",
+      "ref_key": "slr_tbw4.00000_1332us_ref",
+      "estimated_mul90": 551,
+      "estimated_mul180": 2664,
+      "ex_peakB1_relative_stock": 0.9270736042903197,
+      "ref_peakB1_relative_stock": 2.242649738349635,
+      "ex_energy_relative_stock": 0.8009956053468675,
+      "ref_energy_relative_stock": 1.8876631989603434,
+      "ex_area_dac_samples": 331910,
+      "ref_area_dac_samples": 137206,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": false,
+      "nominal_bandwidth_hz": 3003.0030030030034,
+      "actual_time_bandwidth_product": 4.0,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw4.00000_1332us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 3003.0030030030034,
+          "actual_time_bandwidth_product": 4.0,
+          "equivalent_bandwidth_hz_for_slr_tbw": 3003.0030030030034,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 1.4098605647901425,
+          "sample_signed_area": 331910,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 617667686,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 551,
+          "required_multiplier_unrounded": 550.6817209484499,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.9270736042903197,
+          "energy_relative_stock": 0.8009956053468675,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.951056516295154,
+              "nominal_1mm_passband_mean_magnitude": 0.9557496201448656,
+              "nominal_1mm_passband_min_magnitude": 0.8703361958490266,
+              "nominal_1mm_passband_rms_error_from_one": 0.05028994314031056,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -2.867311208897656,
+                -537.1326887911023
+              ],
+              "neighbor_band_mean_magnitude": 0.005764599742419337,
+              "neighbor_band_peak_magnitude": 0.009125718691908579,
+              "central_fwhm_hz": 2967.395667203539,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.3931435057293609
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999969,
+              "nominal_1mm_passband_mean_magnitude": 0.9943427127734515,
+              "nominal_1mm_passband_min_magnitude": 0.9496449736302801,
+              "nominal_1mm_passband_rms_error_from_one": 0.011114831694991674,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                4.5354728302901055,
+                -544.5354728302901
+              ],
+              "neighbor_band_mean_magnitude": 0.0072054012109524545,
+              "neighbor_band_peak_magnitude": 0.011405426956654913,
+              "central_fwhm_hz": 3008.9117892169133,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.412634642824842
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951509,
+              "nominal_1mm_passband_mean_magnitude": 0.9461159219737111,
+              "nominal_1mm_passband_min_magnitude": 0.9092259787788697,
+              "nominal_1mm_passband_rms_error_from_one": 0.06141662911787286,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                13.975975058409896,
+                -553.9759750584099
+              ],
+              "neighbor_band_mean_magnitude": 0.00864639016893614,
+              "neighbor_band_peak_magnitude": 0.013687057897282388,
+              "central_fwhm_hz": 3061.4413908909514,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.437296427648334
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw4.00000_1332us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 666,
+          "dwell_us": 2.0,
+          "duration_us": 1332.0,
+          "nominal_bandwidth_hz": 3003.0030030030034,
+          "actual_time_bandwidth_product": 4.0,
+          "equivalent_bandwidth_hz_for_slr_tbw": 3003.0030030030034,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 1.4098605647901425,
+          "sample_signed_area": 137206,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 248745246,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 2664,
+          "required_multiplier_unrounded": 2664.2678891593664,
+          "within_ppl_multiplier_0_2047": false,
+          "peakB1_relative_stock": 2.242649738349635,
+          "energy_relative_stock": 1.8876631989603434,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874728,
+              "nominal_1mm_passband_mean_magnitude": 0.9173187230200516,
+              "nominal_1mm_passband_min_magnitude": 0.8906781758058571,
+              "nominal_1mm_passband_rms_error_from_one": 0.08813672069540553,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                1.8495702573139053e-14,
+                -1.8495702573139053e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0008966031146535258,
+              "neighbor_band_peak_magnitude": 0.0035192900311177833,
+              "central_fwhm_hz": 3664.735366546674,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.7205330359374056
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999996,
+              "nominal_1mm_passband_mean_magnitude": 0.9921973187866403,
+              "nominal_1mm_passband_min_magnitude": 0.9340797696878953,
+              "nominal_1mm_passband_rms_error_from_one": 0.016613916440242175,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                7.831532171829764e-14,
+                -7.831532171829764e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0012463528431846047,
+              "neighbor_band_peak_magnitude": 0.0027182640044298156,
+              "central_fwhm_hz": 3063.1376881284605,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.4380928113279157
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874726,
+              "nominal_1mm_passband_mean_magnitude": 0.879285060072854,
+              "nominal_1mm_passband_min_magnitude": 0.6829121030190468,
+              "nominal_1mm_passband_rms_error_from_one": 0.1354870856530553,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                1.1643353029631434e-14,
+                -1.1643353029631434e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.00222358188832898,
+              "neighbor_band_peak_magnitude": 0.00629387402165188,
+              "central_fwhm_hz": 2533.5320015539983,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.1894516439220648
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.083657945362282e-16,
+            "real_asymmetry_before_symmetrization": 4.457184063123562e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 6.589950848034214e-15,
+            "real_asymmetry_before_symmetrization": 0.0006346981497690597,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw2.60000_2000us",
+      "duration_us": 2000.0,
+      "n": 1000,
+      "ex_key": "slr_tbw2.60000_2000us_ex",
+      "ref_key": "slr_tbw2.60000_2000us_ref",
+      "estimated_mul90": 414,
+      "estimated_mul180": 1381,
+      "ex_peakB1_relative_stock": 0.6969188398313108,
+      "ref_peakB1_relative_stock": 1.162827169731462,
+      "ex_energy_relative_stock": 0.23760792384088392,
+      "ref_energy_relative_stock": 0.6839343613461701,
+      "ex_area_dac_samples": 441522,
+      "ref_area_dac_samples": 264618,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": true,
+      "nominal_bandwidth_hz": 1300.0,
+      "actual_time_bandwidth_product": 2.6,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw2.60000_2000us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 1300.0,
+          "actual_time_bandwidth_product": 2.6,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1300.0,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.6103286384976526,
+          "sample_signed_area": 441522,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 324227382,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 414,
+          "required_multiplier_unrounded": 413.9697908597986,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.6969188398313108,
+          "energy_relative_stock": 0.23760792384088392,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951532,
+              "nominal_1mm_passband_mean_magnitude": 0.5259748491673147,
+              "nominal_1mm_passband_min_magnitude": 0.011361711254173625,
+              "nominal_1mm_passband_rms_error_from_one": 0.5795095890554068,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                116.42558161981499,
+                -656.4255816198149
+              ],
+              "neighbor_band_mean_magnitude": 0.007663798768653903,
+              "neighbor_band_peak_magnitude": 0.011711524739278735,
+              "central_fwhm_hz": 1184.6162323490128,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.5561578555629167
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000027,
+              "nominal_1mm_passband_mean_magnitude": 0.5863305610874537,
+              "nominal_1mm_passband_min_magnitude": 0.007953990483125421,
+              "nominal_1mm_passband_rms_error_from_one": 0.5491414755579452,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                118.09515666475093,
+                -658.0951566647509
+              ],
+              "neighbor_band_mean_magnitude": 0.009581321450111929,
+              "neighbor_band_peak_magnitude": 0.014641017622972468,
+              "central_fwhm_hz": 1251.1902821717524,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.5874132780149073
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951508,
+              "nominal_1mm_passband_mean_magnitude": 0.6113024329680722,
+              "nominal_1mm_passband_min_magnitude": 0.000778804270083065,
+              "nominal_1mm_passband_rms_error_from_one": 0.5335948231830306,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                120.10616417816041,
+                -660.1061641781604
+              ],
+              "neighbor_band_mean_magnitude": 0.011499516349722754,
+              "neighbor_band_peak_magnitude": 0.01757093419604842,
+              "central_fwhm_hz": 1334.9660942895036,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6267446452063398
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw2.60000_2000us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 1300.0,
+          "actual_time_bandwidth_product": 2.6,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1300.0,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.6103286384976526,
+          "sample_signed_area": 264618,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 335225666,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 1381,
+          "required_multiplier_unrounded": 1381.4386776409767,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 1.162827169731462,
+          "energy_relative_stock": 0.6839343613461701,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874741,
+              "nominal_1mm_passband_mean_magnitude": 0.6555803368977978,
+              "nominal_1mm_passband_min_magnitude": 0.043344848332592084,
+              "nominal_1mm_passband_rms_error_from_one": 0.4769075844208427,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -2.054581674796526e-12,
+                2.054581674796526e-12
+              ],
+              "neighbor_band_mean_magnitude": 0.00025591725279968584,
+              "neighbor_band_peak_magnitude": 0.0005366432840626656,
+              "central_fwhm_hz": 1488.4598079327798,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6988074215646853
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999991,
+              "nominal_1mm_passband_mean_magnitude": 0.5762455304561088,
+              "nominal_1mm_passband_min_magnitude": 0.0032196633846273692,
+              "nominal_1mm_passband_rms_error_from_one": 0.568947402026883,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -3.951412680778269e-12,
+                3.951412680778269e-12
+              ],
+              "neighbor_band_mean_magnitude": 0.0004015936043834853,
+              "neighbor_band_peak_magnitude": 0.000839320489470996,
+              "central_fwhm_hz": 1236.859732335683,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.5806853203453911
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874702,
+              "nominal_1mm_passband_mean_magnitude": 0.39355318185816834,
+              "nominal_1mm_passband_min_magnitude": 4.550009082712747e-06,
+              "nominal_1mm_passband_rms_error_from_one": 0.6981902856794493,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                6.095420164001705e-13,
+                -6.095420164001705e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.0005815265020801779,
+              "neighbor_band_peak_magnitude": 0.0012089570472674782,
+              "central_fwhm_hz": 939.0273527708018,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.440857912098968
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.2246467991473532e-16,
+            "real_asymmetry_before_symmetrization": 1.8820336925220282e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 5.48964652970521e-13,
+            "real_asymmetry_before_symmetrization": 0.0006912999526956318,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw2.83716_2000us",
+      "duration_us": 2000.0,
+      "n": 1000,
+      "ex_key": "slr_tbw2.83716_2000us_ex",
+      "ref_key": "slr_tbw2.83716_2000us_ref",
+      "estimated_mul90": 471,
+      "estimated_mul180": 3082,
+      "ex_peakB1_relative_stock": 0.7927272258862326,
+      "ref_peakB1_relative_stock": 2.594214750615452,
+      "ex_energy_relative_stock": 0.26859751538335386,
+      "ref_energy_relative_stock": 0.8482250037203389,
+      "ex_area_dac_samples": 388160,
+      "ref_area_dac_samples": 118612,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": false,
+      "nominal_bandwidth_hz": 1418.58,
+      "actual_time_bandwidth_product": 2.83716,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw2.83716_2000us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 1418.58,
+          "actual_time_bandwidth_product": 2.83716,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1418.58,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.6659999999999999,
+          "sample_signed_area": 388160,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 283274592,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 471,
+          "required_multiplier_unrounded": 470.8799721764221,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.7927272258862326,
+          "energy_relative_stock": 0.26859751538335386,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951523,
+              "nominal_1mm_passband_mean_magnitude": 0.5791632231149842,
+              "nominal_1mm_passband_min_magnitude": 0.03900597426641003,
+              "nominal_1mm_passband_rms_error_from_one": 0.5251486234585356,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                116.91819129309539,
+                -656.9181912930953
+              ],
+              "neighbor_band_mean_magnitude": 0.008609365848902208,
+              "neighbor_band_peak_magnitude": 0.013190275755169555,
+              "central_fwhm_hz": 1318.842532952749,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6191748980998821
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999981,
+              "nominal_1mm_passband_mean_magnitude": 0.6440823718231687,
+              "nominal_1mm_passband_min_magnitude": 0.03882006221131849,
+              "nominal_1mm_passband_rms_error_from_one": 0.4904971814781837,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                118.84528008744495,
+                -658.845280087445
+              ],
+              "neighbor_band_mean_magnitude": 0.010762970603275005,
+              "neighbor_band_peak_magnitude": 0.016486353082081517,
+              "central_fwhm_hz": 1386.2618312154036,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6508271508053538
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951521,
+              "nominal_1mm_passband_mean_magnitude": 0.6694948245841396,
+              "nominal_1mm_passband_min_magnitude": 0.0326134727019933,
+              "nominal_1mm_passband_rms_error_from_one": 0.47289549225024824,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                121.15322066975432,
+                -661.1532206697543
+              ],
+              "neighbor_band_mean_magnitude": 0.012917504208189101,
+              "neighbor_band_peak_magnitude": 0.019780665090540984,
+              "central_fwhm_hz": 1470.2272464129487,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.690247533527206
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw2.83716_2000us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 1418.58,
+          "actual_time_bandwidth_product": 2.83716,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1418.58,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.6659999999999999,
+          "sample_signed_area": 118612,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 83531908,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 3082,
+          "required_multiplier_unrounded": 3081.927123731157,
+          "within_ppl_multiplier_0_2047": false,
+          "peakB1_relative_stock": 2.594214750615452,
+          "energy_relative_stock": 0.8482250037203389,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874731,
+              "nominal_1mm_passband_mean_magnitude": 0.7327288309415699,
+              "nominal_1mm_passband_min_magnitude": 0.11919132945294925,
+              "nominal_1mm_passband_rms_error_from_one": 0.38524359845203093,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -3.4689780748982687e-13,
+                3.4689780748982687e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.001005931497436258,
+              "neighbor_band_peak_magnitude": 0.0019166968281211783,
+              "central_fwhm_hz": 1682.9746839827874,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.7901289596163321
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000007,
+              "nominal_1mm_passband_mean_magnitude": 0.64442297851227,
+              "nominal_1mm_passband_min_magnitude": 0.024537027183249016,
+              "nominal_1mm_passband_rms_error_from_one": 0.4981971667149986,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -1.328632243895338e-12,
+                1.328632243895338e-12
+              ],
+              "neighbor_band_mean_magnitude": 0.001566655472954108,
+              "neighbor_band_peak_magnitude": 0.0029928920473693,
+              "central_fwhm_hz": 1392.4536431304455,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6537341047560777
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874746,
+              "nominal_1mm_passband_mean_magnitude": 0.4386368171809404,
+              "nominal_1mm_passband_min_magnitude": 6.376977193189859e-06,
+              "nominal_1mm_passband_rms_error_from_one": 0.6569428499424685,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -3.5616435259348613e-12,
+                3.5616435259348613e-12
+              ],
+              "neighbor_band_mean_magnitude": 0.002245366617498465,
+              "neighbor_band_peak_magnitude": 0.004307208721826161,
+              "central_fwhm_hz": 1055.4598739243222,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.49552106757010433
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.2246467991473532e-16,
+            "real_asymmetry_before_symmetrization": 4.470698758082977e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 3.006840573753897e-13,
+            "real_asymmetry_before_symmetrization": 0.00042444203524376507,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw3.55000_2000us",
+      "duration_us": 2000.0,
+      "n": 1000,
+      "ex_key": "slr_tbw3.55000_2000us_ex",
+      "ref_key": "slr_tbw3.55000_2000us_ref",
+      "estimated_mul90": 406,
+      "estimated_mul180": 3194,
+      "ex_peakB1_relative_stock": 0.6842389660754631,
+      "ref_peakB1_relative_stock": 2.6886949075530393,
+      "ex_energy_relative_stock": 0.3933389319774862,
+      "ref_energy_relative_stock": 1.1698817286770946,
+      "ex_area_dac_samples": 449704,
+      "ref_area_dac_samples": 114444,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": false,
+      "nominal_bandwidth_hz": 1774.9999999999998,
+      "actual_time_bandwidth_product": 3.55,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw3.55000_2000us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 1774.9999999999998,
+          "actual_time_bandwidth_product": 3.55,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1774.9999999999998,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.8333333333333333,
+          "sample_signed_area": 449704,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 556806772,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 406,
+          "required_multiplier_unrounded": 406.437945848825,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.6842389660754631,
+          "energy_relative_stock": 0.3933389319774862,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951531,
+              "nominal_1mm_passband_mean_magnitude": 0.741915725657399,
+              "nominal_1mm_passband_min_magnitude": 0.1953920777281254,
+              "nominal_1mm_passband_rms_error_from_one": 0.35211775307172505,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                119.34799849488714,
+                -659.3479984948871
+              ],
+              "neighbor_band_mean_magnitude": 0.007266036537021437,
+              "neighbor_band_peak_magnitude": 0.011294018087708158,
+              "central_fwhm_hz": 1730.5815878853157,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8124796187255003
+            },
+            "1.0": {
+              "on_axis_magnitude": 0.9999999999999963,
+              "nominal_1mm_passband_mean_magnitude": 0.8089053977825286,
+              "nominal_1mm_passband_min_magnitude": 0.2147506135267505,
+              "nominal_1mm_passband_rms_error_from_one": 0.31164125740791937,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                122.51645857865542,
+                -662.5164585786553
+              ],
+              "neighbor_band_mean_magnitude": 0.009087915717137076,
+              "neighbor_band_peak_magnitude": 0.014117958725900437,
+              "central_fwhm_hz": 1780.5389351155218,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.835933772354705
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951524,
+              "nominal_1mm_passband_mean_magnitude": 0.8199794416725297,
+              "nominal_1mm_passband_min_magnitude": 0.2166653188909017,
+              "nominal_1mm_passband_rms_error_from_one": 0.2945583546873826,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                126.22039899593786,
+                -666.2203989959379
+              ],
+              "neighbor_band_mean_magnitude": 0.010912362044156599,
+              "neighbor_band_peak_magnitude": 0.016940953912145434,
+              "central_fwhm_hz": 1842.7134813360256,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8651237001577585
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw3.55000_2000us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 1774.9999999999998,
+          "actual_time_bandwidth_product": 3.55,
+          "equivalent_bandwidth_hz_for_slr_tbw": 1774.9999999999998,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.8333333333333333,
+          "sample_signed_area": 114444,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 107253652,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 3194,
+          "required_multiplier_unrounded": 3194.1695501730105,
+          "within_ppl_multiplier_0_2047": false,
+          "peakB1_relative_stock": 2.6886949075530393,
+          "energy_relative_stock": 1.1698817286770946,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.904508497187474,
+              "nominal_1mm_passband_mean_magnitude": 0.8868175703926617,
+              "nominal_1mm_passband_min_magnitude": 0.4833614736554706,
+              "nominal_1mm_passband_rms_error_from_one": 0.16619917724482783,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -2.6320299443066878e-14,
+                2.6320299443066878e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0010449683045909393,
+              "neighbor_band_peak_magnitude": 0.0020483452810931557,
+              "central_fwhm_hz": 2162.005362767861,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.0150259919097937
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0,
+              "nominal_1mm_passband_mean_magnitude": 0.8103602625782895,
+              "nominal_1mm_passband_min_magnitude": 0.19540342260149557,
+              "nominal_1mm_passband_rms_error_from_one": 0.3121459683151781,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -1.3021490162738527e-13,
+                1.3021490162738527e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.001629910809352075,
+              "neighbor_band_peak_magnitude": 0.003122232244813228,
+              "central_fwhm_hz": 1786.9341520471796,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.8389362216183942
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874751,
+              "nominal_1mm_passband_mean_magnitude": 0.5881869153896708,
+              "nominal_1mm_passband_min_magnitude": 0.004467717329248,
+              "nominal_1mm_passband_rms_error_from_one": 0.5205015006672674,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                9.254661343130504e-12,
+                -9.254661343130504e-12
+              ],
+              "neighbor_band_mean_magnitude": 0.0023438091129130917,
+              "neighbor_band_peak_magnitude": 0.00455189478230722,
+              "central_fwhm_hz": 1426.965507106935,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.6699368577966831
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.2246467991473532e-16,
+            "real_asymmetry_before_symmetrization": 5.937442106764331e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 3.785557797280487e-13,
+            "real_asymmetry_before_symmetrization": 0.0003959742650874883,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    },
+    {
+      "id": "slr_tbw4.00000_2000us",
+      "duration_us": 2000.0,
+      "n": 1000,
+      "ex_key": "slr_tbw4.00000_2000us_ex",
+      "ref_key": "slr_tbw4.00000_2000us_ref",
+      "estimated_mul90": 367,
+      "estimated_mul180": 2757,
+      "ex_peakB1_relative_stock": 0.6178120532630869,
+      "ref_peakB1_relative_stock": 2.3207255449128894,
+      "ex_energy_relative_stock": 0.5353387346884318,
+      "ref_energy_relative_stock": 1.289555514462384,
+      "ex_area_dac_samples": 498056,
+      "ref_area_dac_samples": 132590,
+      "ex_peak_abs_dac": 2047,
+      "ref_peak_abs_dac": 2047,
+      "ex_within_multiplier_bound": true,
+      "ref_within_multiplier_bound": false,
+      "nominal_bandwidth_hz": 2000.0,
+      "actual_time_bandwidth_product": 4.0,
+      "profile_details": {
+        "excitation": {
+          "candidate": "slr_tbw4.00000_2000us",
+          "role": "ex",
+          "intended_flip_deg": 90.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 2000.0,
+          "actual_time_bandwidth_product": 4.0,
+          "equivalent_bandwidth_hz_for_slr_tbw": 2000.0,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.9389671361502347,
+          "sample_signed_area": 498056,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 929542164,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 367,
+          "required_multiplier_unrounded": 366.9803596382736,
+          "within_ppl_multiplier_0_2047": true,
+          "peakB1_relative_stock": 0.6178120532630869,
+          "energy_relative_stock": 0.5353387346884318,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9510565162951571,
+              "nominal_1mm_passband_mean_magnitude": 0.8456788659653921,
+              "nominal_1mm_passband_min_magnitude": 0.34817693904303204,
+              "nominal_1mm_passband_rms_error_from_one": 0.238254680049667,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                122.33233184201825,
+                -662.3323318420182
+              ],
+              "neighbor_band_mean_magnitude": 0.005794493494170065,
+              "neighbor_band_peak_magnitude": 0.009095578320147117,
+              "central_fwhm_hz": 1976.4717071833388,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9279209892879525
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000002,
+              "nominal_1mm_passband_mean_magnitude": 0.8937629707533956,
+              "nominal_1mm_passband_min_magnitude": 0.37911901578677076,
+              "nominal_1mm_passband_rms_error_from_one": 0.20420099675109796,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                126.99325455331329,
+                -666.9932545533132
+              ],
+              "neighbor_band_mean_magnitude": 0.007249896231220373,
+              "neighbor_band_peak_magnitude": 0.011366039739907215,
+              "central_fwhm_hz": 2003.9776281507266,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9408345672069138
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9510565162951561,
+              "nominal_1mm_passband_mean_magnitude": 0.8713710555182266,
+              "nominal_1mm_passband_min_magnitude": 0.3788552463227541,
+              "nominal_1mm_passband_rms_error_from_one": 0.2000165348798642,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                132.31530987103736,
+                -672.3153098710374
+              ],
+              "neighbor_band_mean_magnitude": 0.008709224494485862,
+              "neighbor_band_peak_magnitude": 0.01364309715687299,
+              "central_fwhm_hz": 2038.7929535856422,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9571797904157945
+            }
+          }
+        },
+        "refocusing": {
+          "candidate": "slr_tbw4.00000_2000us",
+          "role": "ref",
+          "intended_flip_deg": 180.0,
+          "sample_count": 1000,
+          "dwell_us": 2.0,
+          "duration_us": 2000.0,
+          "nominal_bandwidth_hz": 2000.0,
+          "actual_time_bandwidth_product": 4.0,
+          "equivalent_bandwidth_hz_for_slr_tbw": 2000.0,
+          "gradient_bandwidth_hz_per_mm": 2130.0,
+          "equivalent_width_mm_from_slr_bw": 0.9389671361502347,
+          "sample_signed_area": 132590,
+          "sample_peak_abs": 2047,
+          "fits_documented_signed_dac_range": true,
+          "energy_dac2_samples": 158688574,
+          "stock_signed_area_reference": 307705,
+          "stock_rfcal_reference": 594.0,
+          "required_integer_ppl_multiplier_estimate": 2757,
+          "required_multiplier_unrounded": 2757.0219473565126,
+          "within_ppl_multiplier_0_2047": false,
+          "peakB1_relative_stock": 2.3207255449128894,
+          "energy_relative_stock": 1.289555514462384,
+          "multiplier_note": "Software/source parameter bound only; installed RF peak-B1/power headroom is unknown.",
+          "profile_calibration": "Each isolated pulse is independently signed-area-normalized by the Bloch rotation routine to its intended flip at B1=1, df=0; multiplier feasibility is reported separately.",
+          "profiles_by_b1": {
+            "0.8": {
+              "on_axis_magnitude": 0.9045084971874752,
+              "nominal_1mm_passband_mean_magnitude": 0.9196810047245342,
+              "nominal_1mm_passband_min_magnitude": 0.7450889057682549,
+              "nominal_1mm_passband_rms_error_from_one": 0.09553217373935415,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                1.8141938890208428e-14,
+                -1.8141938890208428e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.0008423959075073332,
+              "neighbor_band_peak_magnitude": 0.0018458107054171724,
+              "central_fwhm_hz": 2444.395155206531,
+              "central_fwhm_mm_at_2130_hz_per_mm": 1.1476033592518924
+            },
+            "1.0": {
+              "on_axis_magnitude": 1.0000000000000004,
+              "nominal_1mm_passband_mean_magnitude": 0.8972322929092844,
+              "nominal_1mm_passband_min_magnitude": 0.41624020203584666,
+              "nominal_1mm_passband_rms_error_from_one": 0.1921405433621958,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -1.604641934730316e-13,
+                1.604641934730316e-13
+              ],
+              "neighbor_band_mean_magnitude": 0.0012945984034602365,
+              "neighbor_band_peak_magnitude": 0.002687779288777281,
+              "central_fwhm_hz": 2041.1918619019436,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.9583060384516168
+            },
+            "1.2": {
+              "on_axis_magnitude": 0.9045084971874738,
+              "nominal_1mm_passband_mean_magnitude": 0.7093668297530029,
+              "nominal_1mm_passband_min_magnitude": 0.08829501147576477,
+              "nominal_1mm_passband_rms_error_from_one": 0.3949853473346102,
+              "nominal_1mm_phase_range_deg_unwrapped": [
+                -3.6021906881302307e-14,
+                3.6021906881302307e-14
+              ],
+              "neighbor_band_mean_magnitude": 0.001840979460785836,
+              "neighbor_band_peak_magnitude": 0.003998757190087854,
+              "central_fwhm_hz": 1688.1627550310957,
+              "central_fwhm_mm_at_2130_hz_per_mm": 0.7925646737235191
+            }
+          }
+        },
+        "slr_construction": {
+          "ex": {
+            "complex_imag_over_peak_before_real_projection": 1.1001828306754096e-16,
+            "real_asymmetry_before_symmetrization": 4.953734194114415e-15,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          },
+          "ref": {
+            "complex_imag_over_peak_before_real_projection": 7.892596907849596e-15,
+            "real_asymmetry_before_symmetrization": 0.00042934131380602616,
+            "quantization": "real projection, symmetric average, peak-normalized, nearest integer; independent signed-area calibration used for profile only"
+          }
+        }
+      }
+    }
+  ],
+  "arrays_npz": {
+    "stock_3lobe_1332us_ex": {
+      "count": 666,
+      "min": -445,
+      "max": 2047,
+      "sum": 307705
+    },
+    "stock_3lobe_1332us_ref": {
+      "count": 666,
+      "min": -445,
+      "max": 2047,
+      "sum": 307705
+    },
+    "current_paired_1332us_ex": {
+      "count": 666,
+      "min": -419,
+      "max": 2039,
+      "sum": 307705
+    },
+    "current_paired_1332us_ref": {
+      "count": 666,
+      "min": -463,
+      "max": 2040,
+      "sum": 307705
+    },
+    "vendor_5lobe_2000us_ex": {
+      "count": 1000,
+      "min": -445,
+      "max": 2047,
+      "sum": 363743
+    },
+    "vendor_5lobe_2000us_ref": {
+      "count": 1000,
+      "min": -445,
+      "max": 2047,
+      "sum": 363743
+    },
+    "slr_tbw2.60000_1332us_ex": {
+      "count": 666,
+      "min": -2047,
+      "max": 1458,
+      "sum": 441758
+    },
+    "slr_tbw2.60000_1332us_ref": {
+      "count": 666,
+      "min": -1058,
+      "max": 2047,
+      "sum": 275172
+    },
+    "slr_tbw2.83716_1332us_ex": {
+      "count": 666,
+      "min": -2047,
+      "max": 1418,
+      "sum": 386934
+    },
+    "slr_tbw2.83716_1332us_ref": {
+      "count": 666,
+      "min": -132,
+      "max": 2047,
+      "sum": 119180
+    },
+    "slr_tbw3.55000_1332us_ex": {
+      "count": 666,
+      "min": -1884,
+      "max": 2047,
+      "sum": 410088
+    },
+    "slr_tbw3.55000_1332us_ref": {
+      "count": 666,
+      "min": -212,
+      "max": 2047,
+      "sum": 113758
+    },
+    "slr_tbw4.00000_1332us_ex": {
+      "count": 666,
+      "min": -1240,
+      "max": 2047,
+      "sum": 331910
+    },
+    "slr_tbw4.00000_1332us_ref": {
+      "count": 666,
+      "min": -2047,
+      "max": 1793,
+      "sum": 137206
+    },
+    "slr_tbw2.60000_2000us_ex": {
+      "count": 1000,
+      "min": -2047,
+      "max": 971,
+      "sum": 441522
+    },
+    "slr_tbw2.60000_2000us_ref": {
+      "count": 1000,
+      "min": -717,
+      "max": 2047,
+      "sum": 264618
+    },
+    "slr_tbw2.83716_2000us_ex": {
+      "count": 1000,
+      "min": -2047,
+      "max": 947,
+      "sum": 388160
+    },
+    "slr_tbw2.83716_2000us_ref": {
+      "count": 1000,
+      "min": -89,
+      "max": 2047,
+      "sum": 118612
+    },
+    "slr_tbw3.55000_2000us_ex": {
+      "count": 1000,
+      "min": -2047,
+      "max": 1495,
+      "sum": 449704
+    },
+    "slr_tbw3.55000_2000us_ref": {
+      "count": 1000,
+      "min": -142,
+      "max": 2047,
+      "sum": 114444
+    },
+    "slr_tbw4.00000_2000us_ex": {
+      "count": 1000,
+      "min": -1839,
+      "max": 2047,
+      "sum": 498056
+    },
+    "slr_tbw4.00000_2000us_ref": {
+      "count": 1000,
+      "min": -2047,
+      "max": 1159,
+      "sum": 132590
+    }
+  },
+  "output_npz_sha256": "e6c22abc7720936b92add5ef6adad64608a095b88fd0b90062eb8adc463fcb11",
+  "limitations": [
+    "Profiles are isolated pulses; they do not predict a full CPMG/non-CPMG echo train.",
+    "The vendor 5-lobe candidate is the existing 1000-point, 2-us RFstd44 frame and therefore lasts 2000 us; fitting it into the current 1332-us timing would require a separate design and remapping.",
+    "No neighboring-slice history, inter-pulse gradients, relaxation, transmit-chain response, SAR, or physical amplifier calibration is included.",
+    "A multiplier above 2047 is marked infeasible under the documented PPL multiplier parameter range, but peak-B1 hardware capacity remains unknown."
+  ],
+  "figure": "docs/rf_simulations_2026-10-17/profiles.png",
+  "figure_sha256": "4ca2ca2fcb7592dfa06520ce6db0761e8861858387cf7db5f15b66e07eb0e05d"
+}

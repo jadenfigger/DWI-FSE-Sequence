@@ -1,0 +1,81 @@
+/************************************************************************
+
+Description, etc.
+DSP_ROUTINE "c:\smis\dsp" ;
+SPECTRAL_WIDTH 1000, 400000, 50000, sample_period ;
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+NO_SAMPLES 1, 32767, 256, no_samples ;
+************************************************************************/
+
+/* PARAMLIST
+SPECTRAL_WIDTH 1000, 400000, 400000, sample_period ;
+OBSERVE_FREQUENCY "1H", -25000000, 25000000, 0, MHz, kHz, Hz, rx1MHz ;
+NO_SAMPLES 256, 256, 256, no_samples ;
+NO_AVERAGES 256, 256, 256, no_averages ;
+DATA_TYPE 0x13;
+DSP_ROUTINE "c:\smis\dsp" ;
+END
+*/
+
+#include "stdfn_15.pph"
+#include "var_15.pph"
+
+void systemout(int eightbit);
+void SELECTUSERIN();
+void SELECTSYSTEMIN();
+main(){
+	common int usein, sysin;
+	int errorstate, completed_av;
+	
+	completed_av = 0;
+	averages_loop:
+		errorstate = 0;
+		
+		frequency_buffer(0);
+		frequency(MHz, kHz, Hz, rx1MHz);
+		
+		hostrequest();
+		
+		SelectUserIn();
+		
+		userout(completed_av);
+		systemout(completed_av);
+		SelectSystemIn();
+		sysin = input(255);
+		SelectUserIn();
+		usein = input(255);
+		
+		printf("User port: %d, System port: %d \n",usein, sysin);
+		
+		if(usein!=sysin){
+			printf("Port error!\n");
+			errorstate = errorstate + 1;
+		}
+		if(usein!=completed_av){
+			printf("Probable user port error!\n");
+			printf("Bit mask = %d\n", completed_av);
+			errorstate = errorstate + 1;
+		}
+		if(sysin!=completed_av){
+			printf("Probable system port error!\n");
+			printf("Bit mask = %d\n", completed_av);
+			errorstate = errorstate + 1;
+		}
+		/*if(errorstate>0){*/
+			/*goto end;*/
+		/*}*/
+
+		acquire(sample_period, no_samples);
+		
+		delay(20,ms);
+		
+		completed_av=completed_av+1;
+	if(completed_av < no_averages){
+		goto averages_loop;
+	}
+	else {
+		printf("Success - the system and user ports \nare working correctly.");
+	}
+goto end;
+end:
+}

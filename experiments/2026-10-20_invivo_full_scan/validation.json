@@ -1,0 +1,442 @@
+{
+  "scope": "all-row source preflight plus one sampled complete 7-slice volume",
+  "source_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+  "vendor_console_acceptance": "NOT_PERFORMED",
+  "image_quality_at_offsets": "NOT_MEASURED",
+  "files": [
+    {
+      "ppr": "FSE-DWI_10-20-2026_v184_full_D15-45_d5_N24_7sl_pitch2p0/FSE-DWI_10-20-2026_v184_full_D15-45_d5_N24_7sl_pitch2p0.ppr",
+      "sha256": "779e96e9e653d15770299456674637cf1ed97956aae558df48969dc1a4338d91",
+      "checks": {
+        "manifest_hash": true,
+        "latin1_CRLF": true,
+        "full_console_record_order": true,
+        "acquisition_array_sizes": true,
+        "counts": true,
+        "five_arrays_tail_zero": true,
+        "global_small_delta5": true,
+        "timing": true,
+        "matrix": true,
+        "nav1_one_average": true,
+        "geometry": true,
+        "orientation_array_sizes": true,
+        "phase_controls": true,
+        "FOV40": true,
+        "PPL_direction_norms": true,
+        "all_shell_counts": true,
+        "b0_spacing": true,
+        "full_requested_grid": true,
+        "tensor_design_rank6": true,
+        "recon_timing": true,
+        "recon_correction_off": true,
+        "128_PE_permutation": true,
+        "all_rows_actual_PPL_preflight": true,
+        "PPL_unsigned_Deltas_unwrapped": true,
+        "PPL_small_delta5_each_row": true,
+        "preflight_no_abort_message": true
+      },
+      "preflight_rows": 400,
+      "preflight_messages": [],
+      "preflight_flags": {
+        "counts": {
+          "narrowing": 200,
+          "assumption": 401
+        },
+        "first_examples": [
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 45000 narrowed to int -20536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 45000 narrowed to int -20536",
+            "where": null
+          }
+        ]
+      }
+    },
+    {
+      "ppr": "FSE-DWI_10-20-2026_v184_offset_check_ph0/FSE-DWI_10-20-2026_v184_offset_check_ph0.ppr",
+      "sha256": "1789c2986e57f9847bf0f0d5558bf3727feb3d10a4a5330e2195739852ca3476",
+      "checks": {
+        "manifest_hash": true,
+        "latin1_CRLF": true,
+        "full_console_record_order": true,
+        "acquisition_array_sizes": true,
+        "counts": true,
+        "five_arrays_tail_zero": true,
+        "global_small_delta5": true,
+        "timing": true,
+        "matrix": true,
+        "nav1_one_average": true,
+        "geometry": true,
+        "orientation_array_sizes": true,
+        "phase_controls": true,
+        "FOV40": true,
+        "PPL_direction_norms": true,
+        "all_shell_counts": true,
+        "recon_timing": true,
+        "recon_correction_off": true,
+        "128_PE_permutation": true,
+        "all_rows_actual_PPL_preflight": true,
+        "PPL_unsigned_Deltas_unwrapped": true,
+        "PPL_small_delta5_each_row": true,
+        "preflight_no_abort_message": true
+      },
+      "preflight_rows": 8,
+      "preflight_messages": [],
+      "preflight_flags": {
+        "counts": {
+          "narrowing": 4,
+          "assumption": 9
+        },
+        "first_examples": [
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 45000 narrowed to int -20536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 45000 narrowed to int -20536",
+            "where": null
+          },
+          {
+            "t_us": 84584.04,
+            "kind": "assumption",
+            "msg": "multi-slice position order not modeled",
+            "where": [
+              "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+              2554
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ppr": "FSE-DWI_10-20-2026_v184_offset_check_ph1/FSE-DWI_10-20-2026_v184_offset_check_ph1.ppr",
+      "sha256": "84e99c6babafe097c3369574036670c8f8b9f1ca84915f618b8456408379ed6e",
+      "checks": {
+        "manifest_hash": true,
+        "latin1_CRLF": true,
+        "full_console_record_order": true,
+        "acquisition_array_sizes": true,
+        "counts": true,
+        "five_arrays_tail_zero": true,
+        "global_small_delta5": true,
+        "timing": true,
+        "matrix": true,
+        "nav1_one_average": true,
+        "geometry": true,
+        "orientation_array_sizes": true,
+        "phase_controls": true,
+        "FOV40": true,
+        "PPL_direction_norms": true,
+        "all_shell_counts": true,
+        "recon_timing": true,
+        "recon_correction_off": true,
+        "128_PE_permutation": true,
+        "all_rows_actual_PPL_preflight": true,
+        "PPL_unsigned_Deltas_unwrapped": true,
+        "PPL_small_delta5_each_row": true,
+        "preflight_no_abort_message": true
+      },
+      "preflight_rows": 8,
+      "preflight_messages": [],
+      "preflight_flags": {
+        "counts": {
+          "narrowing": 4,
+          "assumption": 9
+        },
+        "first_examples": [
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 35000 narrowed to int -30536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 45000 narrowed to int -20536",
+            "where": null
+          },
+          {
+            "t_us": 7.36,
+            "kind": "narrowing",
+            "msg": "value 45000 narrowed to int -20536",
+            "where": null
+          },
+          {
+            "t_us": 84584.04,
+            "kind": "assumption",
+            "msg": "multi-slice position order not modeled",
+            "where": [
+              "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+              2554
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "sampled_volume": {
+    "scope": "complete one-volume traversal with explicit reduced-count overrides",
+    "row_b_xyz_Delta": [
+      6000,
+      201,
+      -30,
+      979,
+      15000
+    ],
+    "overrides_active_values": {
+      "no_diff_acq": 1,
+      "no_experiments": 1,
+      "no_disacq": 0,
+      "acq_b": [
+        6000
+      ],
+      "acq_x": [
+        201
+      ],
+      "acq_y": [
+        -30
+      ],
+      "acq_z": [
+        979
+      ],
+      "acq_deltas": [
+        15000
+      ]
+    },
+    "override_array_padding": "all sampled arrays zero-padded to 512 entries",
+    "slice_order_limitation": "interpreter uses sequential positions; vendor slice_interleave=2 not modeled",
+    "checks": {
+      "normal_completion": true,
+      "all_63_slice_shots": true,
+      "all_7_slices": true,
+      "no_abort_message": true,
+      "no_timer_overrun": true,
+      "slice1_144_raw_128_unique_PE": true,
+      "slice1_stored_offset_coverage_in_model": true,
+      "slice2_144_raw_128_unique_PE": true,
+      "slice2_stored_offset_coverage_in_model": true,
+      "slice3_144_raw_128_unique_PE": true,
+      "slice3_stored_offset_coverage_in_model": true,
+      "slice4_144_raw_128_unique_PE": true,
+      "slice4_stored_offset_coverage_in_model": true,
+      "slice5_144_raw_128_unique_PE": true,
+      "slice5_stored_offset_coverage_in_model": true,
+      "slice6_144_raw_128_unique_PE": true,
+      "slice6_stored_offset_coverage_in_model": true,
+      "slice7_144_raw_128_unique_PE": true,
+      "slice7_stored_offset_coverage_in_model": true,
+      "combined_logical_DAC_in_range": true,
+      "no_RF_ADC_DAC_range_flags": true
+    },
+    "coverage": [
+      {
+        "slice": 1,
+        "z_mm": -6,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      },
+      {
+        "slice": 2,
+        "z_mm": -4,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      },
+      {
+        "slice": 3,
+        "z_mm": -2,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      },
+      {
+        "slice": 4,
+        "z_mm": 0,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      },
+      {
+        "slice": 5,
+        "z_mm": 2,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      },
+      {
+        "slice": 6,
+        "z_mm": 4,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      },
+      {
+        "slice": 7,
+        "z_mm": 6,
+        "raw_ADC": 144,
+        "imaging_ADC": 128,
+        "distinct_PE": 128
+      }
+    ],
+    "messages": [],
+    "flags": {
+      "counts": {
+        "assumption": 64,
+        "matrix_active": 2016
+      },
+      "first_examples": [
+        {
+          "t_us": 22033.06,
+          "kind": "assumption",
+          "msg": "multi-slice position order not modeled",
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+            2554
+          ]
+        },
+        {
+          "t_us": 30176.66,
+          "kind": "assumption",
+          "msg": "multi-slice position order not modeled",
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+            2554
+          ]
+        },
+        {
+          "t_us": 100838.36,
+          "kind": "matrix_active",
+          "msg": "CREATE_MATRIX(3) while matrix 3 active",
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+            274
+          ]
+        },
+        {
+          "t_us": 102207.08,
+          "kind": "matrix_active",
+          "msg": "CREATE_MATRIX(259) while matrix 3 active",
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+            274
+          ]
+        },
+        {
+          "t_us": 111851.88,
+          "kind": "matrix_active",
+          "msg": "CREATE_MATRIX(3) while matrix 3 active",
+          "where": [
+            "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\DWI-FSE-Sequence\\scanner\\utilities\\m3040_15.pph",
+            274
+          ]
+        }
+      ]
+    },
+    "combined_DAC_peaks": {
+      "S": 26877.0,
+      "P": 6000.0,
+      "R": 6000.0
+    },
+    "gradient_matrix_readiness": {
+      "S": {
+        "count": 0,
+        "first_examples": []
+      },
+      "P": {
+        "count": 0,
+        "first_examples": []
+      },
+      "R": {
+        "count": 0,
+        "first_examples": []
+      }
+    },
+    "modeled_duration_seconds": 18.04425304001535
+  },
+  "small_delta_limit": {
+    "scope": "nominal PPL limit at Delta15, b6000, current calibration and DAC ceiling",
+    "grad_var0": 25447,
+    "maximum_diffusion_DAC": 30000,
+    "minimum_small_delta_us": 4543,
+    "bmax_at_delta4": 4722,
+    "bmax_at_delta5": 7165,
+    "actual_PPL_boundary_probes": [
+      {
+        "small_delta_us": 4542,
+        "ADCs": 0,
+        "messages": [
+          [
+            2295.9,
+            "b=6000 too high for current delta/Delta\n"
+          ],
+          [
+            2296.4,
+            "Max b = 5998. Raise delta, Delta or grads\n"
+          ]
+        ]
+      },
+      {
+        "small_delta_us": 4543,
+        "ADCs": 16,
+        "messages": []
+      }
+    ],
+    "minimum_small_delta_us_by_big_Delta_us": {
+      "15000": 4543,
+      "25000": 3414,
+      "35000": 2863,
+      "45000": 2511
+    }
+  },
+  "failures": [],
+  "status": "SOURCE_CHECKS_PASS_WITH_PLAYBACK_WARNINGS",
+  "duration_s": 8.90600000001723
+}
