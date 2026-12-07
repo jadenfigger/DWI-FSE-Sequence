@@ -1,0 +1,109 @@
+{
+  "id": "T10_ADC_off_stock",
+  "test": "T10 low-b ADC subset",
+  "pe": 64,
+  "etl": 16,
+  "nav": 1,
+  "te_ms": 43,
+  "tr_ms": 2000,
+  "slices": [
+    -2.8,
+    0,
+    2.8
+  ],
+  "chess": [
+    0,
+    0,
+    256,
+    710,
+    7,
+    51
+  ],
+  "phase_center_mm": 0,
+  "phase_on": 1,
+  "nav_mode": 0,
+  "averages": 1,
+  "repeats": 1,
+  "views_per_segment": 16,
+  "optional": false,
+  "notes": "Six rows, one pass; PE64 three 1 mm slices. Run CHESS off plus one selected on variant.",
+  "thin_mm": null,
+  "source_variant": "stock",
+  "ppr_path": "experiments/2026-10-18_v184_scan_plan/stock/T10_ADC_off_stock.ppr",
+  "volumes": 6,
+  "acquisition_rows": 6,
+  "no_experiments": 6,
+  "no_diff_acq": 6,
+  "rows": [
+    {
+      "b": 0,
+      "x": 1000,
+      "y": 0,
+      "z": 0,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 10,
+      "x": 1000,
+      "y": 0,
+      "z": 0,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 100,
+      "x": 0,
+      "y": 0,
+      "z": 1000,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 300,
+      "x": 0,
+      "y": 0,
+      "z": 1000,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 600,
+      "x": 0,
+      "y": 0,
+      "z": 1000,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    },
+    {
+      "b": 1000,
+      "x": 0,
+      "y": 0,
+      "z": 1000,
+      "big_delta_us": 30000,
+      "small_delta_us": 4000
+    }
+  ],
+  "slice_count": 3,
+  "no_views": 80,
+  "no_disacq": 4,
+  "readout_bandwidth_khz": 40,
+  "fov_mm": 35,
+  "samples": 128,
+  "echo_spacing_ms": 11,
+  "alpha_deg": 90,
+  "phase_correction": 0,
+  "v184_phase_on": 1,
+  "b_input_mode": 1,
+  "stem": "FSE-DWI_10-18-2026_v184_test10_ADC_off_stock",
+  "ppr": "FSE-DWI_10-18-2026_v184_test10_ADC_off_stock/FSE-DWI_10-18-2026_v184_test10_ADC_off_stock.ppr",
+  "original_id": "T10_ADC_off_stock",
+  "ppr_sha256": "88b16fa4e0b4e725050e796ba4c1f54ba89f6e533bed3cf1a33081b7fb98ea2f",
+  "source": "scanner/FSE_dwi_CPMG_non_CPMG_twoTE-1.84.ppl",
+  "source_sha256": "4e101368f8d0c1297c01d2ee74f4a78c74d09633bbe21d37bc6656cea1ae73db",
+  "editable_variable_order_pass": true,
+  "parameter_values_unchanged": true,
+  "full_mapping_status": "PENDING_RERUN_AFTER_RECORD_ORDER_FIX",
+  "vendor_console_acceptance": "NOT_VERIFIED",
+  "complete_scalar_and_array_order_pass": true
+}
